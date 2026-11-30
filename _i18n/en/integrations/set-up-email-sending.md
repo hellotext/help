@@ -168,7 +168,16 @@ It works by forwarding: you keep your current mailbox and email provider, and se
 
 ### Copy your forwarding address
 
-The address appears under **Forwarding address** and looks like `in-1kq.0x7f3k9…@replies.hellotext.com`. Use the copy button next to it rather than typing it.
+The address appears under **Forwarding address** and looks like `in-1kq.0x7f3k9…@replies.hellotext.com`. Use the copy button next to it rather than typing it. Until the first email arrives, the page says that none has been received yet.
+
+<figure class="ht-editorial-visual ht-editorial-visual--screenshot" data-email-figure="forwarding-address" aria-label="Copy the forwarding address">
+  <div class="ht-editorial-visual__stage">
+    <div class="ht-editorial-visual__image-frame" style="max-width: 679px; width: fit-content; margin: 0 auto;">
+      <img class="ht-editorial-visual__image" src="/images/editorial/email-forwarding-20261130/forwarding-address-en.png" srcset="/images/editorial/email-forwarding-20261130/forwarding-address-en.png 4x" width="2645" height="2062" style="width: auto; margin: 0 auto;" loading="lazy" decoding="async" alt="Receive emails in Hellotext page for an example sender, showing its forwarding address, the Change address link and a notice that no emails have arrived yet." />
+    </div>
+  </div>
+  <figcaption class="ht-editorial-visual__caption">Real interface with fictional data: the forwarding address to paste into your mailbox's forwarding settings.</figcaption>
+</figure>
 
 Each sender has its own forwarding address. Forward each mailbox to the address shown for its own sender: forwarding `support@acme.com` to the address of a different sender, such as `news@acme.com`, does not set up `support@acme.com`.
 
@@ -183,9 +192,24 @@ Sign in to Gmail as the mailbox of your sender address, for example `support@acm
 3. Paste your forwarding address and click **Next**, then **Proceed** and **OK**.
 4. Gmail sends a confirmation code to the forwarding address. Because that address belongs to Hellotext, the code appears on the Hellotext page under **Gmail confirmation code**, usually within a minute or two. You do not need to reload the page.
 5. Copy the code into the **Forwarding and POP/IMAP** tab in Gmail and click **Verify**. You can also click **Confirm in Gmail** on the Hellotext page instead.
-6. Create a filter that forwards your emails: in the Gmail search bar, open the search options, enter your sender address in **To**, and click **Create filter**. Select **Forward it to**, choose your forwarding address, and click **Create filter**.
+6. In the same tab, select **Forward a copy of incoming mail to**, choose your forwarding address, keep **keep Gmail's copy in the Inbox**, and click **Save Changes** at the bottom of the page.
 
-Gmail's **Forward a copy of incoming mail to** setting accepts a single address. A filter lets you forward to Hellotext without removing a forward you already use for another tool, such as a help desk. The filter applies to new emails only; emails you received before creating it are not forwarded.
+Gmail's code appears in its own card below the forwarding address, with the account that asked for it and the **Confirm in Gmail** link:
+
+<figure class="ht-editorial-visual ht-editorial-visual--screenshot" data-email-figure="forwarding-gmail-code" aria-label="Gmail's confirmation code in Hellotext">
+  <div class="ht-editorial-visual__stage">
+    <div class="ht-editorial-visual__image-frame" style="max-width: 679px; width: fit-content; margin: 0 auto;">
+      <img class="ht-editorial-visual__image" src="/images/editorial/email-forwarding-20261130/forwarding-gmail-en.png" srcset="/images/editorial/email-forwarding-20261130/forwarding-gmail-en.png 4x" width="2645" height="1952" style="width: auto; margin: 0 auto;" loading="lazy" decoding="async" alt="Gmail confirmation code card below the forwarding address, with an example code, the mailbox that asked for it and the Confirm in Gmail link." />
+    </div>
+  </div>
+  <figcaption class="ht-editorial-visual__caption">Real interface with fictional data: the code Gmail sent to the forwarding address, ready to enter in Gmail.</figcaption>
+</figure>
+
+Forwarding applies to new emails only; emails you received before turning it on are not forwarded.
+
+#### If your mailbox already forwards to another tool
+
+**Forward a copy of incoming mail to** accepts a single address. If it already forwards to another tool, such as a help desk, leave that setting as it is and forward to Hellotext with a filter instead: in the Gmail search bar, open the search options, enter your sender address in **To**, and click **Create filter**. Select **Forward it to**, choose your forwarding address, and click **Create filter**. Both forwards then keep working.
 
 If you use Google Workspace and Gmail does not let you add a forwarding address, your administrator may have turned off automatic forwarding for your organization. Ask them to allow it. See [Gmail's forwarding instructions](https://support.google.com/mail/answer/10957) for more detail.
 
@@ -351,7 +375,7 @@ The code usually appears within a minute or two. If it still does not appear, as
 
 If the page still says **We haven't received any emails at this address yet.**, the forward is not reaching Hellotext:
 
-- In Gmail, check that the forwarding address is verified and that a filter forwards your emails to it.
+- In Gmail, check that the forwarding address is verified and that **Forward a copy of incoming mail to**, or your filter, points to it.
 - In Outlook, check that forwarding is enabled. If Microsoft returns an error saying your organization does not allow external forwarding, your administrator needs to turn on automatic forwarding.
 
 If the page shows **Last email received** but no conversation appears:

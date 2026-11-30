@@ -168,7 +168,16 @@ Funciona con un reenvío: conservas tu casilla y tu proveedor de correo actuales
 
 ### Copia tu dirección de reenvío
 
-La dirección aparece en **Dirección de reenvío** y tiene un formato como `in-1kq.0x7f3k9…@replies.hellotext.com`. Usa el botón de copiar que está junto a ella en lugar de escribirla.
+La dirección aparece en **Dirección de reenvío** y tiene un formato como `in-1kq.0x7f3k9…@replies.hellotext.com`. Usa el botón de copiar que está junto a ella en lugar de escribirla. Hasta que llega el primer correo, la página indica que todavía no se recibió ninguno.
+
+<figure class="ht-editorial-visual ht-editorial-visual--screenshot" data-email-figure="forwarding-address" aria-label="Copia la dirección de reenvío">
+  <div class="ht-editorial-visual__stage">
+    <div class="ht-editorial-visual__image-frame" style="max-width: 679px; width: fit-content; margin: 0 auto;">
+      <img class="ht-editorial-visual__image" src="/images/editorial/email-forwarding-20261130/forwarding-address-es.png" srcset="/images/editorial/email-forwarding-20261130/forwarding-address-es.png 4x" width="2645" height="2270" style="width: auto; margin: 0 auto;" loading="lazy" decoding="async" alt="Página Recibe correos en Hellotext de un remitente de ejemplo, con su dirección de reenvío, el enlace Cambiar dirección y un aviso de que todavía no llegaron correos." />
+    </div>
+  </div>
+  <figcaption class="ht-editorial-visual__caption">Interfaz real con datos ficticios: la dirección de reenvío que debes pegar en la configuración de reenvío de tu casilla.</figcaption>
+</figure>
 
 Cada remitente tiene su propia dirección de reenvío. Reenvía cada casilla a la dirección que se muestra para su propio remitente: reenviar `support@acme.com` a la dirección de otro remitente, como `news@acme.com`, no configura `support@acme.com`.
 
@@ -183,9 +192,24 @@ Inicia sesión en Gmail con la casilla de la dirección del remitente, por ejemp
 3. Pega tu dirección de reenvío y haz clic en **Siguiente**, luego en **Continuar** y en **Aceptar**.
 4. Gmail envía un código de confirmación a la dirección de reenvío. Como esa dirección pertenece a Hellotext, el código aparece en la página de Hellotext en **Código de confirmación de Gmail**, por lo general en uno o dos minutos. No necesitas recargar la página.
 5. Copia el código en la pestaña **Reenvío y correo POP/IMAP** de Gmail y haz clic en **Verificar**. También puedes hacer clic en **Confirmar en Gmail** en la página de Hellotext.
-6. Crea un filtro que reenvíe tus correos: en la barra de búsqueda de Gmail, abre las opciones de búsqueda, escribe la dirección del remitente en **Para** y haz clic en **Crear filtro**. Selecciona **Reenviarlo a**, elige tu dirección de reenvío y haz clic en **Crear filtro**.
+6. En la misma pestaña, selecciona **Reenviar una copia del correo entrante a**, elige tu dirección de reenvío, mantén **conservar la copia de Gmail en Recibidos** y haz clic en **Guardar cambios** al final de la página.
 
-La opción **Reenviar una copia del correo entrante a** de Gmail admite una sola dirección. Con un filtro puedes reenviar a Hellotext sin quitar un reenvío que ya usas para otra herramienta, como un sistema de atención al cliente. El filtro se aplica solo a los correos nuevos; los que recibiste antes de crearlo no se reenvían.
+El código de Gmail aparece en su propia tarjeta debajo de la dirección de reenvío, con la cuenta que lo pidió y el enlace **Confirmar en Gmail**:
+
+<figure class="ht-editorial-visual ht-editorial-visual--screenshot" data-email-figure="forwarding-gmail-code" aria-label="Código de confirmación de Gmail en Hellotext">
+  <div class="ht-editorial-visual__stage">
+    <div class="ht-editorial-visual__image-frame" style="max-width: 679px; width: fit-content; margin: 0 auto;">
+      <img class="ht-editorial-visual__image" src="/images/editorial/email-forwarding-20261130/forwarding-gmail-es.png" srcset="/images/editorial/email-forwarding-20261130/forwarding-gmail-es.png 4x" width="2645" height="1872" style="width: auto; margin: 0 auto;" loading="lazy" decoding="async" alt="Tarjeta con el código de confirmación de Gmail debajo de la dirección de reenvío, con un código de ejemplo, la casilla que lo pidió y el enlace Confirmar en Gmail." />
+    </div>
+  </div>
+  <figcaption class="ht-editorial-visual__caption">Interfaz real con datos ficticios: el código que Gmail envió a la dirección de reenvío, listo para ingresar en Gmail.</figcaption>
+</figure>
+
+El reenvío se aplica solo a los correos nuevos; los que recibiste antes de activarlo no se reenvían.
+
+#### Si tu casilla ya reenvía a otra herramienta
+
+**Reenviar una copia del correo entrante a** admite una sola dirección. Si ya reenvía a otra herramienta, como un sistema de atención al cliente, deja esa opción como está y reenvía a Hellotext con un filtro: en la barra de búsqueda de Gmail, abre las opciones de búsqueda, escribe la dirección del remitente en **Para** y haz clic en **Crear filtro**. Selecciona **Reenviarlo a**, elige tu dirección de reenvío y haz clic en **Crear filtro**. Así ambos reenvíos siguen funcionando.
 
 Si usas Google Workspace y Gmail no te permite añadir una dirección de reenvío, es posible que tu administrador haya desactivado el reenvío automático en tu organización. Pídele que lo habilite. Consulta las [instrucciones de reenvío de Gmail](https://support.google.com/mail/answer/10957?hl=es) para más detalles.
 
@@ -351,7 +375,7 @@ Por lo general, el código aparece en uno o dos minutos. Si todavía no aparece,
 
 Si la página todavía dice **Todavía no recibimos correos en esta dirección.**, el reenvío no está llegando a Hellotext:
 
-- En Gmail, comprueba que la dirección de reenvío esté verificada y que un filtro reenvíe tus correos a ella.
+- En Gmail, comprueba que la dirección de reenvío esté verificada y que **Reenviar una copia del correo entrante a**, o tu filtro, apunte a ella.
 - En Outlook, comprueba que el reenvío esté habilitado. Si Microsoft devuelve un error que indica que tu organización no permite el reenvío externo, el administrador debe activar el reenvío automático.
 
 Si la página muestra **Último correo recibido** pero no aparece ninguna conversación:
