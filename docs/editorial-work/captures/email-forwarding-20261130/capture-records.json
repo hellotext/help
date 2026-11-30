@@ -10,7 +10,7 @@
     "business": "Café Norte (seeded design-system fixture business, local development database)",
     "sender": "Café Norte <hola@cafenorte.example>, reserved .example domain, created by fixture.rb without any SES call",
     "forwarding_address": "signed with the local development secret; not a production address",
-    "gmail_code": "683920471, fictional; link https://mail-settings.google.com/mail/vf-demo is not shown as text",
+    "gmail_confirmation": "link https://mail-settings.google.com/mail/vf-demo, fictional and not shown as text; recaptured 2026-11-30 after Gmail stopped sending a code (hellotext branch gmail-confirmation-link shows only the link)",
     "messages_sent": "none",
     "left_in_database": "the fictional sender stays in the local development database with its forwarding state reset and the demo user's locale back to en"
   },
@@ -20,7 +20,7 @@
   "device_pixel_ratio": 2,
   "additional_capture_scale": 2,
   "crop_rule": "24 CSS px around the address card's horizontal extent; from the wizard title (address figures) or the address card (Gmail figures) to the bottom of the status block",
-  "page_checks": "before and after each capture: exact URL, document lang, title, viewport 1440x1000, devicePixelRatio 2, visualViewport.scale 1, address card present, status block present, Gmail code present only for the Gmail figures; fonts and images loaded",
+  "page_checks": "before and after each capture: exact URL, document lang, title, viewport 1440x1000, devicePixelRatio 2, visualViewport.scale 1, address card present, status block present, Gmail confirmation card with its link present only for the Gmail figures; fonts and images loaded",
   "color": {
     "launch_flag": "--force-color-profile=display-p3-d65",
     "native_color_provenance": "Display P3 values from the compositor. Verified on this page: the app's P3 tiger color(display-P3 0.9882 0.3647 0) renders as (252,93,0), while an sRGB render of the same page gives (255,76,0). A probe page through the same route renders color(display-p3 1 0 0) as (255,0,0) and sRGB #ff4c00 as (236,90,41).",
@@ -53,25 +53,25 @@
     },
     {
       "locale": "en",
-      "step_and_target_control": "Step 4, Forward from Gmail: Gmail confirmation code card and Confirm in Gmail",
+      "step_and_target_control": "Step 4, Forward from Gmail: Gmail confirmation card and Confirm in Gmail",
       "original_file": "originals/captures/forwarding-gmail-en.png",
       "published_derivative": "images/editorial/email-forwarding-20261130/forwarding-gmail-en.png",
-      "css_crop": { "x": 149.33, "y": 304, "width": 661.33, "height": 488 },
-      "source_pixels": { "width": 2645, "height": 1952 },
-      "native_logical_size_css_pixels": { "width": 661, "height": 488 },
-      "max_display_css_pixels": { "width": 661, "height": 488 },
-      "sha256": { "original": "0a4d58450e5f6ce290f0b2449680f8b958c86707179be20b63f74175d55f0564", "published": "b7e1ca66639bc2d71545acb7331ebfbf6e016f08477d9b629e63a2fc47695fba" }
+      "css_crop": { "x": 149.33, "y": 304, "width": 661.33, "height": 444 },
+      "source_pixels": { "width": 2645, "height": 1776 },
+      "native_logical_size_css_pixels": { "width": 661, "height": 444 },
+      "max_display_css_pixels": { "width": 661, "height": 444 },
+      "sha256": { "original": "b3d15daf165f3782878d8382a832fd98d9af41cc79f9df35bd8dca74f15ba794", "published": "e261c3880955ebffdb19fa7e00f14bb79e99632254ac5b2602e1af148d130096" }
     },
     {
       "locale": "es",
-      "step_and_target_control": "Paso 4, Reenvía desde Gmail: tarjeta Código de confirmación de Gmail y Confirmar en Gmail",
+      "step_and_target_control": "Paso 4, Reenvía desde Gmail: tarjeta Confirmación de Gmail y Confirmar en Gmail",
       "original_file": "originals/captures/forwarding-gmail-es.png",
       "published_derivative": "images/editorial/email-forwarding-20261130/forwarding-gmail-es.png",
-      "css_crop": { "x": 149.33, "y": 356, "width": 661.33, "height": 468 },
-      "source_pixels": { "width": 2645, "height": 1872 },
-      "native_logical_size_css_pixels": { "width": 661, "height": 468 },
-      "max_display_css_pixels": { "width": 661, "height": 468 },
-      "sha256": { "original": "9aeea6ee1cb3ab44558f1836f701d47dab4a00db732176fae461e6eab20e05ce", "published": "46b01f1675489c13f51f4d4d8ab61a0e3da72ce45f368fa2b35f9b5f8d22e5e0" }
+      "css_crop": { "x": 149.33, "y": 356, "width": 661.33, "height": 444 },
+      "source_pixels": { "width": 2645, "height": 1776 },
+      "native_logical_size_css_pixels": { "width": 661, "height": 444 },
+      "max_display_css_pixels": { "width": 661, "height": 444 },
+      "sha256": { "original": "46aa4e31e3dbae58a2a0a681242704da4d03e7955e5063704b8db97af8fc268e", "published": "cf418306c9eeffab79f0a50691ad69c5fb3f201f2cc16421bc17da57407da711" }
     }
   ],
   "verification": { "density": "passed: 4x native, displayed at most at native logical width", "desktop": "pending", "mobile": "pending", "served_asset": "pending" },

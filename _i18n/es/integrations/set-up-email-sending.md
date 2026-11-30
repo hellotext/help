@@ -190,19 +190,19 @@ Inicia sesión en Gmail con la casilla de la dirección del remitente, por ejemp
 1. Haz clic en el engranaje de configuración y luego en **Ver todos los ajustes**.
 2. Abre la pestaña **Reenvío y correo POP/IMAP** y haz clic en **Añadir una dirección de reenvío**.
 3. Pega tu dirección de reenvío y haz clic en **Siguiente**, luego en **Continuar** y en **Aceptar**.
-4. Gmail envía un código de confirmación a la dirección de reenvío. Como esa dirección pertenece a Hellotext, el código aparece en la página de Hellotext en **Código de confirmación de Gmail**, por lo general en uno o dos minutos. No necesitas recargar la página.
-5. Copia el código en la pestaña **Reenvío y correo POP/IMAP** de Gmail y haz clic en **Verificar**. También puedes hacer clic en **Confirmar en Gmail** en la página de Hellotext.
-6. En la misma pestaña, selecciona **Reenviar una copia del correo entrante a**, elige tu dirección de reenvío, mantén **conservar la copia de Gmail en Recibidos** y haz clic en **Guardar cambios** al final de la página.
+4. Gmail envía un enlace de confirmación a la dirección de reenvío. Como esa dirección pertenece a Hellotext, el enlace aparece en la página de Hellotext en **Confirmación de Gmail**, por lo general en uno o dos minutos. No necesitas recargar la página.
+5. Haz clic en **Confirmar en Gmail** en la página de Hellotext y confirma en la página que se abre. Luego vuelve a Gmail y recarga la pestaña **Reenvío y correo POP/IMAP**.
+6. En esa pestaña, selecciona **Reenviar una copia del correo entrante a**, elige tu dirección de reenvío, mantén **conservar la copia de Gmail en Recibidos** y haz clic en **Guardar cambios** al final de la página.
 
-El código de Gmail aparece en su propia tarjeta debajo de la dirección de reenvío, con la cuenta que lo pidió y el enlace **Confirmar en Gmail**:
+La confirmación de Gmail aparece en su propia tarjeta debajo de la dirección de reenvío, con la cuenta que la pidió y el enlace **Confirmar en Gmail**:
 
-<figure class="ht-editorial-visual ht-editorial-visual--screenshot" data-email-figure="forwarding-gmail-code" aria-label="Código de confirmación de Gmail en Hellotext">
+<figure class="ht-editorial-visual ht-editorial-visual--screenshot" data-email-figure="forwarding-gmail-link" aria-label="Enlace de confirmación de Gmail en Hellotext">
   <div class="ht-editorial-visual__stage">
     <div class="ht-editorial-visual__image-frame" style="max-width: 679px; width: fit-content; margin: 0 auto;">
-      <img class="ht-editorial-visual__image" src="/images/editorial/email-forwarding-20261130/forwarding-gmail-es.png" srcset="/images/editorial/email-forwarding-20261130/forwarding-gmail-es.png 4x" width="2645" height="1872" style="width: auto; margin: 0 auto;" loading="lazy" decoding="async" alt="Tarjeta con el código de confirmación de Gmail debajo de la dirección de reenvío, con un código de ejemplo, la casilla que lo pidió y el enlace Confirmar en Gmail." />
+      <img class="ht-editorial-visual__image" src="/images/editorial/email-forwarding-20261130/forwarding-gmail-es.png" srcset="/images/editorial/email-forwarding-20261130/forwarding-gmail-es.png 4x" width="2645" height="1776" style="width: auto; margin: 0 auto;" loading="lazy" decoding="async" alt="Tarjeta de confirmación de Gmail debajo de la dirección de reenvío, con la casilla que la pidió y el enlace Confirmar en Gmail." />
     </div>
   </div>
-  <figcaption class="ht-editorial-visual__caption">Interfaz real con datos ficticios: el código que Gmail envió a la dirección de reenvío, listo para ingresar en Gmail.</figcaption>
+  <figcaption class="ht-editorial-visual__caption">Interfaz real con datos ficticios: la confirmación que Gmail envió a la dirección de reenvío, lista para abrir.</figcaption>
 </figure>
 
 El reenvío se aplica solo a los correos nuevos; los que recibiste antes de activarlo no se reenvían.
@@ -226,7 +226,7 @@ Luego, en Outlook en la web, con la casilla de la dirección del remitente:
 
 Si la casilla ya reenvía todo a otro servicio, crea en su lugar una regla de bandeja de entrada con la acción **Redirigir a** tu dirección de reenvío de Hellotext, para que ambos reenvíos sigan funcionando. Usa **Redirigir a**, no **Reenviar a**: un mensaje reenviado parece enviado desde tu propia casilla, así que Hellotext lo ignora y no puede saber qué cliente lo escribió, mientras que un mensaje redirigido conserva al cliente como remitente.
 
-Microsoft no envía un código de confirmación. La página de Hellotext muestra que el reenvío funciona cuando llega el primer correo.
+Microsoft no envía un enlace de confirmación. La página de Hellotext muestra que el reenvío funciona cuando llega el primer correo.
 
 ### Comprueba que el reenvío funciona
 
@@ -253,7 +253,7 @@ Los correos que envías desde Hellotext no aparecen en la carpeta de enviados de
 
 Si la dirección de reenvío llegó a alguien que no debería tenerla, haz clic en **Cambiar dirección** debajo de la dirección y confirma.
 
-La dirección anterior deja de funcionar de inmediato. Reemplázala por la nueva en la configuración de reenvío de Gmail u Outlook cuanto antes; Gmail envía un nuevo código de confirmación, que aparece en la página como antes.
+La dirección anterior deja de funcionar de inmediato. Reemplázala por la nueva en la configuración de reenvío de Gmail u Outlook cuanto antes; Gmail envía un nuevo enlace de confirmación, que aparece en la página como antes.
 
 Hasta que los correos lleguen a la nueva dirección:
 
@@ -362,14 +362,14 @@ Espera a que se propaguen los cambios DNS y se realice la próxima revisión de 
 
 Es lo esperado. El reenvío le envía a Hellotext una copia de cada correo; tu casilla sigue recibiendo todos los correos como antes. Verificar el dominio de envío por sí solo no trae correos a Hellotext: configura el reenvío como se explica en el paso 4.
 
-### El código de confirmación de Gmail no aparece
+### El enlace de confirmación de Gmail no aparece
 
 - Comprueba que pegaste la dirección de reenvío completa, con el botón de copiar de la página **Recibe correos en Hellotext**.
 - Comprueba que estás mirando la página del mismo remitente cuya dirección pegaste en Gmail.
 - Si hiciste clic en **Cambiar dirección**, la dirección anterior ya no funciona. Añade la dirección actual en Gmail.
 - Si usas Google Workspace y Gmail no ofrece el reenvío, pide a tu administrador que habilite el reenvío automático.
 
-Por lo general, el código aparece en uno o dos minutos. Si todavía no aparece, pide a Gmail que lo vuelva a enviar desde la pestaña **Reenvío y correo POP/IMAP**.
+Por lo general, el enlace aparece en uno o dos minutos. Si todavía no aparece, quita la dirección de reenvío en la pestaña **Reenvío y correo POP/IMAP** y vuelve a añadirla; Gmail envía entonces un enlace nuevo.
 
 ### Los correos reenviados no aparecen en el Inbox
 

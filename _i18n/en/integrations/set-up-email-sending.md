@@ -190,19 +190,19 @@ Sign in to Gmail as the mailbox of your sender address, for example `support@acm
 1. Click the settings gear, then **See all settings**.
 2. Open the **Forwarding and POP/IMAP** tab and click **Add a forwarding address**.
 3. Paste your forwarding address and click **Next**, then **Proceed** and **OK**.
-4. Gmail sends a confirmation code to the forwarding address. Because that address belongs to Hellotext, the code appears on the Hellotext page under **Gmail confirmation code**, usually within a minute or two. You do not need to reload the page.
-5. Copy the code into the **Forwarding and POP/IMAP** tab in Gmail and click **Verify**. You can also click **Confirm in Gmail** on the Hellotext page instead.
-6. In the same tab, select **Forward a copy of incoming mail to**, choose your forwarding address, keep **keep Gmail's copy in the Inbox**, and click **Save Changes** at the bottom of the page.
+4. Gmail sends a confirmation link to the forwarding address. Because that address belongs to Hellotext, the link appears on the Hellotext page under **Gmail confirmation**, usually within a minute or two. You do not need to reload the page.
+5. Click **Confirm in Gmail** on the Hellotext page and confirm on the page that opens. Then go back to Gmail and reload the **Forwarding and POP/IMAP** tab.
+6. In that tab, select **Forward a copy of incoming mail to**, choose your forwarding address, keep **keep Gmail's copy in the Inbox**, and click **Save Changes** at the bottom of the page.
 
-Gmail's code appears in its own card below the forwarding address, with the account that asked for it and the **Confirm in Gmail** link:
+Gmail's confirmation appears in its own card below the forwarding address, with the account that asked for it and the **Confirm in Gmail** link:
 
-<figure class="ht-editorial-visual ht-editorial-visual--screenshot" data-email-figure="forwarding-gmail-code" aria-label="Gmail's confirmation code in Hellotext">
+<figure class="ht-editorial-visual ht-editorial-visual--screenshot" data-email-figure="forwarding-gmail-link" aria-label="Gmail's confirmation link in Hellotext">
   <div class="ht-editorial-visual__stage">
     <div class="ht-editorial-visual__image-frame" style="max-width: 679px; width: fit-content; margin: 0 auto;">
-      <img class="ht-editorial-visual__image" src="/images/editorial/email-forwarding-20261130/forwarding-gmail-en.png" srcset="/images/editorial/email-forwarding-20261130/forwarding-gmail-en.png 4x" width="2645" height="1952" style="width: auto; margin: 0 auto;" loading="lazy" decoding="async" alt="Gmail confirmation code card below the forwarding address, with an example code, the mailbox that asked for it and the Confirm in Gmail link." />
+      <img class="ht-editorial-visual__image" src="/images/editorial/email-forwarding-20261130/forwarding-gmail-en.png" srcset="/images/editorial/email-forwarding-20261130/forwarding-gmail-en.png 4x" width="2645" height="1776" style="width: auto; margin: 0 auto;" loading="lazy" decoding="async" alt="Gmail confirmation card below the forwarding address, with the mailbox that asked for it and the Confirm in Gmail link." />
     </div>
   </div>
-  <figcaption class="ht-editorial-visual__caption">Real interface with fictional data: the code Gmail sent to the forwarding address, ready to enter in Gmail.</figcaption>
+  <figcaption class="ht-editorial-visual__caption">Real interface with fictional data: the confirmation Gmail sent to the forwarding address, ready to open.</figcaption>
 </figure>
 
 Forwarding applies to new emails only; emails you received before turning it on are not forwarded.
@@ -226,7 +226,7 @@ Then, in Outlook on the web for the mailbox of your sender address:
 
 If the mailbox already forwards everything to another service, create an inbox rule with the action **Redirect to** your Hellotext forwarding address instead, so both forwards keep working. Use **Redirect to**, not **Forward to**: a forwarded message appears to come from your own mailbox, so Hellotext ignores it and cannot tell which customer wrote it, while a redirected message keeps the customer as the sender.
 
-Microsoft does not send a confirmation code. The Hellotext page shows that the forward works once the first email arrives.
+Microsoft does not send a confirmation link. The Hellotext page shows that the forward works once the first email arrives.
 
 ### Check that forwarding works
 
@@ -253,7 +253,7 @@ Emails you send from Hellotext do not appear in your mailbox's Sent folder.
 
 If the forwarding address was shared with someone who should not have it, click **Change address** below the address and confirm.
 
-The old address stops working immediately. Replace it with the new one in your Gmail or Outlook forwarding settings right away; Gmail sends a new confirmation code, which appears on the page as before.
+The old address stops working immediately. Replace it with the new one in your Gmail or Outlook forwarding settings right away; Gmail sends a new confirmation link, which appears on the page as before.
 
 Until emails reach the new address:
 
@@ -362,14 +362,14 @@ Allow time for DNS propagation and Hellotext's next verification check. If the r
 
 That is expected. Forwarding sends Hellotext a copy of each email; your mailbox keeps receiving every email as before. Verifying the sending domain alone does not bring emails into Hellotext: set up forwarding as described in step 4.
 
-### The Gmail confirmation code does not appear
+### The Gmail confirmation link does not appear
 
 - Check that you pasted the complete forwarding address, using the copy button on the **Receive emails in Hellotext** page.
 - Check that you are looking at the page for the same sender whose address you pasted into Gmail.
 - If you clicked **Change address**, the previous address no longer works. Add the current address in Gmail.
 - If you use Google Workspace and Gmail does not offer forwarding, ask your administrator to allow automatic forwarding.
 
-The code usually appears within a minute or two. If it still does not appear, ask Gmail to resend it from the **Forwarding and POP/IMAP** tab.
+The link usually appears within a minute or two. If it still does not appear, remove the forwarding address in the **Forwarding and POP/IMAP** tab and add it again; Gmail then sends a new link.
 
 ### Forwarded emails do not appear in the Inbox
 

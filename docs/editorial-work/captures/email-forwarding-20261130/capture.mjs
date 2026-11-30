@@ -80,7 +80,7 @@ const stateCheck = `(async () => {
     href: location.href, lang: document.documentElement.lang, title: document.title,
     width: innerWidth, height: innerHeight, dpr: devicePixelRatio, visualScale: visualViewport.scale,
     hasAddress: !!document.querySelector('dl'), hasStatus: !!status,
-    gmailCode: !!status?.querySelector('.font-mono'),
+    gmailCard: !!status?.querySelector('dl a[target="_blank"]'),
   }
 })()`
 
@@ -108,7 +108,7 @@ try {
 
   const before = await evaluate(ws, stateCheck)
   const expectGmail = figure === 'gmail'
-  if (before.href !== url || before.lang !== locale || !before.hasAddress || !before.hasStatus || before.gmailCode !== expectGmail ||
+  if (before.href !== url || before.lang !== locale || !before.hasAddress || !before.hasStatus || before.gmailCard !== expectGmail ||
       before.width !== viewport.width || before.dpr !== viewport.deviceScaleFactor) {
     throw new Error(`unexpected page state before capture: ${JSON.stringify(before)}`)
   }

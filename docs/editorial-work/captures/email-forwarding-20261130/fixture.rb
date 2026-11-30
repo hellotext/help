@@ -22,8 +22,7 @@ when 'setup'
 when 'gmail'
   sender = business.email_senders.kept.find_by!(email: 'hola@cafenorte.example')
   confirmation = {
-    'code' => '683920471', 'url' => 'https://mail-settings.google.com/mail/vf-demo', 'account' => sender.email,
-    'received_at' => 1.minute.ago.iso8601(3)
+    'url' => 'https://mail-settings.google.com/mail/vf-demo', 'account' => sender.email, 'received_at' => 1.minute.ago.iso8601(3)
   }
   sender.update_column(:metadata, sender.metadata.merge('inbound' => { 'gmail_confirmation' => confirmation }))
   puts 'gmail confirmation set'
