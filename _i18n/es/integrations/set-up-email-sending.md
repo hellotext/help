@@ -1,8 +1,8 @@
 Configura un remitente de correo para enviar mensajes desde Hellotext con una dirección del dominio de tu negocio, como `support@acme.com`.
 
-Elegirás el nombre y la dirección del remitente, agregarás tres registros DKIM y un registro DMARC en la configuración DNS de tu dominio y esperarás a que se complete la verificación. Una vez verificado el dominio, Hellotext activa el canal de correo electrónico del remitente.
+Elegirás el nombre y la dirección del remitente, agregarás tres registros DKIM y un registro DMARC en la configuración DNS de tu dominio y esperarás a que se complete la verificación. Una vez verificado el dominio, Hellotext activa el canal de correo electrónico del remitente. Si quieres, también puedes reenviar a Hellotext la casilla de esa dirección para que los correos que te envían tus clientes lleguen al Inbox.
 
-Esta guía explica la configuración en Hellotext y los cambios que debe realizar quien administra tu dominio. También muestra cómo volver a consultar las instrucciones DNS, agregar otro remitente y resolver problemas habituales de configuración.
+Esta guía explica la configuración en Hellotext y los cambios que debe realizar quien administra tu dominio. También muestra cómo reenviar tu casilla, volver a consultar las instrucciones DNS, agregar otro remitente y resolver problemas habituales de configuración.
 
 <div class="note">
   El envío de correos está disponible en el plan Enterprise. Debes ser Dueño o Administrador del negocio en Hellotext para configurar el remitente.
@@ -29,7 +29,7 @@ Tu casilla y tu proveedor de correo actuales pueden seguir funcionando mientras 
 
 No necesitas ingresar la contraseña de tu casilla para realizar esta configuración. Hellotext se encarga de registrar el dominio de envío y muestra los registros DNS que necesitas.
 
-Mantén la configuración actual de recepción de correo. Este asistente no te pide cambiar los registros MX del dominio. Si también quieres que los correos nuevos enviados directamente a una dirección existente, como `support@acme.com`, lleguen al Inbox de Hellotext, consulta esa configuración de recepción por separado con el [soporte de Hellotext]({% link _troubleshooting-deliverability/contact-hellotext-support.md %}).
+Mantén la configuración actual de recepción de correo. Este asistente no te pide cambiar los registros MX del dominio. Si también quieres que los correos nuevos enviados directamente a una dirección como `support@acme.com` lleguen al Inbox de Hellotext, reenvía esa casilla a Hellotext como se explica en el paso 4, **Recibe correos en Hellotext**. Tu casilla sigue recibiendo todos los correos como hasta ahora; Hellotext recibe una copia.
 
 ## Elige el nombre y la dirección del remitente
 
@@ -154,9 +154,86 @@ Si tu proveedor indica que ya existe un registro con el mismo nombre, compara su
 
 Mantén publicados los registros de Hellotext mientras uses el remitente. Siguen formando parte de la configuración de autenticación de correo del dominio después de la verificación inicial.
 
-## 4. Termina el asistente y espera la verificación
+## 4. Recibe correos en Hellotext (opcional)
 
-Después de agregar los registros DNS, vuelve a Hellotext y haz clic en **Continuar**.
+Después de agregar los registros DNS, vuelve a Hellotext y haz clic en **Continuar**. La siguiente página se titula **Recibe correos en Hellotext**.
+
+Usa este paso si quieres que los correos que tus clientes envían a la dirección del remitente, como las consultas nuevas que escriben a `support@acme.com`, lleguen al Inbox de Hellotext como conversaciones. Si solo necesitas enviar correos, haz clic en **Continuar** y pasa al paso 5. Puedes volver a esta página cuando quieras.
+
+Funciona con un reenvío: conservas tu casilla y tu proveedor de correo actuales, y configuras la casilla para que reenvíe una copia de cada correo entrante a una dirección privada que Hellotext muestra en esta página. Tu casilla conserva todos los correos, y no cambias los registros MX ni compartes la contraseña de tu casilla.
+
+<div class="note">
+  Recibir correos forma parte del canal de correo electrónico, así que requiere el mismo plan que el envío. Los correos reenviados se convierten en conversaciones una vez verificado el dominio del remitente. Hasta entonces, esta página solo confirma que están llegando.
+</div>
+
+### Copia tu dirección de reenvío
+
+La dirección aparece en **Dirección de reenvío** y tiene un formato como `in-1kq.0x7f3k9…@replies.hellotext.com`. Usa el botón de copiar que está junto a ella en lugar de escribirla.
+
+Cada remitente tiene su propia dirección de reenvío. Reenvía cada casilla a la dirección que se muestra para su propio remitente: reenviar `support@acme.com` a la dirección de otro remitente, como `news@acme.com`, no configura `support@acme.com`.
+
+Trata la dirección de reenvío como una contraseña. Cualquier persona que la conozca puede enviar correos a tu Inbox. No la publiques ni la compartas fuera de las personas que configuran tu casilla. Si se expone, cámbiala como se explica más abajo.
+
+### Reenvía desde Gmail o Google Workspace
+
+Inicia sesión en Gmail con la casilla de la dirección del remitente, por ejemplo `support@acme.com`.
+
+1. Haz clic en el engranaje de configuración y luego en **Ver todos los ajustes**.
+2. Abre la pestaña **Reenvío y correo POP/IMAP** y haz clic en **Añadir una dirección de reenvío**.
+3. Pega tu dirección de reenvío y haz clic en **Siguiente**, luego en **Continuar** y en **Aceptar**.
+4. Gmail envía un código de confirmación a la dirección de reenvío. Como esa dirección pertenece a Hellotext, el código aparece en la página de Hellotext en **Código de confirmación de Gmail**, por lo general en uno o dos minutos. No necesitas recargar la página.
+5. Copia el código en la pestaña **Reenvío y correo POP/IMAP** de Gmail y haz clic en **Verificar**. También puedes hacer clic en **Confirmar en Gmail** en la página de Hellotext.
+6. Crea un filtro que reenvíe tus correos: en la barra de búsqueda de Gmail, abre las opciones de búsqueda, escribe la dirección del remitente en **Para** y haz clic en **Crear filtro**. Selecciona **Reenviarlo a**, elige tu dirección de reenvío y haz clic en **Crear filtro**.
+
+La opción **Reenviar una copia del correo entrante a** de Gmail admite una sola dirección. Con un filtro puedes reenviar a Hellotext sin quitar un reenvío que ya usas para otra herramienta, como un sistema de atención al cliente. El filtro se aplica solo a los correos nuevos; los que recibiste antes de crearlo no se reenvían.
+
+Si usas Google Workspace y Gmail no te permite añadir una dirección de reenvío, es posible que tu administrador haya desactivado el reenvío automático en tu organización. Pídele que lo habilite. Consulta las [instrucciones de reenvío de Gmail](https://support.google.com/mail/answer/10957?hl=es) para más detalles.
+
+### Reenvía desde Microsoft 365 u Outlook
+
+Microsoft 365 bloquea por defecto el reenvío a direcciones externas. Antes de crear el reenvío, el administrador de Microsoft 365 debe configurar **Reglas de reenvío automático** en **Activado** en la directiva de correo no deseado saliente que se aplica a tu casilla. Consulta las [instrucciones de Microsoft sobre directivas de correo no deseado saliente](https://learn.microsoft.com/es-es/defender-office-365/outbound-spam-policies-configure).
+
+Luego, en Outlook en la web, con la casilla de la dirección del remitente:
+
+1. Abre **Configuración**, luego **Correo** y luego **Reenvío**.
+2. Selecciona **Habilitar reenvío** y escribe tu dirección de reenvío.
+3. Selecciona **Conservar una copia de los mensajes reenviados**, para que tu casilla conserve todos los correos.
+4. Haz clic en **Guardar**.
+
+Si la casilla ya reenvía todo a otro servicio, crea en su lugar una regla de bandeja de entrada con la acción **Reenviar a** tu dirección de reenvío de Hellotext, para que ambos reenvíos sigan funcionando.
+
+Microsoft no envía un código de confirmación. La página de Hellotext muestra que el reenvío funciona cuando llega el primer correo.
+
+### Comprueba que el reenvío funciona
+
+Hasta que llega el primer correo reenviado, la página dice **Todavía no recibimos correos en esta dirección.** Cuando llega uno, muestra **Último correo recibido** y hace cuánto. La página se actualiza sola.
+
+Para probarlo, envía un correo desde una dirección personal, no desde una de tus direcciones de remitente de Hellotext, a la dirección del remitente. Una vez verificado el dominio, el correo aparece en el Inbox como una conversación nueva de tu dirección personal.
+
+### Qué llega al Inbox
+
+- Cada correo que envía un cliente se convierte en un mensaje en la conversación de ese cliente. Si ningún contacto tiene esa dirección de correo, Hellotext crea uno con el nombre que figura en el correo.
+- Una respuesta a un correo que enviaste desde Hellotext queda vinculada al correo que responde.
+- Los correos reenviados se tratan como cualquier otro mensaje entrante: se asignan, notifican a tu equipo y activan los agentes de IA y las automatizaciones que responden a los mensajes entrantes.
+- Hellotext ignora el spam, las respuestas automáticas como los mensajes de fuera de la oficina, los boletines y las listas de correo, los avisos de entrega fallida y los correos enviados desde tus propias direcciones de remitente de Hellotext.
+
+### Adónde van las respuestas de tus clientes
+
+Mientras el reenvío no funcione, un cliente que responde a un correo que enviaste desde Hellotext responde directamente a Hellotext, y la respuesta llega al Inbox sin pasar por tu casilla.
+
+Cuando Hellotext recibe un correo reenviado dirigido a la dirección del remitente, los correos que envías desde ese remitente permiten que los clientes respondan a tu propia dirección. Sus respuestas llegan primero a tu casilla y el reenvío las lleva al Inbox. Tu casilla, y cualquier herramienta a la que reenvíe, ve todo lo que escriben los clientes.
+
+Los correos que envías desde Hellotext no aparecen en la carpeta de enviados de tu casilla.
+
+### Cambia la dirección de reenvío
+
+Si la dirección de reenvío llegó a alguien que no debería tenerla, haz clic en **Cambiar dirección** debajo de la dirección y confirma.
+
+La dirección anterior deja de funcionar de inmediato. Reemplázala por la nueva en la configuración de reenvío de Gmail u Outlook; Gmail envía un nuevo código de confirmación, que aparece en la página como antes. Hasta que los correos lleguen a la nueva dirección, las respuestas de tus clientes a tus correos de Hellotext vuelven a ir directamente a Hellotext, así que no se pierde ninguna mientras tanto.
+
+## 5. Termina el asistente y espera la verificación
+
+En la página **Recibe correos en Hellotext**, haz clic en **Continuar**.
 
 La página final dice **Remitente de correo agregado** y muestra la dirección del remitente. Haz clic en **Terminar** para volver a **Integraciones**.
 
@@ -183,7 +260,7 @@ Puedes volver a las instrucciones cuando necesites revisar los registros o compa
 
 Se abre la misma página **Verifica tu dominio de envío** con los registros DNS guardados. No necesitas crear otro remitente para recuperarlos.
 
-Cuando abres las instrucciones desde la lista de integraciones, **Atrás** te devuelve a **Integraciones**.
+Cuando abres las instrucciones desde la lista de integraciones, **Atrás** te devuelve a **Integraciones**. Haz clic en **Continuar** para llegar a **Recibe correos en Hellotext**, donde puedes copiar la dirección de reenvío o comprobar si están llegando correos.
 
 ## Edita un remitente o agrega otra dirección
 
@@ -254,7 +331,29 @@ Espera a que se propaguen los cambios DNS y se realice la próxima revisión de 
 
 ### Tu casilla habitual sigue recibiendo correos nuevos
 
-Es lo esperado si no cambió la configuración de recepción de esa casilla. Verificar el dominio de envío no reenvía automáticamente a Hellotext los mensajes dirigidos directamente a la casilla de tu negocio. Contacta al soporte si necesitas ayuda para planificar esa configuración por separado.
+Es lo esperado. El reenvío le envía a Hellotext una copia de cada correo; tu casilla sigue recibiendo todos los correos como antes. Verificar el dominio de envío por sí solo no trae correos a Hellotext: configura el reenvío como se explica en el paso 4.
+
+### El código de confirmación de Gmail no aparece
+
+- Comprueba que pegaste la dirección de reenvío completa, con el botón de copiar de la página **Recibe correos en Hellotext**.
+- Comprueba que estás mirando la página del mismo remitente cuya dirección pegaste en Gmail.
+- Si hiciste clic en **Cambiar dirección**, la dirección anterior ya no funciona. Añade la dirección actual en Gmail.
+- Si usas Google Workspace y Gmail no ofrece el reenvío, pide a tu administrador que habilite el reenvío automático.
+
+Por lo general, el código aparece en uno o dos minutos. Si todavía no aparece, pide a Gmail que lo vuelva a enviar desde la pestaña **Reenvío y correo POP/IMAP**.
+
+### Los correos reenviados no aparecen en el Inbox
+
+Si la página todavía dice **Todavía no recibimos correos en esta dirección.**, el reenvío no está llegando a Hellotext:
+
+- En Gmail, comprueba que la dirección de reenvío esté verificada y que un filtro reenvíe tus correos a ella.
+- En Outlook, comprueba que el reenvío esté habilitado. Si Microsoft devuelve un error que indica que tu organización no permite el reenvío externo, el administrador debe activar el reenvío automático.
+
+Si la página muestra **Último correo recibido** pero no aparece ninguna conversación:
+
+- Es posible que el dominio del remitente todavía no esté verificado. Los correos reenviados se convierten en conversaciones una vez completada la verificación.
+- Es posible que el correo se haya ignorado a propósito: el spam, las respuestas automáticas, los boletines, los avisos de entrega fallida y los correos enviados desde tus propias direcciones de remitente de Hellotext no crean conversaciones. Prueba desde una dirección personal.
+- Comprueba que el plan del negocio siga incluyendo correo electrónico.
 
 ## Información para compartir con soporte
 
@@ -266,6 +365,7 @@ Si tienes un problema de configuración de correo, incluye:
 - El nombre de tu proveedor de DNS.
 - Cuándo se agregaron o modificaron por última vez los registros, con tu zona horaria.
 - Una captura de las instrucciones DNS de Hellotext y de las entradas DNS guardadas correspondientes, cuando sea relevante.
+- Si el problema es con el reenvío, tu proveedor de correo (Gmail, Google Workspace, Microsoft 365 u otro) y lo que muestra la página **Recibe correos en Hellotext**. No envíes la dirección de reenvío por un canal abierto.
 
 Esta información ayuda al soporte a distinguir entre un problema de acceso a la cuenta, un problema de registro y una demora en la verificación DNS. Para conocer las opciones de contacto, consulta [Contacta al soporte de Hellotext]({% link _troubleshooting-deliverability/contact-hellotext-support.md %}).
 

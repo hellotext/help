@@ -1,8 +1,8 @@
 Set up an email sender to send messages from Hellotext using an address on your business domain, such as `support@acme.com`.
 
-You will choose the sender name and address, add three DKIM records and a DMARC record to your domain's DNS settings, and allow time for verification. Once the domain is verified, Hellotext activates the sender's Email channel.
+You will choose the sender name and address, add three DKIM records and a DMARC record to your domain's DNS settings, and allow time for verification. Once the domain is verified, Hellotext activates the sender's Email channel. Optionally, you can also forward that address's mailbox to Hellotext so the emails customers send to it arrive in the Inbox.
 
-This guide walks through the setup in Hellotext and the changes your domain administrator needs to make. It also explains how to reopen the DNS instructions, add another sender, and handle common setup problems.
+This guide walks through the setup in Hellotext and the changes your domain administrator needs to make. It also explains how to forward your mailbox, reopen the DNS instructions, add another sender, and handle common setup problems.
 
 <div class="note">
   Email sending is available on the Enterprise plan. You need to be an Owner or Administrator of the Hellotext business to configure the sender.
@@ -29,7 +29,7 @@ Your current mailbox and email provider can continue operating while Hellotext s
 
 You do not need to enter your mailbox password for this setup. Hellotext handles registration of the sending domain and displays the DNS records you need.
 
-Keep your existing incoming-mail routing in place. This wizard does not ask you to change your domain's MX records. If you also want new emails sent directly to an existing address such as `support@acme.com` to arrive in the Hellotext Inbox, discuss that inbound setup separately with [Hellotext support]({% link _troubleshooting-deliverability/contact-hellotext-support.md %}).
+Keep your existing incoming-mail routing in place. This wizard does not ask you to change your domain's MX records. If you also want new emails sent directly to an address such as `support@acme.com` to arrive in the Hellotext Inbox, forward that mailbox to Hellotext as described in step 4, **Receive emails in Hellotext**. Your mailbox keeps receiving every email as it does today; Hellotext gets a copy.
 
 ## Choose your sender name and address
 
@@ -154,9 +154,86 @@ If your provider reports that a record with the same name already exists, compar
 
 Keep the Hellotext records published for as long as you use the sender. They remain part of the domain's email authentication setup after initial verification.
 
-## 4. Finish the wizard and allow time for verification
+## 4. Receive emails in Hellotext (optional)
 
-After adding the DNS records, return to Hellotext and click **Continue**.
+After adding the DNS records, return to Hellotext and click **Continue**. The next page is titled **Receive emails in Hellotext**.
+
+Use this step if you want the emails customers send to your sender address, such as new questions written to `support@acme.com`, to arrive in the Hellotext Inbox as conversations. If you only need to send emails, click **Continue** and go to step 5. You can come back to this page at any time.
+
+It works by forwarding: you keep your current mailbox and email provider, and set the mailbox to forward a copy of each incoming email to a private address that Hellotext shows on this page. Your mailbox keeps every email, and you do not change your MX records or share your mailbox password.
+
+<div class="note">
+  Receiving emails is part of the Email channel, so it needs the same plan as sending. Forwarded emails become conversations once the sender's domain is verified. Until then, this page only confirms that they are arriving.
+</div>
+
+### Copy your forwarding address
+
+The address appears under **Forwarding address** and looks like `in-1kq.0x7f3k9…@replies.hellotext.com`. Use the copy button next to it rather than typing it.
+
+Each sender has its own forwarding address. Forward each mailbox to the address shown for its own sender: forwarding `support@acme.com` to the address of a different sender, such as `news@acme.com`, does not set up `support@acme.com`.
+
+Treat the forwarding address like a password. Anyone who knows it can send emails into your Inbox. Do not publish it or share it outside the people who configure your mailbox. If it is exposed, change it as described below.
+
+### Forward from Gmail or Google Workspace
+
+Sign in to Gmail as the mailbox of your sender address, for example `support@acme.com`.
+
+1. Click the settings gear, then **See all settings**.
+2. Open the **Forwarding and POP/IMAP** tab and click **Add a forwarding address**.
+3. Paste your forwarding address and click **Next**, then **Proceed** and **OK**.
+4. Gmail sends a confirmation code to the forwarding address. Because that address belongs to Hellotext, the code appears on the Hellotext page under **Gmail confirmation code**, usually within a minute or two. You do not need to reload the page.
+5. Copy the code into the **Forwarding and POP/IMAP** tab in Gmail and click **Verify**. You can also click **Confirm in Gmail** on the Hellotext page instead.
+6. Create a filter that forwards your emails: in the Gmail search bar, open the search options, enter your sender address in **To**, and click **Create filter**. Select **Forward it to**, choose your forwarding address, and click **Create filter**.
+
+Gmail's **Forward a copy of incoming mail to** setting accepts a single address. A filter lets you forward to Hellotext without removing a forward you already use for another tool, such as a help desk. The filter applies to new emails only; emails you received before creating it are not forwarded.
+
+If you use Google Workspace and Gmail does not let you add a forwarding address, your administrator may have turned off automatic forwarding for your organization. Ask them to allow it. See [Gmail's forwarding instructions](https://support.google.com/mail/answer/10957) for more detail.
+
+### Forward from Microsoft 365 or Outlook
+
+Microsoft 365 blocks forwarding to external addresses by default. Before you create the forward, your Microsoft 365 administrator needs to set **Automatic forwarding rules** to **On** in the outbound anti-spam policy that applies to your mailbox. See [Microsoft's instructions for outbound spam policies](https://learn.microsoft.com/en-us/defender-office-365/outbound-spam-policies-configure).
+
+Then, in Outlook on the web for the mailbox of your sender address:
+
+1. Open **Settings**, then **Mail**, then **Forwarding**.
+2. Select **Enable forwarding** and enter your forwarding address.
+3. Select **Keep a copy of forwarded messages**, so your mailbox keeps every email.
+4. Click **Save**.
+
+If the mailbox already forwards everything to another service, create an inbox rule with the action **Forward to** your Hellotext forwarding address instead, so both forwards keep working.
+
+Microsoft does not send a confirmation code. The Hellotext page shows that the forward works once the first email arrives.
+
+### Check that forwarding works
+
+Until the first forwarded email arrives, the page says **We haven't received any emails at this address yet.** Once one arrives, it shows **Last email received** and how long ago. The page updates by itself.
+
+To test it, send an email from a personal address, not from one of your Hellotext sender addresses, to your sender address. Once the domain is verified, the email appears in the Inbox as a new conversation from your personal address.
+
+### What arrives in the Inbox
+
+- Each email a customer sends becomes a message in that customer's conversation. If no contact has that email address, Hellotext creates one using the name in the email.
+- A reply to an email you sent from Hellotext is linked to the email it answers.
+- Forwarded emails are handled like any other incoming message: they are assigned, notify your team, and trigger the AI agents and automations that respond to incoming messages.
+- Hellotext ignores spam, automatic replies such as out-of-office messages, newsletters and mailing lists, delivery-failure notices, and emails sent from your own Hellotext sender addresses.
+
+### Where customers' replies go
+
+Until forwarding works, a customer who replies to an email you sent from Hellotext replies directly to Hellotext, and the reply reaches the Inbox without passing through your mailbox.
+
+Once Hellotext receives a forwarded email addressed to your sender address, the emails you send from that sender let customers reply to your own address. Their replies arrive in your mailbox first, and the forward brings them to the Inbox. Your mailbox, and any tool it forwards to, sees everything customers write.
+
+Emails you send from Hellotext do not appear in your mailbox's Sent folder.
+
+### Change the forwarding address
+
+If the forwarding address was shared with someone who should not have it, click **Change address** below the address and confirm.
+
+The old address stops working immediately. Replace it with the new one in your Gmail or Outlook forwarding settings; Gmail sends a new confirmation code, which appears on the page as before. Until emails reach the new address, customers' replies to your Hellotext emails go directly to Hellotext again, so none are missed in between.
+
+## 5. Finish the wizard and allow time for verification
+
+On the **Receive emails in Hellotext** page, click **Continue**.
 
 The final page says **Email sender added** and displays the sender address. Click **Finish** to return to **Integrations**.
 
@@ -183,7 +260,7 @@ You can return to the instructions whenever you need to review the records or sh
 
 This opens the same **Verify your sending domain** page with the saved DNS records. You do not need to create another sender to retrieve them.
 
-When you open the instructions from the integrations list, **Back** returns to **Integrations**.
+When you open the instructions from the integrations list, **Back** returns to **Integrations**. Click **Continue** to reach **Receive emails in Hellotext**, where you can copy the forwarding address or check whether emails are arriving.
 
 ## Edit a sender or add another address
 
@@ -254,7 +331,29 @@ Allow time for DNS propagation and Hellotext's next verification check. If the r
 
 ### Your normal mailbox still receives new emails
 
-That is expected when its incoming-mail routing has not changed. Verifying the sending domain does not automatically forward messages addressed directly to your business mailbox into Hellotext. Contact support if you need help planning that separate setup.
+That is expected. Forwarding sends Hellotext a copy of each email; your mailbox keeps receiving every email as before. Verifying the sending domain alone does not bring emails into Hellotext: set up forwarding as described in step 4.
+
+### The Gmail confirmation code does not appear
+
+- Check that you pasted the complete forwarding address, using the copy button on the **Receive emails in Hellotext** page.
+- Check that you are looking at the page for the same sender whose address you pasted into Gmail.
+- If you clicked **Change address**, the previous address no longer works. Add the current address in Gmail.
+- If you use Google Workspace and Gmail does not offer forwarding, ask your administrator to allow automatic forwarding.
+
+The code usually appears within a minute or two. If it still does not appear, ask Gmail to resend it from the **Forwarding and POP/IMAP** tab.
+
+### Forwarded emails do not appear in the Inbox
+
+If the page still says **We haven't received any emails at this address yet.**, the forward is not reaching Hellotext:
+
+- In Gmail, check that the forwarding address is verified and that a filter forwards your emails to it.
+- In Outlook, check that forwarding is enabled. If Microsoft returns an error saying your organization does not allow external forwarding, your administrator needs to turn on automatic forwarding.
+
+If the page shows **Last email received** but no conversation appears:
+
+- The sender's domain may not be verified yet. Forwarded emails become conversations once verification succeeds.
+- The email may have been ignored on purpose: spam, automatic replies, newsletters, delivery-failure notices, and emails sent from your own Hellotext sender addresses do not create conversations. Test from a personal address.
+- Check that the business's plan still includes Email.
 
 ## Information to share with support
 
@@ -266,6 +365,7 @@ For an email setup problem, include:
 - Your DNS provider's name.
 - When the records were added or last changed, with your time zone.
 - A screenshot of the Hellotext DNS instructions and the corresponding saved DNS entries, when relevant.
+- For forwarding problems, your mailbox provider (Gmail, Google Workspace, Microsoft 365 or another) and what the **Receive emails in Hellotext** page shows. Do not send the forwarding address itself in an open channel.
 
 This helps support distinguish an account-access issue, a registration problem, and a DNS verification delay. For contact options, see [Contact Hellotext support]({% link _troubleshooting-deliverability/contact-hellotext-support.md %}).
 
