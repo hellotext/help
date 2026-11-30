@@ -200,7 +200,7 @@ Luego, en Outlook en la web, con la casilla de la dirección del remitente:
 3. Selecciona **Conservar una copia de los mensajes reenviados**, para que tu casilla conserve todos los correos.
 4. Haz clic en **Guardar**.
 
-Si la casilla ya reenvía todo a otro servicio, crea en su lugar una regla de bandeja de entrada con la acción **Reenviar a** tu dirección de reenvío de Hellotext, para que ambos reenvíos sigan funcionando.
+Si la casilla ya reenvía todo a otro servicio, crea en su lugar una regla de bandeja de entrada con la acción **Redirigir a** tu dirección de reenvío de Hellotext, para que ambos reenvíos sigan funcionando. Usa **Redirigir a**, no **Reenviar a**: un mensaje reenviado parece enviado desde tu propia casilla, así que Hellotext lo ignora y no puede saber qué cliente lo escribió, mientras que un mensaje redirigido conserva al cliente como remitente.
 
 Microsoft no envía un código de confirmación. La página de Hellotext muestra que el reenvío funciona cuando llega el primer correo.
 
@@ -229,7 +229,12 @@ Los correos que envías desde Hellotext no aparecen en la carpeta de enviados de
 
 Si la dirección de reenvío llegó a alguien que no debería tenerla, haz clic en **Cambiar dirección** debajo de la dirección y confirma.
 
-La dirección anterior deja de funcionar de inmediato. Reemplázala por la nueva en la configuración de reenvío de Gmail u Outlook; Gmail envía un nuevo código de confirmación, que aparece en la página como antes. Hasta que los correos lleguen a la nueva dirección, las respuestas de tus clientes a tus correos de Hellotext vuelven a ir directamente a Hellotext, así que no se pierde ninguna mientras tanto.
+La dirección anterior deja de funcionar de inmediato. Reemplázala por la nueva en la configuración de reenvío de Gmail u Outlook cuanto antes; Gmail envía un nuevo código de confirmación, que aparece en la página como antes.
+
+Hasta que los correos lleguen a la nueva dirección:
+
+- Los correos que envías desde Hellotext después del cambio permiten que los clientes respondan directamente a Hellotext, así que esas respuestas llegan al Inbox.
+- Las respuestas a correos que enviaste antes del cambio siguen yendo a tu casilla, que las reenvía a la dirección anterior. Quedan en tu casilla, pero no llegan al Inbox. Cuando tu casilla reenvíe a la nueva dirección, las respuestas nuevas vuelven a llegar al Inbox; revisa tu casilla por si llegaron respuestas mientras tanto.
 
 ## 5. Termina el asistente y espera la verificación
 

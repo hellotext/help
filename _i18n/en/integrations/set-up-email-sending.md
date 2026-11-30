@@ -200,7 +200,7 @@ Then, in Outlook on the web for the mailbox of your sender address:
 3. Select **Keep a copy of forwarded messages**, so your mailbox keeps every email.
 4. Click **Save**.
 
-If the mailbox already forwards everything to another service, create an inbox rule with the action **Forward to** your Hellotext forwarding address instead, so both forwards keep working.
+If the mailbox already forwards everything to another service, create an inbox rule with the action **Redirect to** your Hellotext forwarding address instead, so both forwards keep working. Use **Redirect to**, not **Forward to**: a forwarded message appears to come from your own mailbox, so Hellotext ignores it and cannot tell which customer wrote it, while a redirected message keeps the customer as the sender.
 
 Microsoft does not send a confirmation code. The Hellotext page shows that the forward works once the first email arrives.
 
@@ -229,7 +229,12 @@ Emails you send from Hellotext do not appear in your mailbox's Sent folder.
 
 If the forwarding address was shared with someone who should not have it, click **Change address** below the address and confirm.
 
-The old address stops working immediately. Replace it with the new one in your Gmail or Outlook forwarding settings; Gmail sends a new confirmation code, which appears on the page as before. Until emails reach the new address, customers' replies to your Hellotext emails go directly to Hellotext again, so none are missed in between.
+The old address stops working immediately. Replace it with the new one in your Gmail or Outlook forwarding settings right away; Gmail sends a new confirmation code, which appears on the page as before.
+
+Until emails reach the new address:
+
+- Emails you send from Hellotext after the change let customers reply directly to Hellotext, so those replies reach the Inbox.
+- Replies to emails you sent before the change still go to your mailbox, which forwards them to the old address. They stay in your mailbox but do not reach the Inbox. Once your mailbox forwards to the new address, new replies reach the Inbox again; check your mailbox for any replies that arrived in between.
 
 ## 5. Finish the wizard and allow time for verification
 
