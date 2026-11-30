@@ -14,7 +14,7 @@ Originals of all five touched files, as on `main`, are in `captures/email-forwar
 | Section | Reader question | Decision |
 | --- | --- | --- |
 | Copy your forwarding address | Where is the address and what does the page look like before mail arrives? | Screenshot: title, address card with **Change address**, waiting notice. |
-| Forward from Gmail | Where does Gmail's code appear? | Screenshot: address card and Gmail code card with **Confirm in Gmail**, after the Gmail steps. |
+| Forward from Gmail | Where does Gmail's confirmation link appear? | Screenshot: address card and Gmail confirmation card with **Confirm in Gmail**, after the Gmail steps. Recaptured on 2026-11-30: Gmail now sends only a link, so the card no longer shows a code. |
 | Forward from Microsoft 365 | — | Prose: the steps happen in Microsoft's admin and Outlook, not in Hellotext. |
 | Check that forwarding works | — | Prose: the receiving state is a one-line notice already quoted in the text. |
 | What arrives / Where replies go / Change the address | — | Prose: conceptual, or a single link already shown in the first screenshot. |
