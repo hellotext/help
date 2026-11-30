@@ -49,9 +49,11 @@ Una conversación por correo utiliza tres direcciones o identidades:
 | --- | --- | --- |
 | **Remitente** | El nombre y la dirección de correo del negocio que aparecen como remitente del mensaje. | El remitente de correo asociado al canal de correo electrónico activo. |
 | **Destinatario** | La dirección del cliente que recibirá este mensaje. | La dirección de correo que eliges del perfil del cliente en el menú de destino. |
-| **Dirección de respuesta** | La dirección que utiliza la aplicación de correo del cliente cuando elige Responder. | Hellotext la proporciona automáticamente para asociar la respuesta con la conversación. |
+| **Dirección de respuesta** | La dirección que utiliza la aplicación de correo del cliente cuando elige Responder. | Hellotext la proporciona automáticamente para asociar la respuesta con la conversación, salvo que la casilla del remitente se reenvíe a Hellotext. |
 
 Por ejemplo, tu remitente puede ser `support@example.com` y tu cliente puede recibir el mensaje en `alex@example.com`. La dirección de respuesta puede ser distinta de `support@example.com`; así recibe Hellotext la respuesta para la conversación.
+
+Cuando [reenvías la casilla del remitente a Hellotext]({% link _integrations/set-up-email-sending.md %}#4-recibe-correos-en-hellotext-opcional), los correos de ese remitente ya no llevan una dirección de respuesta distinta. Los clientes responden a `support@example.com`: la respuesta llega a tu casilla y el reenvío la lleva al Inbox.
 
 El menú de destino muestra las direcciones de correo del cliente. No es una lista de los remitentes de tu negocio. Cuando eliges una dirección, Hellotext usa el remitente activo de la conversación de correo existente, si está disponible, o un canal de correo electrónico disponible para un destino nuevo.
 
@@ -161,7 +163,7 @@ Después de recibir un correo enviado desde Hellotext, el cliente debe:
 3. Mantener la dirección de respuesta que proporciona la aplicación de correo.
 4. Responder desde la misma dirección que recibió el mensaje.
 
-Hellotext asocia una respuesta compatible con el correo saliente original, el perfil del cliente y la conversación. Tu equipo puede leerla y responder desde el Inbox.
+Hellotext asocia una respuesta compatible con el correo saliente original, el perfil del cliente y la conversación. Tu equipo puede leerla y responder desde el Inbox. Cuando la casilla del remitente se reenvía a Hellotext, la respuesta llega al Inbox por el reenvío y se asocia con el correo original de la misma forma.
 
 Una respuesta puede incluir texto y adjuntos compatibles. El Inbox conserva elementos compatibles del correo recibido, como imágenes, tablas y listas, y puede agrupar el texto citado de mensajes anteriores. Algunos estilos o elementos del correo original pueden mostrarse de otra forma.
 
@@ -169,13 +171,15 @@ Una respuesta puede incluir texto y adjuntos compatibles. El Inbox conserva elem
 
 Para asociar una respuesta se espera la dirección del destinatario original. Si el cliente responde desde otra cuenta, o reenvía el correo a otra persona que luego responde, es posible que no se cree un mensaje asociado en el Inbox.
 
+Cuando la casilla del remitente se reenvía a Hellotext, una respuesta desde otra dirección igual llega al Inbox por el reenvío, pero en la conversación de la dirección que la envió, sin asociarse al correo ni al cliente originales.
+
 Cuando pruebes las respuestas, usa la misma dirección que recibió el correo y no cambies la dirección de respuesta proporcionada. El asunto del correo por sí solo no alcanza para asociar cualquier mensaje con la conversación.
 
 ### Correos nuevos enviados a la casilla existente de tu negocio
 
 Verificar un dominio de envío no traslada una casilla existente a Hellotext. Un correo nuevo escrito directamente a `support@example.com` sigue la configuración de recepción que ya tenga esa dirección.
 
-Enviar desde esa dirección en Hellotext y recibir respuestas mediante la dirección de respuesta proporcionada son funciones distintas de importar el historial de una casilla o recibir todos los correos nuevos enviados al dominio. Si necesitas una configuración más amplia de recepción, consúltala con el [soporte de Hellotext]({% link _troubleshooting-deliverability/contact-hellotext-support.md %}).
+Para que esos correos también lleguen al Inbox, [reenvía la casilla a Hellotext]({% link _integrations/set-up-email-sending.md %}#4-recibe-correos-en-hellotext-opcional). Tu casilla sigue recibiendo todos los correos, y Hellotext recibe una copia de cada correo nuevo como una conversación con el cliente que lo escribió. El reenvío abarca solo los correos nuevos; no importa el historial de tu casilla.
 
 ## Responsables de la conversación y ventanas de respuesta
 
@@ -249,6 +253,8 @@ Si el correo todavía se está enviando, espera a que termine el procesamiento. 
 ### La respuesta del cliente no aparece
 
 Confirma que el cliente haya respondido a un correo enviado desde Hellotext, que haya usado la dirección de respuesta proporcionada y que haya respondido desde la dirección del destinatario original. Revisa que el canal de envío siga activo y que el cliente o la conversación no se hayan bloqueado o eliminado.
+
+Si la casilla del remitente se reenvía a Hellotext, la respuesta llega primero a tu casilla. Comprueba que esté ahí y que la casilla siga reenviando a la dirección que aparece en la página **Recibe correos en Hellotext** del remitente; si el reenvío se detuvo o la dirección cambió, la respuesta queda en tu casilla.
 
 Las respuestas entrantes también deben superar las comprobaciones de recepción. Si una respuesta sigue sin aparecer, contacta al soporte con el mensaje original, la dirección del destinatario, la hora aproximada de la respuesta y si incluía adjuntos. No necesitas volver a crear el remitente solo para investigar una respuesta faltante.
 
