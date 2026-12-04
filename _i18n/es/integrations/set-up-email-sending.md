@@ -270,7 +270,7 @@ La página final dice **Remitente de correo agregado** y muestra la dirección d
   “Remitente de correo agregado” confirma que se guardó el remitente. El dominio todavía debe verificarse antes de que puedas usarlo para enviar correos. Hacer clic en Continuar o Terminar no omite la verificación.
 </div>
 
-Los cambios de DNS tardan en estar disponibles en internet. Pueden detectarse rápidamente, pero contempla hasta 72 horas para que se propaguen los cambios DNS de verificación del dominio.
+Los cambios de DNS tardan en estar disponibles en internet, aunque suelen detectarse en pocas horas. El servicio de envío comprueba los registros durante 72 horas desde que agregas el remitente o cambias su dominio, así que publícalos dentro de ese plazo. Si no los encuentra a tiempo, la verificación se detiene y no se reanuda sola; consulta [Pasaron más de 72 horas desde que agregaste el remitente](#verification-expired).
 
 Hellotext revisa automáticamente los remitentes pendientes cada cinco minutos. Una vez verificados el dominio de envío y su configuración DKIM, Hellotext activa el canal de correo electrónico del remitente. Puedes cerrar el asistente mientras esto ocurre; no necesitas mantener la página abierta.
 
@@ -356,7 +356,48 @@ Revisa lo siguiente con quien administra tu DNS:
 - Los registros de Cloudflare, si corresponde, están configurados como Solo DNS.
 - Estás usando las instrucciones más recientes de este remitente, especialmente si lo cambiaste o lo volviste a agregar.
 
-Espera a que se propaguen los cambios DNS y se realice la próxima revisión de Hellotext. Si los registros son correctos y el remitente sigue sin estar disponible después del período de propagación esperado, contacta al soporte. Evita eliminar y volver a crear el remitente solo para comprobar su progreso; vuelve a abrir **Ver instrucciones de configuración**.
+Espera a que se propaguen los cambios DNS y se realice la próxima revisión de Hellotext. Evita eliminar y volver a crear el remitente solo para comprobar su progreso; vuelve a abrir **Ver instrucciones de configuración**.
+
+Si el soporte de Hellotext te indica el resultado de la verificación, busca la causa en las secciones siguientes. Cada una explica qué encontró el servicio de envío al consultar tu DNS y qué debes corregir.
+
+#### Los registros DKIM no aparecen en el DNS {#dkim-records-not-found}
+
+El servicio de envío buscó los nombres de los registros DKIM y el DNS respondió que no existen. Suele ocurrir cuando:
+
+- Los registros todavía no se publicaron, o se guardaron como borrador sin aplicar los cambios.
+- Se agregaron en un proveedor de DNS que no es el activo para el dominio. El proveedor activo es el que indican los servidores de nombres (NS) del dominio, aunque el dominio se haya comprado en otra empresa.
+- El nombre quedó mal escrito, sin la parte `._domainkey` o con el dominio repetido, por ejemplo `example-token._domainkey.acme.com.acme.com`.
+- Se agregaron en la zona de otro dominio o subdominio.
+
+Quien administra tu DNS puede consultar cada nombre completo de Hellotext con una herramienta de consulta DNS. Por ejemplo, `dig CNAME example-token._domainkey.acme.com +short` debe devolver el valor de ese registro. Si no devuelve nada, el registro todavía no está publicado donde el servicio de envío lo busca.
+
+#### Los registros existen pero no son CNAME {#dkim-wrong-record-type}
+
+El nombre existe en tu DNS, pero no como registro CNAME. Pasa, por ejemplo, cuando se guarda como TXT o como A. Elimina esa entrada y vuelve a crearla eligiendo **CNAME** como tipo, con el mismo nombre y valor que muestra Hellotext. Un nombre con un registro CNAME no puede tener otros registros del mismo nombre.
+
+#### El valor de un registro no coincide {#dkim-wrong-value}
+
+El registro CNAME existe, pero apunta a un valor distinto del que espera el servicio de envío. Compara cada registro con **Ver instrucciones de configuración** y revisa que:
+
+- Cada nombre tenga el valor de su misma fila; los valores no se intercambiaron entre registros.
+- El valor esté completo, tal como lo muestra Hellotext, sin `https://`, espacios ni comillas.
+- Uses las instrucciones actuales del remitente. Si lo cambiaste o lo volviste a agregar, los registros anteriores ya no sirven.
+
+#### Error temporal al consultar el DNS {#dns-temporary-error}
+
+El servicio de envío no pudo completar la consulta porque el servidor DNS no respondió o tuvo un problema temporal. No necesitas cambiar nada: la verificación vuelve a intentarlo sola. Si el error se repite durante horas, pide a tu proveedor de DNS que revise si sus servidores responden para tu dominio. El plazo de 72 horas sigue corriendo mientras tanto.
+
+#### Pasaron más de 72 horas desde que agregaste el remitente {#verification-expired}
+
+El servicio de envío comprueba los registros durante 72 horas desde que agregas el remitente o cambias su dominio. Si en ese plazo no los encuentra correctos, la verificación se detiene y el remitente no se activa, aunque publiques o corrijas los registros después. Volver a guardar el remitente con **Editar** no reinicia la verificación.
+
+Para reiniciarla:
+
+1. Publica o corrige los tres registros DKIM con la lista de esta sección.
+2. Comprueba que cada nombre devuelva su valor en una herramienta de consulta DNS.
+3. Contacta al soporte de Hellotext e indica la dirección del remitente. El soporte reinicia la verificación con los mismos registros, así que no necesitas cambiarlos.
+
+Una vez reiniciada, Hellotext activa el remitente en su próxima revisión si encuentra los registros.
 
 ### Tu casilla habitual sigue recibiendo correos nuevos
 
