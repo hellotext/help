@@ -32,6 +32,7 @@ Status: bilingual text and wizard screenshots prepared on branch `meta-whatsapp-
 
   The business's CX contact gets a copy of each one. The section leaves that out, because it is an internal arrangement.
 - The Rails branch no longer emails when a phone number's quality rating drops: production received no `phone_number_quality_update` webhooks in the 30 days before 2026-12-04, so that email was dropped. The table above is the branch's complete list.
+- So step 4 turns off Meta's emails only for payments, template status and account status, the events in the table, and the section tells readers to keep every other WhatsApp email on, quality rating included, because Meta's email is their only warning for those (review comment on PR #431). Hellotext's emails cover the template statuses that need action; Meta's template approvals need none.
 - The wizard text comes from Hellotext master `3717f50d32`: `WhatsApp::ProfilesController` (catalog choice, connect), `WhatsApp::TemplatesController` (*Next* with nothing selected goes to phone numbers; *Save & Close* returns to Integrations), `WhatsApp::PhoneNumbersController`, the wizard views and their en/es locale files.
 
 ## Figures
@@ -41,6 +42,6 @@ Status: bilingual text and wizard screenshots prepared on branch `meta-whatsapp-
 
 ## Pending
 
-- In a real Meta Business Suite (EN and ES), confirm that WhatsApp notification types appear below **Business updates**, note their exact labels, and capture the toggles with demonstration data. Then name the types in step 3 and add the screenshot after step 4.
+- In a real Meta Business Suite (EN and ES), confirm that WhatsApp notification types appear below **Business updates**, note their exact labels, and capture the toggles with demonstration data. Then replace the topics in step 4 (payments, template status, account status, quality rating) with Meta's labels and add the screenshot after step 4.
 - Rendered review of both locales at desktop and mobile widths: the 10 wizard figures and the `#turn-off-meta-emails` anchor. The production build passes and renders 10 figures per locale with no old wizard images.
 - Rails follow-up: the "How to turn them off" link in the wizard's last screen points to this anchor.

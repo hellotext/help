@@ -263,7 +263,7 @@ Si la opción Submit request está deshabilitada, asegúrate primero de haber a�
 
 #### Desactivar los correos de WhatsApp de Meta {#turn-off-meta-emails}
 
-Hellotext le avisa a tu equipo por correo cuando algo en WhatsApp requiere acción, así que puedes desactivar los correos de notificación que Meta envía sobre tu cuenta de WhatsApp.
+Hellotext le avisa a tu equipo por correo de los problemas de WhatsApp que se listan abajo, así que puedes desactivar los correos de Meta sobre esos mismos problemas.
 
 Hellotext envía un correo cuando:
 
@@ -279,7 +279,9 @@ Para desactivar los correos de Meta:
 1. Ve a [**Configuración**](https://business.facebook.com/settings) en Meta Business Suite.
 2. Haz clic en *Notificaciones*.
 3. Debajo de *Actualizaciones del negocio*, busca las notificaciones de WhatsApp.
-4. Desactiva el botón de correo electrónico de cada una. Puedes dejar activado el de Meta Business Suite para seguir viéndolas ahí.
+4. Desactiva el botón de correo electrónico solo en las notificaciones de pagos, estado de plantillas y estado de la cuenta, que Hellotext ahora te envía por correo. Puedes dejar activado su botón de Meta Business Suite para seguir viéndolas ahí.
+
+Mantén activados los correos de Meta de todas las demás notificaciones de WhatsApp, incluida la calificación de calidad de los números de teléfono. Hellotext no envía correos sobre ellas, así que el correo de Meta es tu único aviso.
 
 Si otras personas de tu equipo también reciben los correos de Meta, pídeles que sigan los mismos pasos. Para más ayuda, consulta la guía de Meta [**Cambiar la configuración de notificaciones en Meta Business Suite**](https://www.facebook.com/business/help/486960815135452).
 
