@@ -270,7 +270,7 @@ The final page says **Email sender added** and displays the sender address. Clic
   “Email sender added” confirms that the sender has been saved. The domain still needs to be verified before you can use it to send emails. Clicking Continue or Finish does not bypass verification.
 </div>
 
-DNS changes take time to become visible across the internet. They may be picked up quickly, but allow up to 72 hours for domain-verification DNS changes to propagate.
+DNS changes take time to become visible across the internet, although they are usually picked up within a few hours. The sending service checks the records for 72 hours after you add the sender or change its domain, so publish them within that window. If it does not find them in time, verification stops and does not resume on its own; see [More than 72 hours have passed since you added the sender](#verification-expired).
 
 Hellotext checks pending senders automatically every five minutes. Once the sending domain and its DKIM configuration are verified, Hellotext activates the sender's Email channel. You can close the wizard while this happens; keeping the page open is not required.
 
@@ -356,7 +356,48 @@ Check the following with the person who manages your DNS:
 - Cloudflare records, if applicable, are set to DNS only.
 - You are using the latest instructions for this sender, especially after changing or re-adding it.
 
-Allow time for DNS propagation and Hellotext's next verification check. If the records are correct and the sender is still unavailable after the expected propagation period, contact support. Avoid deleting and recreating the sender just to check its progress; reopen **View setup instructions** instead.
+Allow time for DNS propagation and Hellotext's next verification check. Avoid deleting and recreating the sender just to check its progress; reopen **View setup instructions** instead.
+
+If Hellotext support tells you the verification result, find its cause in the following sections. Each one explains what the sending service found when it queried your DNS and what to correct.
+
+#### The DKIM records are not in DNS {#dkim-records-not-found}
+
+The sending service looked up the DKIM record names and DNS answered that they do not exist. This usually happens when:
+
+- The records have not been published yet, or were saved as a draft without applying the changes.
+- They were added at a DNS provider that is not active for the domain. The active provider is the one named by the domain's name servers (NS), even if the domain was bought from another company.
+- A name was mistyped, is missing `._domainkey`, or has the domain repeated, for example `example-token._domainkey.acme.com.acme.com`.
+- They were added in the zone of another domain or subdomain.
+
+The person who manages your DNS can look up each full Hellotext name with a DNS lookup tool. For example, `dig CNAME example-token._domainkey.acme.com +short` should return that record's value. If it returns nothing, the record is not yet published where the sending service looks for it.
+
+#### The records exist but are not CNAME records {#dkim-wrong-record-type}
+
+The name exists in your DNS, but not as a CNAME record. This happens, for example, when it is saved as TXT or A. Delete that entry and create it again with **CNAME** as the type, using the same name and value Hellotext shows. A name with a CNAME record cannot have other records with the same name.
+
+#### A record's value does not match {#dkim-wrong-value}
+
+The CNAME record exists, but it points to a different value from the one the sending service expects. Compare each record with **View setup instructions** and check that:
+
+- Each name has the value from its own row; the values were not swapped between records.
+- The value is complete, exactly as Hellotext shows it, without `https://`, spaces, or quotation marks.
+- You are using the sender's current instructions. If you changed or re-added it, the previous records no longer apply.
+
+#### Temporary error while querying DNS {#dns-temporary-error}
+
+The sending service could not complete the lookup because the DNS server did not answer or had a temporary problem. You do not need to change anything: verification tries again on its own. If the error keeps repeating for hours, ask your DNS provider to check that its servers answer for your domain. The 72-hour window keeps running in the meantime.
+
+#### More than 72 hours have passed since you added the sender {#verification-expired}
+
+The sending service checks the records for 72 hours after you add the sender or change its domain. If it does not find them correctly in that window, verification stops and the sender is not activated, even if you publish or fix the records later. Saving the sender again with **Edit** does not restart verification.
+
+To restart it:
+
+1. Publish or correct the three DKIM records using the checklist in this section.
+2. Check that each name returns its value in a DNS lookup tool.
+3. Contact Hellotext support and include the sender address. Support restarts verification with the same records, so you do not need to change them.
+
+Once restarted, Hellotext activates the sender at its next check if it finds the records.
 
 ### Your normal mailbox still receives new emails
 
