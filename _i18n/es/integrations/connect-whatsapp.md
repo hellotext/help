@@ -21,29 +21,72 @@ Antes de empezar asegúrate de lo siguiente:
 
 ## Empezando
 
-Para empezar, inicia sesión en Hellotext, entra a la cuenta de tu negocio y haz clic en *Opciones*.
+Para empezar, inicia sesión en Hellotext, entra a la cuenta de tu negocio y haz clic en *Ajustes*.
 
-Visita la sección *Integraciones* y haz clic en *Explorar integraciones*.
+Ve a *Integraciones* y haz clic en *Explorar integraciones*.
 
-<img src="images/integrations/whatsapp/es/integrations.jpeg" alt="" width="768" />
+<figure class="ht-editorial-visual ht-editorial-visual--screenshot" data-whatsapp-figure="integrations" aria-label="Explorar integraciones">
+  <div class="ht-editorial-visual__stage">
+    <div class="ht-editorial-visual__image-frame">
+      <img class="ht-editorial-visual__image" src="/images/editorial/connect-whatsapp-20261204/integrations-es.png" width="2400" height="1440" loading="lazy" decoding="async" alt="Página Ajustes, Integraciones de un negocio de ejemplo con un remitente de correo conectado y el botón Explorar integraciones." />
+    </div>
+  </div>
+  <figcaption class="ht-editorial-visual__caption">Interfaz real con datos ficticios: Integraciones antes de conectar WhatsApp.</figcaption>
+</figure>
 
-Desde Comunicación, haz clic en *WhatsApp*. 
+En *Comunicación*, haz clic en *WhatsApp*.
 
-<img src="images/integrations/whatsapp/es/choose-integration.jpeg" alt="" width="768" />
+<figure class="ht-editorial-visual ht-editorial-visual--screenshot" data-whatsapp-figure="choose-integration" aria-label="WhatsApp en Comunicación">
+  <div class="ht-editorial-visual__stage">
+    <div class="ht-editorial-visual__image-frame">
+      <img class="ht-editorial-visual__image" src="/images/editorial/connect-whatsapp-20261204/choose-integration-es.png" width="2400" height="1168" loading="lazy" decoding="async" alt="Integraciones de Comunicación: WhatsApp, Instagram, Messenger, Correo electrónico, Notificación push y TikTok." />
+    </div>
+  </div>
+  <figcaption class="ht-editorial-visual__caption">Interfaz real: WhatsApp es la primera tarjeta de Comunicación.</figcaption>
+</figure>
 
-En la siguiente pantalla, marca las dos casillas solo si tienes una cuenta de Meta Business Suite y un número de teléfono disponible para usar con WhatsApp y haz clic en *Continuar*.
+En la siguiente pantalla, marca las dos casillas solo si tienes una cuenta de Facebook con acceso a la Meta Business Suite de tu empresa y un número de teléfono disponible para usar con WhatsApp. Luego haz clic en *Siguiente*.
 
-<img src="images/integrations/whatsapp/es/getting-started.jpeg" alt="" width="768" />
+<figure class="ht-editorial-visual ht-editorial-visual--screenshot" data-whatsapp-figure="getting-started" aria-label="Marca los dos requisitos">
+  <div class="ht-editorial-visual__stage">
+    <div class="ht-editorial-visual__image-frame">
+      <img class="ht-editorial-visual__image" src="/images/editorial/connect-whatsapp-20261204/getting-started-es.png" width="2400" height="2360" loading="lazy" decoding="async" alt="Comienza con WhatsApp Business Platform, con los dos requisitos marcados y el botón Siguiente." />
+    </div>
+  </div>
+  <figcaption class="ht-editorial-visual__caption">Interfaz real: Siguiente se activa cuando marcas los dos requisitos.</figcaption>
+</figure>
+
+#### Elige si quieres crear un catálogo
+
+Hellotext te pregunta si quieres un catálogo de productos de WhatsApp, para que tus clientes puedan explorar y pedir tus productos desde tu perfil de WhatsApp Business. Elige *No ahora. Lo configuraré más tarde.* o *Sí, crear mi catálogo de WhatsApp ahora.* y haz clic en *Siguiente*.
+
+Si eliges que sí, el asistente agrega el paso *Elige tu catálogo* después de conectar WhatsApp, donde seleccionas el catálogo de Meta Commerce que Hellotext debe usar.
+
+<figure class="ht-editorial-visual ht-editorial-visual--screenshot" data-whatsapp-figure="catalog-choice" aria-label="Elige si quieres crear un catálogo">
+  <div class="ht-editorial-visual__stage">
+    <div class="ht-editorial-visual__image-frame">
+      <img class="ht-editorial-visual__image" src="/images/editorial/connect-whatsapp-20261204/catalog-choice-es.png" width="2400" height="1280" loading="lazy" decoding="async" alt="¿Quieres crear un catálogo de productos de WhatsApp?, con No ahora. Lo configuraré más tarde. seleccionado y el botón Siguiente." />
+    </div>
+  </div>
+  <figcaption class="ht-editorial-visual__caption">Interfaz real: este ejemplo continúa sin catálogo.</figcaption>
+</figure>
 
 #### Conecta tu WhatsApp
 
-Haz clic en *Crear tu perfil de WhatsApp Business*. Esto abrirá un formulario de registro de Meta como una ventana emergente. 
+Haz clic en *Crear tu perfil de WhatsApp Business*. Esto abre el formulario de registro de Meta en una ventana emergente.
 
 <div class="note">
   Si la ventana emergente no se abre, asegúrate de que el navegador no esté bloqueando las ventanas emergentes. A veces es necesario permitir que el navegador abra ventanas emergentes.
 </div>
 
-<img src="images/integrations/whatsapp/es/create-profile.jpeg" alt="" width="768" />
+<figure class="ht-editorial-visual ht-editorial-visual--screenshot" data-whatsapp-figure="create-profile" aria-label="Crear tu perfil de WhatsApp Business">
+  <div class="ht-editorial-visual__stage">
+    <div class="ht-editorial-visual__image-frame">
+      <img class="ht-editorial-visual__image" src="/images/editorial/connect-whatsapp-20261204/create-profile-es.png" width="2400" height="1600" loading="lazy" decoding="async" alt="Paso Crear perfil con el botón Crear tu perfil de WhatsApp Business y la información que debes tener a mano: nombre de marca, nombre legal de la empresa y dirección oficial." />
+    </div>
+  </div>
+  <figcaption class="ht-editorial-visual__caption">Interfaz real: el botón abre la ventana de registro de Meta.</figcaption>
+</figure>
 
 Sigue los pasos en las ventanas emergentes. Este es un proceso sencillo.
 
@@ -79,35 +122,72 @@ Ingresa el código de verificación y haz clic en *Next*.
 
 <img src="images/integrations/whatsapp/en/facebook8.jpeg" alt="" width="500" />
 
-Desde el asistente de Hellotext deberías ver un mensaje de confirmación como el siguiente. Haz clic en **Continuar**.
+De vuelta en el asistente de Hellotext, verás una confirmación como la siguiente. Haz clic en *Siguiente*.
 
-<img src="images/integrations/whatsapp/es/profile-created.jpeg" alt="" width="768" />
+<figure class="ht-editorial-visual ht-editorial-visual--screenshot" data-whatsapp-figure="profile-created" aria-label="Perfil de WhatsApp Business conectado">
+  <div class="ht-editorial-visual__stage">
+    <div class="ht-editorial-visual__image-frame">
+      <img class="ht-editorial-visual__image" src="/images/editorial/connect-whatsapp-20261204/profile-created-es.png" width="2400" height="1600" loading="lazy" decoding="async" alt="Paso Crear perfil después del registro de Meta: Perfil de WhatsApp Business conectado, el mensaje de éxito y el botón Siguiente." />
+    </div>
+  </div>
+  <figcaption class="ht-editorial-visual__caption">Interfaz real con datos ficticios: el perfil quedó conectado.</figcaption>
+</figure>
+
+En los pasos siguientes, *Guardar y Cerrar* guarda lo que elegiste y te lleva de vuelta a *Integraciones*, para que termines más tarde.
 
 #### Importa plantillas existentes
 
-Si no has trabajado con plantillas antes, puedes omitir haciendo clic en *Omitir & Continuar*.
+Si has trabajado con WhatsApp Business Platform, puedes importar tus plantillas existentes a Hellotext. Haz clic en *Importar todas las plantillas* o selecciona las plantillas que quieres importar.
 
-Si has trabajado con WhatsApp Business Platform, puedes importar cualquier plantilla existente a Hellotext. Para hacerlo, puedes hacer clic en *Importar todas las plantillas* o seleccionar manualmente las plantillas que deseas importar. 
+Para que Hellotext importe las plantillas nuevas a medida que las creas en WhatsApp Business Manager, haz clic en *Importar nuevas plantillas automáticamente*.
 
-Si aún estás creando plantillas en otro lugar que deseas que Hellotext importe a medida que se crean, haz clic en la opción *Importar nuevas plantillas automáticamente* y *Guardar & Continuar*. 
+Haz clic en *Siguiente*. Si todavía no tienes plantillas, haz clic en *Siguiente* sin seleccionar ninguna.
 
-<img src="images/integrations/whatsapp/es/import-templates.jpeg" alt="" width="768" />
+<figure class="ht-editorial-visual ht-editorial-visual--screenshot" data-whatsapp-figure="import-templates" aria-label="Importar plantillas existentes">
+  <div class="ht-editorial-visual__stage">
+    <div class="ht-editorial-visual__image-frame">
+      <img class="ht-editorial-visual__image" src="/images/editorial/connect-whatsapp-20261204/import-templates-es.png" width="2400" height="3240" loading="lazy" decoding="async" alt="Importar plantillas existentes, con Importar todas las plantillas, Importar nuevas plantillas automáticamente y tres plantillas de ejemplo para seleccionar." />
+    </div>
+  </div>
+  <figcaption class="ht-editorial-visual__caption">Interfaz real con datos ficticios: plantillas de una cuenta de WhatsApp Business de ejemplo.</figcaption>
+</figure>
 
 #### Elige números para importar
 
-Los perfiles de cuentas de WhatsApp Business pueden tener múltiples números de teléfono. Puedes importar todos los números de teléfono o seleccionar manualmente los que deseas importar. Haz clic en *Continuar* cuando hayas terminado.
+Una cuenta de WhatsApp Business puede tener más de un número de teléfono. *Importar todos los números de teléfono* viene seleccionado; para importar solo algunos, selecciónalos. Haz clic en *Siguiente*.
 
-<img src="images/integrations/whatsapp/es/import-phones.jpeg" alt="" width="768" />
+<figure class="ht-editorial-visual ht-editorial-visual--screenshot" data-whatsapp-figure="import-phones" aria-label="Seleccionar números de teléfono">
+  <div class="ht-editorial-visual__stage">
+    <div class="ht-editorial-visual__image-frame">
+      <img class="ht-editorial-visual__image" src="/images/editorial/connect-whatsapp-20261204/import-phones-es.png" width="2400" height="2100" loading="lazy" decoding="async" alt="Seleccionar números de teléfono, con Importar todos los números de teléfono seleccionado y dos números de ejemplo." />
+    </div>
+  </div>
+  <figcaption class="ht-editorial-visual__caption">Interfaz real con datos ficticios: dos números en la cuenta de ejemplo.</figcaption>
+</figure>
 
 #### Finalizar
 
-Ahora terminaste la integración con WhatsApp y Hellotext. Puedes comenzar a enviar y recibir mensajes de clientes, activar misiones o rutas por WhatsApp y enviar campañas. Haz clic en *Cerrar*.
+Hellotext importa tu perfil de WhatsApp Business. La página muestra *Importando...* durante unos segundos y luego *Estás listo para chatear con WhatsApp.* Puedes comenzar a enviar y recibir mensajes de clientes, activar misiones o rutas por WhatsApp y enviar campañas. Si tu negocio todavía no está verificado en Meta, la página también muestra los pasos para verificarlo y aumentar tus límites. Haz clic en *Cerrar*.
 
-<img src="images/integrations/whatsapp/es/done.jpeg" alt="" width="768" />
+<figure class="ht-editorial-visual ht-editorial-visual--screenshot" data-whatsapp-figure="done" aria-label="Estás listo para chatear con WhatsApp">
+  <div class="ht-editorial-visual__stage">
+    <div class="ht-editorial-visual__image-frame">
+      <img class="ht-editorial-visual__image" src="/images/editorial/connect-whatsapp-20261204/done-es.png" width="2400" height="1280" loading="lazy" decoding="async" alt="Estás listo para chatear con WhatsApp, con los pasos para verificar la cuenta de Meta Business y el botón Cerrar." />
+    </div>
+  </div>
+  <figcaption class="ht-editorial-visual__caption">Interfaz real: el último paso del asistente, para un negocio que todavía no está verificado en Meta.</figcaption>
+</figure>
 
-Deberías poder ver tus números de WhatsApp conectados.
+Tu número de WhatsApp ahora aparece en *Integraciones*, con su estado, su calificación de calidad y su límite de mensajes.
 
-<img src="images/integrations/whatsapp/es/ready.jpeg" alt="" width="768" />
+<figure class="ht-editorial-visual ht-editorial-visual--screenshot" data-whatsapp-figure="ready" aria-label="Número de WhatsApp conectado">
+  <div class="ht-editorial-visual__stage">
+    <div class="ht-editorial-visual__image-frame">
+      <img class="ht-editorial-visual__image" src="/images/editorial/connect-whatsapp-20261204/ready-es.png" width="2400" height="1440" loading="lazy" decoding="async" alt="Página Integraciones con el número de WhatsApp de ejemplo +15550100123: Conectado, Alta calidad, 1.000 Clientes/24 horas." />
+    </div>
+  </div>
+  <figcaption class="ht-editorial-visual__caption">Interfaz real con datos ficticios: el número conectado en Integraciones.</figcaption>
+</figure>
 
 Luego, revisa [Fundamentos del canal de WhatsApp]({% link _numbers/whatsapp-channel-fundamentals.md %}) para preparar consentimiento, plantillas, responsables de Inbox, misiones, campañas y reportes antes de lanzar.
 
@@ -180,6 +260,30 @@ Haz clic en *Profile* y desde Official business account haz clic en *Submit requ
 <img src="images/integrations/whatsapp/en/green-badge-3.jpeg" alt="" width="768" />
    
 Si la opción Submit request está deshabilitada, asegúrate primero de haber añadido un método de pago a tu cuenta de WhatsApp Business y de que tu empresa ya esté verificada.
+
+#### Desactivar los correos de WhatsApp de Meta {#turn-off-meta-emails}
+
+Hellotext le avisa a tu equipo por correo de los problemas de WhatsApp que se listan abajo, así que puedes desactivar los correos de Meta sobre esos mismos problemas.
+
+Hellotext envía un correo cuando:
+
+- Meta detiene tus mensajes por un problema de pago en tu cuenta de WhatsApp.
+- Meta rechaza, pausa o desactiva una de tus plantillas.
+- Meta pausa o desactiva la plantilla de una campaña programada o en envío.
+- Meta desactiva tu cuenta de WhatsApp, programa su desactivación o la restringe.
+
+Los correos llegan al Dueño y a los Administradores de tu cuenta de Hellotext. Los de plantillas también llegan a los Managers, y los de campañas, a quien creó la campaña.
+
+Para desactivar los correos de Meta:
+
+1. Ve a [**Configuración**](https://business.facebook.com/settings) en Meta Business Suite.
+2. Haz clic en *Notificaciones*.
+3. Debajo de *Actualizaciones del negocio*, busca las notificaciones de WhatsApp.
+4. Desactiva el botón de correo electrónico solo en las notificaciones de pagos, estado de plantillas y estado de la cuenta, que Hellotext ahora te envía por correo. Puedes dejar activado su botón de Meta Business Suite para seguir viéndolas ahí.
+
+Mantén activados los correos de Meta de todas las demás notificaciones de WhatsApp, incluida la calificación de calidad de los números de teléfono. Hellotext no envía correos sobre ellas, así que el correo de Meta es tu único aviso.
+
+Si otras personas de tu equipo también reciben los correos de Meta, pídeles que sigan los mismos pasos. Para más ayuda, consulta la guía de Meta [**Cambiar la configuración de notificaciones en Meta Business Suite**](https://www.facebook.com/business/help/486960815135452).
 
 <a name="problemas"></a>
 ## Solución de problemas
