@@ -181,6 +181,28 @@ Click on *Profile* and from Official business account click on *Submit request* 
    
 If Submit request is disabled make sure first that you have added a payment method to your WhatsApp Business Account and you have your business already verified.
 
+#### Turn off Meta's WhatsApp emails {#turn-off-meta-emails}
+
+Hellotext emails your team when something on WhatsApp needs action, so you can turn off the notification emails Meta sends about your WhatsApp account.
+
+Hellotext sends an email when:
+
+- Meta stops your messages because of a payment problem on your WhatsApp account.
+- Meta rejects, pauses or disables one of your templates.
+- Meta pauses or disables the template of a campaign that is scheduled or sending.
+- Meta disables your WhatsApp account, schedules it to be disabled, or restricts it.
+
+The emails go to the Owner and Administrators of your Hellotext account. Template emails also go to Managers, and campaign emails go to the person who created the campaign.
+
+To turn off Meta's emails:
+
+1. Go to [**Settings**](https://business.facebook.com/settings) in Meta Business Suite.
+2. Click *Notifications*.
+3. Below *Business updates*, find the WhatsApp notifications.
+4. Turn off the email toggle for each one. You can leave the Meta Business Suite toggle on to keep seeing them there.
+
+If other people on your team also get Meta's emails, ask them to follow the same steps. For more help, see Meta's guide [**Change your notification settings in Meta Business Suite**](https://www.facebook.com/business/help/486960815135452).
+
 <a name="troubleshooting"></a>
 ## Troubleshooting
 

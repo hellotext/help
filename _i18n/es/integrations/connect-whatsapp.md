@@ -181,6 +181,28 @@ Haz clic en *Profile* y desde Official business account haz clic en *Submit requ
    
 Si la opción Submit request está deshabilitada, asegúrate primero de haber añadido un método de pago a tu cuenta de WhatsApp Business y de que tu empresa ya esté verificada.
 
+#### Desactivar los correos de WhatsApp de Meta {#turn-off-meta-emails}
+
+Hellotext le avisa a tu equipo por correo cuando algo en WhatsApp requiere acción, así que puedes desactivar los correos de notificación que Meta envía sobre tu cuenta de WhatsApp.
+
+Hellotext envía un correo cuando:
+
+- Meta detiene tus mensajes por un problema de pago en tu cuenta de WhatsApp.
+- Meta rechaza, pausa o desactiva una de tus plantillas.
+- Meta pausa o desactiva la plantilla de una campaña programada o en envío.
+- Meta desactiva tu cuenta de WhatsApp, programa su desactivación o la restringe.
+
+Los correos llegan al Dueño y a los Administradores de tu cuenta de Hellotext. Los de plantillas también llegan a los Managers, y los de campañas, a quien creó la campaña.
+
+Para desactivar los correos de Meta:
+
+1. Ve a [**Configuración**](https://business.facebook.com/settings) en Meta Business Suite.
+2. Haz clic en *Notificaciones*.
+3. Debajo de *Actualizaciones del negocio*, busca las notificaciones de WhatsApp.
+4. Desactiva el botón de correo electrónico de cada una. Puedes dejar activado el de Meta Business Suite para seguir viéndolas ahí.
+
+Si otras personas de tu equipo también reciben los correos de Meta, pídeles que sigan los mismos pasos. Para más ayuda, consulta la guía de Meta [**Cambiar la configuración de notificaciones en Meta Business Suite**](https://www.facebook.com/business/help/486960815135452).
+
 <a name="problemas"></a>
 ## Solución de problemas
 
