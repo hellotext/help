@@ -1,12 +1,22 @@
-# Turn off Meta's WhatsApp emails
+# Turn off Meta's WhatsApp emails, and the current WhatsApp wizard
 
-Status: bilingual text prepared on branch `meta-whatsapp-emails-guide`; browser review, the Meta menu check and publication are pending. Publish only after the Hellotext WhatsApp alert emails (hellotext/hellotext#7457) are deployed, because the section tells customers those emails replace Meta's.
+Status: bilingual text and wizard screenshots prepared on branch `meta-whatsapp-emails-guide`; browser review, the Meta menu check and publication are pending. Publish only after the Hellotext WhatsApp alert emails (hellotext/hellotext#7457) are deployed, because the new section tells customers those emails replace Meta's.
 
 ## Scope and originals
 
 - `integrations/connect-whatsapp.md` (en/es): one new subsection at the end of **Next Steps** / **Próximos pasos**, after the green badge and before troubleshooting. Its fixed anchor `#turn-off-meta-emails` is the same in both locales, so the last screen of the Hellotext WhatsApp wizard can link to it with `help_guide_url(permalink: 'integrations.whatsapp', section: 'turn-off-meta-emails')`.
+- Same article, **Getting started** / **Empezando**: the Hellotext wizard walkthrough now follows the current wizard, with new screenshots (below). Changes:
+  - The catalog choice step is new: *Choose whether to create a catalog* / *Elige si quieres crear un catálogo*, and what choosing yes adds (*Choose your catalog* after connecting).
+  - Button names now match the app: *Next* / *Siguiente* instead of *Continue*, *Skip & Continue* and *Save & Continue*. One sentence explains *Save & Close* / *Guardar y Cerrar*.
+  - Templates: with none to import, click *Next* without selecting any (there is no skip button any more).
+  - Phone numbers: *Import all phone numbers* is selected by default.
+  - Finish: the *Importing...* state, and the verification steps the last screen shows for unverified businesses.
+  - The connected number in Integrations shows its status, quality and limit.
+  - Spanish: *Opciones* → *Ajustes*, the menu's current name.
+- The Meta signup popup steps (`facebook1-8.jpeg`) are Meta's screens and are unchanged.
+- The 18 old wizard JPEGs (`images/integrations/whatsapp/{en,es}/{integrations,choose-integration,getting-started,create-profile,profile-created,import-templates,import-phones,done,ready}.jpeg`) are removed; only this article used them (and the snapshots under `originals/`, which are not built).
 - Originals as on `main` are in `originals/meta-whatsapp-emails-20261204/`. SHA-256: EN `88fbc4e5b5e752cb5753a583ed7b1256c3b1d54ee0b96796ebc96a4d678076b9`, ES `3226cd98446348a02c467b83b356ee84df29f53fb9a2c37c7b5756c72ce23e96`.
-- Titles, routes, links, the rest of the guide and its publication state are unchanged.
+- Titles, routes, the rest of the guide and its publication state are unchanged.
 
 ## Evidence
 
@@ -21,14 +31,16 @@ Status: bilingual text prepared on branch `meta-whatsapp-emails-guide`; browser 
 | The WhatsApp account is disabled, scheduled to be disabled, or restricted | Owner and Administrators |
 
   The business's CX contact gets a copy of each one. The section leaves that out, because it is an internal arrangement.
-- The Rails branch also emails when a phone number's quality rating drops. The section leaves it out: Meta's `phone_number_quality_update` reference lists only onboarding and throughput events, so that email may never be sent. Readers should not turn off Meta's quality emails on the strength of it.
+- The Rails branch no longer emails when a phone number's quality rating drops: production received no `phone_number_quality_update` webhooks in the 30 days before 2026-12-04, so that email was dropped. The table above is the branch's complete list.
+- The wizard text comes from Hellotext master `3717f50d32`: `WhatsApp::ProfilesController` (catalog choice, connect), `WhatsApp::TemplatesController` (*Next* with nothing selected goes to phone numbers; *Save & Close* returns to Integrations), `WhatsApp::PhoneNumbersController`, the wizard views and their en/es locale files.
 
-## Figure decision
+## Figures
 
-No screenshots yet. The useful capture is Meta Business Suite's **Notifications** page with the WhatsApp email toggles, and capturing it needs a signed-in business portfolio. Step 3 says "find the WhatsApp notifications" without naming them for the same reason.
+- Wizard screenshots: 10 per locale in `images/editorial/connect-whatsapp-20261204/`, captured on 2026-12-04 from the local application at master `3717f50d32` with fictional data (Café Norte, fictional Meta IDs, +1 555-010-01xx numbers, fictional templates). Meta's API was stubbed and no message was sent. The scripts, the stub and the full capture record (crop, viewport, density, color profile and SHA-256 of each file) are in `captures/connect-whatsapp-20261204/`. Chrome embedded the Display P3 profile itself, so the published files are Chrome's bytes and also the originals.
+- Turn off Meta's emails: still no screenshot. The useful capture is Meta Business Suite's **Notifications** page with the WhatsApp email toggles, and capturing it needs a signed-in business portfolio. Step 3 says "find the WhatsApp notifications" without naming them for the same reason.
 
 ## Pending
 
 - In a real Meta Business Suite (EN and ES), confirm that WhatsApp notification types appear below **Business updates**, note their exact labels, and capture the toggles with demonstration data. Then name the types in step 3 and add the screenshot after step 4.
-- Rendered review of both locales at desktop and mobile widths, including the `#turn-off-meta-emails` anchor.
+- Rendered review of both locales at desktop and mobile widths: the 10 wizard figures and the `#turn-off-meta-emails` anchor. The production build passes and renders 10 figures per locale with no old wizard images.
 - Rails follow-up: the "How to turn them off" link in the wizard's last screen points to this anchor.
