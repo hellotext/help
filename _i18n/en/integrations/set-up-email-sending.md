@@ -270,7 +270,7 @@ The final page says **Email sender added** and displays the sender address. Clic
   “Email sender added” confirms that the sender has been saved. The domain still needs to be verified before you can use it to send emails. Clicking Continue or Finish does not bypass verification.
 </div>
 
-DNS changes take time to become visible across the internet, although they are usually picked up within a few hours. The sending service checks the records for 72 hours after you add the sender or change its domain, so publish them within that window. If it does not find them in time, verification stops and does not resume on its own; see [More than 72 hours have passed since you added the sender](#verification-expired).
+DNS changes take time to become visible across the internet, although they are usually picked up within a few hours. The sending service checks the records for 72 hours after you add the sender or change its domain, so publish them within that window. If it does not find them in time, verification stops; Hellotext keeps checking the records for 14 days and restarts it as soon as they are right. See [More than 72 hours have passed since you added the sender](#verification-expired).
 
 Hellotext checks pending senders automatically every five minutes. Once the sending domain and its DKIM configuration are verified, Hellotext activates the sender's Email channel. You can close the wizard while this happens; keeping the page open is not required.
 
@@ -358,7 +358,7 @@ Check the following with the person who manages your DNS:
 
 Allow time for DNS propagation and Hellotext's next verification check. Avoid deleting and recreating the sender just to check its progress; reopen **View setup instructions** instead.
 
-If Hellotext support tells you the verification result, find its cause in the following sections. Each one explains what the sending service found when it queried your DNS and what to correct.
+In **Settings > Integrations**, the sender's label shows the result of the latest verification, and its **Troubleshoot** link opens the matching section. Each section explains what the sending service found when it queried your DNS and what to correct.
 
 #### The DKIM records are not in DNS {#dkim-records-not-found}
 
@@ -389,15 +389,23 @@ The sending service could not complete the lookup because the DNS server did not
 
 #### More than 72 hours have passed since you added the sender {#verification-expired}
 
-The sending service checks the records for 72 hours after you add the sender or change its domain. If it does not find them correctly in that window, verification stops and the sender is not activated, even if you publish or fix the records later. Saving the sender again with **Edit** does not restart verification.
+The sending service checks the records for 72 hours after you add the sender or change its domain. If it does not find them correctly in that window, verification stops and the sender shows **Verification stopped**. Saving the sender again with **Edit** does not restart it.
 
-To restart it:
+From then on, Hellotext checks the three DKIM records once a day for 14 days. As soon as it finds them correct, it restarts verification with the same records, so you do not need to change them, and the sending service checks them again for 72 hours. When the sender is verified, we email the business owner.
+
+For verification to restart:
 
 1. Publish or correct the three DKIM records using the checklist in this section.
 2. Check that each name returns its value in a DNS lookup tool.
-3. Contact Hellotext support and include the sender address. Support restarts verification with the same records, so you do not need to change them.
 
-Once restarted, Hellotext activates the sender at its next check if it finds the records.
+If 14 days pass without correct records, Hellotext stops checking and emails the business owner. Once you fix them, restart verification yourself:
+
+1. Go to **Settings > Integrations**.
+2. Find the email sender by its name and address.
+3. Open its three-dot menu.
+4. Select **Retry verification**.
+
+You can also retry earlier, without waiting for the daily check.
 
 ### Your normal mailbox still receives new emails
 

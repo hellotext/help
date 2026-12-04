@@ -270,7 +270,7 @@ La página final dice **Remitente de correo agregado** y muestra la dirección d
   “Remitente de correo agregado” confirma que se guardó el remitente. El dominio todavía debe verificarse antes de que puedas usarlo para enviar correos. Hacer clic en Continuar o Terminar no omite la verificación.
 </div>
 
-Los cambios de DNS tardan en estar disponibles en internet, aunque suelen detectarse en pocas horas. El servicio de envío comprueba los registros durante 72 horas desde que agregas el remitente o cambias su dominio, así que publícalos dentro de ese plazo. Si no los encuentra a tiempo, la verificación se detiene y no se reanuda sola; consulta [Pasaron más de 72 horas desde que agregaste el remitente](#verification-expired).
+Los cambios de DNS tardan en estar disponibles en internet, aunque suelen detectarse en pocas horas. El servicio de envío comprueba los registros durante 72 horas desde que agregas el remitente o cambias su dominio, así que publícalos dentro de ese plazo. Si no los encuentra a tiempo, la verificación se detiene; Hellotext sigue revisando los registros durante 14 días y la reinicia en cuanto estén bien. Consulta [Pasaron más de 72 horas desde que agregaste el remitente](#verification-expired).
 
 Hellotext revisa automáticamente los remitentes pendientes cada cinco minutos. Una vez verificados el dominio de envío y su configuración DKIM, Hellotext activa el canal de correo electrónico del remitente. Puedes cerrar el asistente mientras esto ocurre; no necesitas mantener la página abierta.
 
@@ -358,7 +358,7 @@ Revisa lo siguiente con quien administra tu DNS:
 
 Espera a que se propaguen los cambios DNS y se realice la próxima revisión de Hellotext. Evita eliminar y volver a crear el remitente solo para comprobar su progreso; vuelve a abrir **Ver instrucciones de configuración**.
 
-Si el soporte de Hellotext te indica el resultado de la verificación, busca la causa en las secciones siguientes. Cada una explica qué encontró el servicio de envío al consultar tu DNS y qué debes corregir.
+En **Ajustes > Integraciones**, la etiqueta del remitente muestra el resultado de la última verificación, y su enlace **Solucionar problemas** abre la sección que corresponde. Cada sección explica qué encontró el servicio de envío al consultar tu DNS y qué debes corregir.
 
 #### Los registros DKIM no aparecen en el DNS {#dkim-records-not-found}
 
@@ -389,15 +389,23 @@ El servicio de envío no pudo completar la consulta porque el servidor DNS no re
 
 #### Pasaron más de 72 horas desde que agregaste el remitente {#verification-expired}
 
-El servicio de envío comprueba los registros durante 72 horas desde que agregas el remitente o cambias su dominio. Si en ese plazo no los encuentra correctos, la verificación se detiene y el remitente no se activa, aunque publiques o corrijas los registros después. Volver a guardar el remitente con **Editar** no reinicia la verificación.
+El servicio de envío comprueba los registros durante 72 horas desde que agregas el remitente o cambias su dominio. Si en ese plazo no los encuentra correctos, la verificación se detiene y el remitente muestra **Verificación detenida**. Volver a guardar el remitente con **Editar** no la reinicia.
 
-Para reiniciarla:
+Desde entonces, Hellotext revisa los tres registros DKIM una vez al día durante 14 días. En cuanto los encuentra correctos, reinicia la verificación con los mismos registros, así que no necesitas cambiarlos, y el servicio de envío vuelve a comprobarlos durante 72 horas. Cuando el remitente quede verificado, avisamos por correo al dueño del negocio.
+
+Para que se reinicie:
 
 1. Publica o corrige los tres registros DKIM con la lista de esta sección.
 2. Comprueba que cada nombre devuelva su valor en una herramienta de consulta DNS.
-3. Contacta al soporte de Hellotext e indica la dirección del remitente. El soporte reinicia la verificación con los mismos registros, así que no necesitas cambiarlos.
 
-Una vez reiniciada, Hellotext activa el remitente en su próxima revisión si encuentra los registros.
+Si pasan los 14 días sin que los registros estén correctos, Hellotext deja de revisarlos y se lo avisa por correo al dueño del negocio. Cuando los corrijas, reinicia la verificación tú mismo:
+
+1. Ve a **Ajustes > Integraciones**.
+2. Busca el remitente de correo por su nombre y dirección.
+3. Abre su menú de tres puntos.
+4. Selecciona **Reintentar verificación**.
+
+También puedes reintentarla antes, sin esperar la revisión diaria.
 
 ### Tu casilla habitual sigue recibiendo correos nuevos
 
