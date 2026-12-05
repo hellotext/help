@@ -263,6 +263,8 @@ If Submit request is disabled make sure first that you have added a payment meth
 
 #### Turn off Meta's WhatsApp emails {#turn-off-meta-emails}
 
+Playbooks create many personalized templates to reach each customer, and Meta emails your team about every one of them. Those emails can flood your inbox and bury the ones that need action.
+
 Hellotext emails your team about the WhatsApp problems below, so you can turn off Meta's emails about the same problems.
 
 Hellotext sends an email when:
