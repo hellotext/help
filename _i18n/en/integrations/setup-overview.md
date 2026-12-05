@@ -37,6 +37,7 @@ Choose the guide that matches your store:
 - [Connect WooCommerce]({% link _integrations/connect-woo.md %})
 - [Connect VTEX]({% link _integrations/connect-vtex.md %})
 - [Connect Magento]({% link _integrations/connect-magento.md %})
+- [Connect Tiendanube]({% link _integrations/connect-tiendanube.md %})
 - [Connect BigCommerce]({% link _integrations/connect-bigcommerce.md %})
 - [Connect Mercado Libre]({% link _integrations/connect-mercado-libre.md %})
 

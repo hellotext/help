@@ -49,9 +49,11 @@ An email conversation uses three addresses or identities:
 | --- | --- | --- |
 | **Sender** | The name and business email address shown as the sender of the message. | The email sender associated with the active Email channel. |
 | **Recipient** | The customer's address that will receive this message. | The email address you select from the customer's profile in the destination menu. |
-| **Reply address** | The address the customer's email application uses when they choose Reply. | Hellotext supplies it automatically so it can associate the response with the conversation. |
+| **Reply address** | The address the customer's email application uses when they choose Reply. | Hellotext supplies it automatically so it can associate the response with the conversation, unless the sender's mailbox is forwarded to Hellotext. |
 
 For example, your sender might be `support@example.com` and your customer might receive the message at `alex@example.com`. The reply address can be different from `support@example.com`; that is how Hellotext receives the response for the conversation.
+
+Once you [forward the sender's mailbox to Hellotext]({% link _integrations/set-up-email-sending.md %}#4-receive-emails-in-hellotext-optional), emails from that sender no longer carry a separate reply address. Customers reply to `support@example.com` itself: the reply arrives in your mailbox, and the forward brings it to the Inbox.
 
 The destination menu lists the customer's email addresses. It is not a list of your business's senders. When you choose an address, Hellotext uses the existing Email conversation's active sender when available, or an available Email channel for a new destination.
 
@@ -161,7 +163,7 @@ After receiving an email sent from Hellotext, the customer should:
 3. Keep the reply address supplied by the email application.
 4. Reply from the same email address that received the message.
 
-Hellotext associates a supported reply with the original outgoing email, customer profile, and conversation. Your team can then read and answer it from the Inbox.
+Hellotext associates a supported reply with the original outgoing email, customer profile, and conversation. Your team can then read and answer it from the Inbox. When the sender's mailbox is forwarded to Hellotext, the reply reaches the Inbox through the forward and is associated with the original email the same way.
 
 A reply can include text and supported attachments. The Inbox retains supported elements of the received email, such as images, tables, and lists, and can group quoted text from earlier messages. Some styles or elements of the original email may appear differently.
 
@@ -169,13 +171,15 @@ A reply can include text and supported attachments. The Inbox retains supported 
 
 Reply matching expects the original recipient's email address. A customer replying from another account, or forwarding the email to someone else who then replies, may not create a matching Inbox message.
 
+When the sender's mailbox is forwarded to Hellotext, a reply from another address still reaches the Inbox through the forward, but in the conversation of the address that sent it, not linked to the original email or customer.
+
 When testing replies, use the same address that received the email and leave the supplied reply address unchanged. The email subject alone is not enough to associate an arbitrary message with the conversation.
 
 ### New emails sent to your existing business mailbox
 
 Verifying a sending domain does not move an existing mailbox into Hellotext. A new email written directly to `support@example.com` continues to follow that address's existing incoming-mail setup.
 
-Sending from that address in Hellotext and receiving replies through the supplied reply address are separate from importing mailbox history or receiving every new email sent to the domain. If you need broader incoming-mail routing, discuss the setup with [Hellotext support]({% link _troubleshooting-deliverability/contact-hellotext-support.md %}).
+To have those emails arrive in the Inbox as well, [forward the mailbox to Hellotext]({% link _integrations/set-up-email-sending.md %}#4-receive-emails-in-hellotext-optional). Your mailbox keeps receiving every email, and Hellotext receives a copy of each new one as a conversation with the customer who wrote it. Forwarding covers new emails only; it does not import your mailbox's history.
 
 ## Conversation ownership and reply windows
 
@@ -249,6 +253,8 @@ If the email is still sending, give processing time to complete. If it failed, r
 ### The customer's reply does not appear
 
 Confirm that the customer replied to an email sent from Hellotext, used the supplied reply address, and replied from the original recipient address. Check that the sending channel is still active and that the customer or conversation has not been blocked or removed.
+
+If the sender's mailbox is forwarded to Hellotext, the reply first arrives in your mailbox. Check that it is there and that the mailbox still forwards to the address shown on the sender's **Receive emails in Hellotext** page; if the forward stopped or the address was changed, the reply stays in your mailbox.
 
 Incoming replies must also pass the receiving checks. If a reply still does not appear, contact support with the original message, recipient address, approximate reply time, and whether the reply included attachments. There is no need to recreate the sender just to investigate a missing reply.
 
