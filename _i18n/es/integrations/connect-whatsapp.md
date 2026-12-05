@@ -263,6 +263,8 @@ Si la opción Submit request está deshabilitada, asegúrate primero de haber a�
 
 #### Desactivar los correos de WhatsApp de Meta {#turn-off-meta-emails}
 
+Las misiones crean muchas plantillas personalizadas para llegar a cada cliente, y Meta le envía un correo a tu equipo por cada una. Esos correos pueden llenar tu bandeja y esconder los que requieren acción.
+
 Hellotext le avisa a tu equipo por correo de los problemas de WhatsApp que se listan abajo, así que puedes desactivar los correos de Meta sobre esos mismos problemas.
 
 Hellotext envía un correo cuando:
