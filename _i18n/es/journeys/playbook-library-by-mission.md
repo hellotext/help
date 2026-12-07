@@ -66,6 +66,7 @@ Opciones comunes incluyen:
 - **[Completa el Look]({% link _journeys/complete-the-look-playbook.md %}):** propone complementos a partir de un pedido confirmado elegible y sus productos.
 - **[Alerta de Baja de Precio]({% link _journeys/price-drop-pouncer.md %}):** notifica automáticamente a compradores interesados cuando baja el precio de un producto.
 - **[Vuelta a Stock]({% link _journeys/back-in-stock-pounce.md %}):** alerta cuando un producto vuelve a estar disponible.
+- **[Últimas Unidades]({% link _journeys/low-stock-pounce.md %}):** avisa a compradores interesados cuando a un producto le quedan pocas unidades.
 
 Estas misiones normalmente dependen de señales de producto, carrito, checkout, catálogo, stock, precio y compra.
 

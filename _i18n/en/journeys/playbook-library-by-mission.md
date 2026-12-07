@@ -66,6 +66,7 @@ Common options include:
 - **[Complete-the-Look]({% link _journeys/complete-the-look-playbook.md %}):** propose complements from an eligible confirmed order and its products.
 - **[Price-Drop Pouncer]({% link _journeys/price-drop-pouncer.md %}):** notify interested shoppers automatically when a product price drops.
 - **[Back-in-Stock Pounce]({% link _journeys/back-in-stock-pounce.md %}):** alert shoppers when an item is available again.
+- **[Low-Stock Pounce]({% link _journeys/low-stock-pounce.md %}):** tell interested shoppers when a product is down to its last few units.
 
 These playbooks usually depend on product, cart, checkout, catalog, stock, price, and purchase signals.
 
