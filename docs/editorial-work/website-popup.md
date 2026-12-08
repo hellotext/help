@@ -119,3 +119,18 @@ Section review:
 - Every other section and all figures are unchanged.
 
 Pending: the Settings screenshot (`settings-en.png`, `settings-es.png`) predates the field. Recapture it from the protected fixture once #7597 is deployed, with **Don't show bubble** selected so **After closing** shows; until then the text names the field without a figure. Publish this change only after #7597 and hellotext.js#109 are live.
+
+## Follow-up: image-only popups — 2026-12-08
+
+Rails hellotext/hellotext#7600 and hellotext.js#110 (3.1.3) add **Settings** › **Content** › **Image only** (`popups.kind`). An image popup is one image linked to a URL, with an optional image description (its `alt`). A click opens the link in the same tab, gets `utm_source=hellotext` unless the link has a `utm_source`, hides the popup for good in that browser and counts as the image step's completion. The wizard skips coupon and journey assignment. Publishing needs an image for every targeted device and the link. A published popup switched to an image before it has both leaves the store until published again, with an editor notice until the link is set. Originals preserved in `originals/popup-image-only/`.
+
+Section review:
+- When to use Website Popup: one bullet pointing to the new section.
+- Create the popup: steps 4 and 6 mention the image and the skipped assignment.
+- New section "Show an image instead of a form" before "Configure style, layout, and opening behavior": switching, the editor in image mode, website behaviour, report, publishing requirements, the off-store case, copy advice. Prose only.
+- Configure style, layout, and opening behavior: the Settings row names Content; "When a visitor closes the popup" adds the image click.
+- Choose the right image size: one paragraph with image-popup sizes (448 px desktop, up to 350 px mobile, served up to 1200 px and 700 px wide).
+- Assign a coupon and journey, Test before publishing, If the popup does not appear: one line each.
+- All figures unchanged.
+
+Pending: no figure shows image mode yet. Capture the editor in image mode and the Link panel from the protected fixture once #7600 is deployed. The image toolbar labels **Replace**, **New Image** and **New mobile image** are hard-coded in English in the editor, so the Spanish text names **Replace** as shown. Publish this change only after #7600 and hellotext.js#110 are live.
