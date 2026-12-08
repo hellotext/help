@@ -26,6 +26,7 @@ Usa Popup de Sitio Web cuando quieres:
 - Usar más de un paso para mantener breve la primera interacción.
 - Adaptar la experiencia para mobile y desktop.
 - Iniciar una ruta de bienvenida después de la suscripción.
+- Mostrar una sola imagen que lleva a una página, sin pedir datos. Consulta **Muestra una imagen en lugar de un formulario** más abajo.
 
 Usa un [Formulario Web]({% link _captures/forms.md %}) cuando el formulario deba vivir dentro de la página en lugar de abrirse sobre ella. Usa un [Link Compartible]({% link _captures/shareable-link.md %}) cuando el opt-in comience fuera de tu sitio, por ejemplo desde redes sociales, un anuncio o un email.
 
@@ -49,9 +50,9 @@ Para revisar elegibilidad por canal y consentimiento, consulta [A quién puedes 
 1. Abre **Misiones** y haz clic en **Explorar misiones**.
 2. Busca el grupo **Captura** y elige **Popup de Sitio Web**.
 3. Dale un nombre que identifique su ubicación o propósito.
-4. Construye los pasos de suscripción y el estado **Completado**.
+4. Construye los pasos de suscripción y el estado **Completado**, o agrega la imagen en un popup de solo imagen.
 5. Revisa **Estilo**, **Diseño** y **Ajustes**.
-6. Haz clic en **Guardar & Continuar** para guardar el borrador y abrir la asignación opcional de cupón y ruta.
+6. Haz clic en **Guardar & Continuar** para guardar el borrador y abrir la asignación opcional de cupón y ruta. Los popups de solo imagen omiten este paso.
 7. Revisa el método de instalación antes de confirmar la activación del popup.
 
 <figure class="ht-editorial-visual ht-editorial-visual--screenshot" aria-label="Tarjeta Popup de Sitio Web del catálogo de escritorio.">
@@ -129,6 +130,32 @@ El visitante debería entender el valor, los datos solicitados y la siguiente ac
 
 Lee todos los pasos como una sola secuencia. Un buen primer paso igualmente puede resultar confuso si el segundo cambia la oferta, pide datos inesperados o usa una llamada a la acción diferente.
 
+## Muestra una imagen en lugar de un formulario
+
+Un popup también puede ser una sola imagen que abre un enlace, sin campos. Úsalo para un anuncio, una promoción o una nueva colección, cuando quieres llevar a los visitantes a una página en lugar de pedirles sus datos de contacto.
+
+Para convertir un popup en una imagen, abre **Ajustes** y elige **Contenido** › **Solo imagen**. El editor cambia al instante. Los pasos del formulario se conservan, así que al elegir **Formulario** de nuevo vuelven tal como estaban. La elección se guarda con el próximo **Guardar & Continuar**.
+
+En el modo imagen el editor cambia:
+
+- **Ajustes** es el único panel. **Estilo** y **Diseño** se ocultan, porque la imagen es todo el diseño.
+- Una pestaña **Imagen** reemplaza los pasos y **Completado**. **Burbuja** sigue apareciendo cuando la burbuja está activada.
+- Pasa el cursor sobre la imagen para ver **Replace**, **Enlace** y el ícono de la papelera. Cuando el popup se muestra en mobile y desktop, **Replace** también permite usar una imagen distinta en cada uno.
+- **Enlace** abre un panel con la **URL** que abre la imagen y una **Descripción de la imagen**. Los lectores de pantalla leen la descripción en lugar de la imagen, así que describe lo que dice la imagen, por ejemplo "30 % de descuento en todos los televisores este fin de semana".
+
+En tu sitio:
+
+- La imagen es todo el popup, con un botón para cerrarlo. Los teléfonos muestran la imagen para mobile cuando hay una.
+- Un clic en la imagen abre su enlace en la misma pestaña. Hellotext agrega `utm_source=hellotext` al enlace salvo que ya tenga un `utm_source`, así las visitas aparecen en tus analíticas.
+- Un clic cuenta como una suscripción: ese navegador no vuelve a ver el popup. Al cerrarlo se aplica **Al cerrarlo**, o vuelve a la burbuja.
+- Los clics aparecen en el reporte del popup como pasos completados de la imagen. Los popups de solo imagen no captan datos, así que no suman suscripciones ni personas suscritas.
+
+La configuración omite la asignación de cupón y ruta, porque no hay un contacto al que enviarlos. Para publicar, el popup necesita una imagen para cada dispositivo en el que se muestra, y un enlace.
+
+Si cambias un popup publicado a imagen y lo guardas antes de que tenga ambos, deja de mostrarse en tu sitio hasta que lo publiques de nuevo con **Guardar & Continuar**. El editor muestra un aviso hasta que la imagen tenga su enlace. Un popup de solo imagen publicado no se puede guardar sin su imagen y su enlace.
+
+Como la imagen lleva todo el mensaje, pon la oferta y la llamada a la acción en la imagen misma, con texto grande que se lea bien en un teléfono. Más abajo están los tamaños de imagen para estos popups.
+
 ## Configura el estilo, layout y apertura
 
 El editor separa la configuración del popup en tres áreas:
@@ -137,7 +164,7 @@ El editor separa la configuración del popup en tres áreas:
 | --- | --- |
 | **Estilo** | La tipografía, los colores de texto y fondo y el tamaño de fuente. Los controles del botón y de la cabecera se editan también desde esos elementos de la vista previa. |
 | **Diseño** | La disposición usada en desktop y mobile. Cada dispositivo puede usar el layout que mejor se adapte a su pantalla. |
-| **Ajustes** | Si el popup se abre automáticamente o primero aparece como una burbuja, si se muestra en mobile, desktop o ambos, y cuánto tiempo deja de mostrarse después de que un visitante lo cierra. |
+| **Ajustes** | Si el popup es un formulario o una imagen, si se abre automáticamente o primero aparece como una burbuja, si se muestra en mobile, desktop o ambos, y cuánto tiempo deja de mostrarse después de que un visitante lo cierra. |
 
 Abre **Estilo** para revisar tipografía, colores y tamaño. Estos controles comparten la tipografía y los colores del popup.
 
@@ -183,7 +210,7 @@ Lo que pasa después de que un visitante cierra el popup, con el botón de cerra
 - **Con burbuja:** el popup se cierra y la burbuja queda en la página, así el visitante puede volver a abrirlo cuando quiera.
 - **Sin burbuja:** el popup deja de mostrarse en ese navegador durante los días indicados en **Al cerrarlo** › **Volver a mostrarlo después de**, y luego vuelve a abrirse. El valor predeterminado es 7 días. Usa 0 para mostrarlo de nuevo en la próxima visita, después de que el visitante cierre el navegador.
 
-**Al cerrarlo** aparece en **Ajustes** solamente mientras está seleccionada la opción **No mostrar burbuja**. Un visitante que completa la suscripción no vuelve a ver el popup, sin importar este ajuste.
+**Al cerrarlo** aparece en **Ajustes** solamente mientras está seleccionada la opción **No mostrar burbuja**. Un visitante que completa la suscripción, o que hace clic en la imagen de un popup de solo imagen, no vuelve a ver el popup, sin importar este ajuste.
 
 Elige una espera corta para una campaña con fecha de fin, así un visitante que cerró el popup por error todavía ve la oferta antes de que termine. Usa una espera más larga para un popup de suscripción permanente, así los visitantes que vuelven no se interrumpen en cada visita.
 
@@ -204,11 +231,13 @@ Las medidas siguientes corresponden a la configuración por defecto: una imagen 
 - **Cubrir o Ajustar:** **Cubrir** llena el espacio y recorta los bordes cuando la proporción no coincide. **Ajustar** muestra la imagen completa y deja franjas del color de fondo.
 - **Deja lo importante cerca del centro,** como un logo o el producto. Evita poner texto importante dentro de la imagen, porque se reduce en el teléfono.
 
+En un **popup de solo imagen**, la imagen se muestra completa, con sus propias proporciones: 448 px de ancho en desktop y hasta 350 px de ancho en teléfonos. Súbela con al menos 900 px de ancho para desktop y 700 px de ancho para mobile. Las imágenes muy altas se achican para caber en la pantalla, así que mantén las verticales cerca de 4:5. A diferencia de la imagen del encabezado, el texto de un popup de solo imagen es el mensaje: mantenlo grande.
+
 Revisa la vista previa en desktop y mobile antes de publicar.
 
 ## Asigna un cupón y una ruta
 
-La asignación de cupón y ruta es opcional.
+La asignación de cupón y ruta es opcional. Los popups de solo imagen omiten este paso: no captan datos.
 
 Selecciona una **ruta activa** con un disparador de suscripción para que el contacto entre al flujo de bienvenida. El formulario registra la captura de datos; la suscripción y la entrada a la ruta esperan la verificación de los datos de contacto requeridos. Una ruta desactivada no aparece como opción compatible.
 
@@ -282,6 +311,7 @@ Confirma que:
 - La ruta asignada comienza una sola vez y no se superpone con otro flujo de bienvenida.
 - Cerrar, volver a abrir y usar la burbuja funciona como esperas.
 - Al cerrar un popup sin burbuja, deja de mostrarse durante los días indicados en **Al cerrarlo**, y al cerrar un popup con burbuja, la burbuja queda en la página.
+- En un popup de solo imagen, un clic en la imagen abre el enlace en la misma pestaña, y el popup no vuelve a mostrarse en ese navegador.
 
 Repite la prueba en una ventana privada y en un teléfono real. Esto permite detectar problemas de instalación, sesión y layout responsive que la vista previa del editor no puede mostrar.
 
@@ -293,7 +323,7 @@ Revisa estos puntos en orden:
 2. Confirma que Hellotext.js y el código de inicialización del popup carguen en la página.
 3. Revisa si el popup está limitado a mobile o desktop.
 4. Revisa si se abre automáticamente, o solamente desde una burbuja.
-5. Prueba en una ventana privada para evitar que una sesión anterior afecte el resultado. Un popup que cerraste deja de mostrarse en ese navegador durante los días indicados en **Al cerrarlo**, y uno que completaste no vuelve a mostrarse.
+5. Prueba en una ventana privada para evitar que una sesión anterior afecte el resultado. Un popup que cerraste deja de mostrarse en ese navegador durante los días indicados en **Al cerrarlo**, y uno que completaste, o en cuya imagen hiciste clic, no vuelve a mostrarse.
 6. Confirma que el popup corresponda al sitio y dispositivo que estás probando.
 7. Vuelve a abrir el paso de instalación y compara el código generado con el que se ejecuta en el sitio.
 

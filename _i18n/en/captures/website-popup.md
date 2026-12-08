@@ -26,6 +26,7 @@ Use Website Popup when you want to:
 - Use more than one step to keep the first interaction short.
 - Adapt the experience for mobile and desktop.
 - Start a welcome journey after a visitor subscribes.
+- Show a single image that links to a page, without asking for details. See **Show an image instead of a form** below.
 
 Use a [Website Form]({% link _captures/forms.md %}) when the form should live inside the page instead of opening above it. Use a [Shareable Link]({% link _captures/shareable-link.md %}) when the opt-in starts outside your website, such as from social media, an ad, or an email.
 
@@ -49,9 +50,9 @@ For channel eligibility and consent, see [Who you can message]({% link _audience
 1. Open **Playbooks** and click **Explore playbooks**.
 2. Find the **Capture** group and choose **Website Popup**.
 3. Give the popup a name that identifies its placement or purpose.
-4. Build the signup steps and the **Completed** state.
+4. Build the signup steps and the **Completed** state, or add the image for an image popup.
 5. Review **Style**, **Layout**, and **Settings**.
-6. Click **Save & Continue** to save the draft and open optional coupon and journey assignment.
+6. Click **Save & Continue** to save the draft and open optional coupon and journey assignment. Image popups skip this step.
 7. Review the installation method before confirming popup activation.
 
 <figure class="ht-editorial-visual ht-editorial-visual--screenshot" aria-label="Website Popup card from the desktop catalog.">
@@ -129,6 +130,32 @@ The visitor should understand the value, requested information, and next action 
 
 Read every step as one sequence. A strong first step can still feel confusing if the second step changes the offer, asks for unexpected information, or uses a different call to action.
 
+## Show an image instead of a form
+
+A popup can also be a single image that opens a link, with no fields. Use it for an announcement, a sale, or a new collection, when you want visitors on a page rather than their contact details.
+
+To turn a popup into an image, open **Settings** and choose **Content** › **Image only**. The editor switches at once. The form steps are kept, so choosing **Form** again brings them back as they were. The choice is saved with the next **Save & Continue**.
+
+In image mode the editor changes:
+
+- **Settings** is the only panel. **Style** and **Layout** are hidden, because the image is the whole design.
+- One **Image** tab replaces the steps and **Completed**. **Bubble** still appears when the bubble is on.
+- Hover the image to see **Replace**, **Link**, and the trash icon. When the popup shows on mobile and desktop, **Replace** also lets you use a different image on each.
+- **Link** opens a panel with the **URL** the image opens and an **Image description**. Screen readers read the description in place of the image, so describe what the image says, such as "30% off all TVs this weekend".
+
+On your website:
+
+- The image is the whole popup, with a close button. Phones show the mobile image when there is one.
+- A click on the image opens its link in the same tab. Hellotext adds `utm_source=hellotext` to the link unless it already has a `utm_source`, so the visits show in your analytics.
+- A click counts like a signup: that browser does not see the popup again. Closing it follows **After closing**, or goes back to the bubble.
+- Clicks appear in the popup report as completions of the image step. Image popups collect no details, so they add no signups or subscribers.
+
+The setup skips coupon and journey assignment, because there is no contact to send them to. To publish, the popup needs an image for every device it shows on, and a link.
+
+If you switch a published popup to an image and save it before it has both, it leaves your website until you publish it again with **Save & Continue**. The editor shows a notice until the image has its link. A published image popup cannot be saved without its image and link.
+
+Because the image carries the whole message, put the offer and the call to action in the image itself, in large text that stays readable on a phone. See the image sizes for image popups below.
+
 ## Configure style, layout, and opening behavior
 
 The editor separates the popup configuration into three areas:
@@ -137,7 +164,7 @@ The editor separates the popup configuration into three areas:
 | --- | --- |
 | **Style** | Typography, text and background colors, and font size. Button and header controls are also edited from those elements in the preview. |
 | **Layout** | The arrangement used on desktop and mobile. Each device can use the layout that best fits its screen. |
-| **Settings** | Whether the popup opens automatically or first appears as a bubble, whether it displays on mobile, desktop, or both, and how long it stays away after a visitor closes it. |
+| **Settings** | Whether the popup is a form or an image, whether it opens automatically or first appears as a bubble, whether it displays on mobile, desktop, or both, and how long it stays away after a visitor closes it. |
 
 Open **Style** to review typography, colors, and size. These controls share the popup typography and colors.
 
@@ -183,7 +210,7 @@ What happens after a visitor closes the popup, with the close button or the Esca
 - **With a bubble:** the popup closes and the bubble stays on the page, so the visitor can open it again whenever they want.
 - **Without a bubble:** the popup stays hidden in that browser for the number of days set in **After closing** › **Show it again after**, and then opens again. The default is 7 days. Use 0 to show it again on the visitor's next visit, after they close the browser.
 
-**After closing** appears in **Settings** only while **Don't show bubble** is selected. A visitor who completes the signup does not see the popup again, whatever this setting says.
+**After closing** appears in **Settings** only while **Don't show bubble** is selected. A visitor who completes the signup, or clicks the image of an image popup, does not see the popup again, whatever this setting says.
 
 Choose a short wait for a time-limited campaign, so a visitor who closed the popup by mistake still sees the offer before it ends. Use a longer wait for an always-on signup popup, so returning visitors are not interrupted on every visit.
 
@@ -204,11 +231,13 @@ The sizes below are for the default settings: a 200 px high image on top and a s
 - **Cover or Fit:** **Cover** fills the space and crops the edges when the proportions differ. **Fit** shows the whole image and leaves bands of the background color.
 - **Keep what matters near the center,** such as a logo or the product. Avoid putting important text inside the image, because it shrinks on phones.
 
+For an **image popup**, the image is shown whole, at its own proportions: 448 px wide on desktop and up to 350 px wide on phones. Upload it at least 900 px wide for desktop and 700 px wide for mobile. Very tall images shrink to fit the screen, so keep portrait images close to 4:5. Unlike a header image, the text in an image popup is the message: keep it large.
+
 Check the preview on desktop and mobile before publishing.
 
 ## Assign a coupon and journey
 
-Coupon and journey assignment are optional.
+Coupon and journey assignment are optional. Image popups skip this step: they collect no details.
 
 Select an **active journey** with a subscription trigger to start the welcome flow. The form records the captured data; subscription and journey entry wait for verification of the required contact details. A disabled journey does not appear as a compatible option.
 
@@ -282,6 +311,7 @@ Confirm that:
 - The assigned journey starts once and does not overlap with another welcome flow.
 - Closing, reopening, and using the bubble behave as expected.
 - Closing a popup without a bubble keeps it away for the days set in **After closing**, and closing a bubble popup leaves the bubble on the page.
+- For an image popup, clicking the image opens the link in the same tab, and the popup does not show again in that browser.
 
 Repeat the test in a private browser window and on a real phone. This catches installation, session, and responsive-layout problems that the editor preview cannot show.
 
@@ -293,7 +323,7 @@ Check these items in order:
 2. Confirm that Hellotext.js and the popup initialization code load on the page.
 3. Check whether the popup is limited to mobile or desktop.
 4. Check whether it opens automatically, or only through a bubble.
-5. Test in a private browser window to avoid a previous session affecting the result. A popup you closed stays hidden in that browser for the days set in **After closing**, and one you completed stays hidden for good.
+5. Test in a private browser window to avoid a previous session affecting the result. A popup you closed stays hidden in that browser for the days set in **After closing**, and one you completed, or whose image you clicked, stays hidden for good.
 6. Confirm that the popup belongs to the website and device being tested.
 7. Reopen the installation step and compare the generated code with the code running on the website.
 
