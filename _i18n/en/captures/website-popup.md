@@ -137,7 +137,7 @@ The editor separates the popup configuration into three areas:
 | --- | --- |
 | **Style** | Typography, text and background colors, and font size. Button and header controls are also edited from those elements in the preview. |
 | **Layout** | The arrangement used on desktop and mobile. Each device can use the layout that best fits its screen. |
-| **Settings** | Whether the popup opens automatically or first appears as a bubble, and whether it displays on mobile, desktop, or both. |
+| **Settings** | Whether the popup opens automatically or first appears as a bubble, whether it displays on mobile, desktop, or both, and how long it stays away after a visitor closes it. |
 
 Open **Style** to review typography, colors, and size. These controls share the popup typography and colors.
 
@@ -163,7 +163,7 @@ Open **Layout** to compare the available arrangements. Choose a separate layout 
 
 When the popup uses a bubble, visitors see a small floating prompt and open the full popup by selecting it. Configure the bubble text, text color, background color, and alignment so it is noticeable without covering important website controls.
 
-The **Settings** panel shows device targeting and **Don't show bubble** / **Display a bubble** options. This version does not expose a delay selector there; do not assume you can schedule a delay from that panel.
+The **Settings** panel shows device targeting, the **Don't show bubble** / **Display a bubble** options and, while the bubble is off, **After closing**. This version does not expose a delay selector there; do not assume you can schedule a delay from that panel.
 
 <figure class="ht-editorial-visual ht-editorial-visual--screenshot" aria-label="Settings panel with devices and bubble options.">
   <div class="ht-editorial-visual__stage">
@@ -175,6 +175,17 @@ The **Settings** panel shows device targeting and **Don't show bubble** / **Disp
 </figure>
 
 The reviewed editor does not offer page-path, scroll-depth, location, or previous-view conditions. Confirm any additional targeting requirement with Hellotext before planning a launch.
+
+### When a visitor closes the popup
+
+What happens after a visitor closes the popup, with the close button or the Escape key, depends on how it opens:
+
+- **With a bubble:** the popup closes and the bubble stays on the page, so the visitor can open it again whenever they want.
+- **Without a bubble:** the popup stays hidden in that browser for the number of days set in **After closing** › **Show it again after**, and then opens again. The default is 7 days. Use 0 to show it again on the visitor's next visit, after they close the browser.
+
+**After closing** appears in **Settings** only while **Don't show bubble** is selected. A visitor who completes the signup does not see the popup again, whatever this setting says.
+
+Choose a short wait for a time-limited campaign, so a visitor who closed the popup by mistake still sees the offer before it ends. Use a longer wait for an always-on signup popup, so returning visitors are not interrupted on every visit.
 
 ## Choose the right image size
 
@@ -270,6 +281,7 @@ Confirm that:
 - The assigned coupon reaches the expected destination when coupon delivery is enabled.
 - The assigned journey starts once and does not overlap with another welcome flow.
 - Closing, reopening, and using the bubble behave as expected.
+- Closing a popup without a bubble keeps it away for the days set in **After closing**, and closing a bubble popup leaves the bubble on the page.
 
 Repeat the test in a private browser window and on a real phone. This catches installation, session, and responsive-layout problems that the editor preview cannot show.
 
@@ -281,7 +293,7 @@ Check these items in order:
 2. Confirm that Hellotext.js and the popup initialization code load on the page.
 3. Check whether the popup is limited to mobile or desktop.
 4. Check whether it opens automatically, or only through a bubble.
-5. Test in a private browser window to avoid a previous session affecting the result.
+5. Test in a private browser window to avoid a previous session affecting the result. A popup you closed stays hidden in that browser for the days set in **After closing**, and one you completed stays hidden for good.
 6. Confirm that the popup belongs to the website and device being tested.
 7. Reopen the installation step and compare the generated code with the code running on the website.
 

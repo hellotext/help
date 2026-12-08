@@ -107,3 +107,15 @@ The public [ES page](https://help.hellotext.com/es/popup-sitio-web) and [EN page
 ## Follow-up: image size section
 
 The "Choose the right image size" section was added in the Help PR for the image size guides. Its sources, checks and the open dependency on the unshipped popup minimum height are recorded in [image-size-guides.md](image-size-guides.md). This article keeps its ledger row above; the new section does not change its publication state.
+
+## Follow-up: pause after closing — 2026-12-08
+
+Rails hellotext/hellotext#7597 and hellotext.js#109 (3.1.2) add **After closing** › **Show it again after** (`reshow_after_days`, default 7, 0 to 365) to **Settings**, shown only while **Don't show bubble** is selected. A bubble popup now goes back to its bubble when closed; a completed signup still hides the popup for good. Originals preserved in `originals/popup-reshow-after-close/`.
+
+Section review:
+- Configure style, layout, and opening behavior: the Settings row of the table and the sentence before the Settings figure name the new setting, and a new "When a visitor closes the popup" subsection explains both behaviours, the default, 0 and when to pick a short or long wait. Prose only.
+- Test before publishing: one checklist item for the closing behaviour.
+- If the popup does not appear: item 5 says a closed or completed popup stays hidden in the browser used for testing.
+- Every other section and all figures are unchanged.
+
+Pending: the Settings screenshot (`settings-en.png`, `settings-es.png`) predates the field. Recapture it from the protected fixture once #7597 is deployed, with **Don't show bubble** selected so **After closing** shows; until then the text names the field without a figure. Publish this change only after #7597 and hellotext.js#109 are live.
