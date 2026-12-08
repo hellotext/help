@@ -137,7 +137,7 @@ El editor separa la configuración del popup en tres áreas:
 | --- | --- |
 | **Estilo** | La tipografía, los colores de texto y fondo y el tamaño de fuente. Los controles del botón y de la cabecera se editan también desde esos elementos de la vista previa. |
 | **Diseño** | La disposición usada en desktop y mobile. Cada dispositivo puede usar el layout que mejor se adapte a su pantalla. |
-| **Ajustes** | Si el popup se abre automáticamente o primero aparece como una burbuja y si se muestra en mobile, desktop o ambos. |
+| **Ajustes** | Si el popup se abre automáticamente o primero aparece como una burbuja, si se muestra en mobile, desktop o ambos, y cuánto tiempo deja de mostrarse después de que un visitante lo cierra. |
 
 Abre **Estilo** para revisar tipografía, colores y tamaño. Estos controles comparten la tipografía y los colores del popup.
 
@@ -163,7 +163,7 @@ Abre **Diseño** para comparar las disposiciones disponibles. Elige un layout se
 
 Cuando el popup usa una burbuja, los visitantes ven un pequeño acceso flotante y abren el popup completo al seleccionarlo. Configura el texto, color de texto, color de fondo y alineación de la burbuja para que sea visible sin cubrir controles importantes del sitio.
 
-El panel **Ajustes** muestra la selección de dispositivos y las opciones **No mostrar burbuja** y **Mostrar una burbuja**. En esta versión no presenta un selector de demora; no supongas que puedes programar un retraso desde ese panel.
+El panel **Ajustes** muestra la selección de dispositivos, las opciones **No mostrar burbuja** y **Mostrar una burbuja** y, mientras la burbuja está desactivada, **Al cerrarlo**. En esta versión no presenta un selector de demora; no supongas que puedes programar un retraso desde ese panel.
 
 <figure class="ht-editorial-visual ht-editorial-visual--screenshot" aria-label="Panel Ajustes con dispositivos y opciones de burbuja.">
   <div class="ht-editorial-visual__stage">
@@ -175,6 +175,17 @@ El panel **Ajustes** muestra la selección de dispositivos y las opciones **No m
 </figure>
 
 El editor revisado no ofrece condiciones por URL, scroll, ubicación o visualizaciones anteriores. Confirma con Hellotext cualquier requisito de segmentación adicional antes de planificar el lanzamiento.
+
+### Cuando un visitante cierra el popup
+
+Lo que pasa después de que un visitante cierra el popup, con el botón de cerrar o la tecla Escape, depende de cómo se abre:
+
+- **Con burbuja:** el popup se cierra y la burbuja queda en la página, así el visitante puede volver a abrirlo cuando quiera.
+- **Sin burbuja:** el popup deja de mostrarse en ese navegador durante los días indicados en **Al cerrarlo** › **Volver a mostrarlo después de**, y luego vuelve a abrirse. El valor predeterminado es 7 días. Usa 0 para mostrarlo de nuevo en la próxima visita, después de que el visitante cierre el navegador.
+
+**Al cerrarlo** aparece en **Ajustes** solamente mientras está seleccionada la opción **No mostrar burbuja**. Un visitante que completa la suscripción no vuelve a ver el popup, sin importar este ajuste.
+
+Elige una espera corta para una campaña con fecha de fin, así un visitante que cerró el popup por error todavía ve la oferta antes de que termine. Usa una espera más larga para un popup de suscripción permanente, así los visitantes que vuelven no se interrumpen en cada visita.
 
 ## Elige el tamaño correcto de la imagen
 
@@ -270,6 +281,7 @@ Confirma que:
 - El cupón asignado llega al destino esperado cuando la entrega está habilitada.
 - La ruta asignada comienza una sola vez y no se superpone con otro flujo de bienvenida.
 - Cerrar, volver a abrir y usar la burbuja funciona como esperas.
+- Al cerrar un popup sin burbuja, deja de mostrarse durante los días indicados en **Al cerrarlo**, y al cerrar un popup con burbuja, la burbuja queda en la página.
 
 Repite la prueba en una ventana privada y en un teléfono real. Esto permite detectar problemas de instalación, sesión y layout responsive que la vista previa del editor no puede mostrar.
 
@@ -281,7 +293,7 @@ Revisa estos puntos en orden:
 2. Confirma que Hellotext.js y el código de inicialización del popup carguen en la página.
 3. Revisa si el popup está limitado a mobile o desktop.
 4. Revisa si se abre automáticamente, o solamente desde una burbuja.
-5. Prueba en una ventana privada para evitar que una sesión anterior afecte el resultado.
+5. Prueba en una ventana privada para evitar que una sesión anterior afecte el resultado. Un popup que cerraste deja de mostrarse en ese navegador durante los días indicados en **Al cerrarlo**, y uno que completaste no vuelve a mostrarse.
 6. Confirma que el popup corresponda al sitio y dispositivo que estás probando.
 7. Vuelve a abrir el paso de instalación y compara el código generado con el que se ejecuta en el sitio.
 
