@@ -80,7 +80,7 @@ Para cambiar el nombre o la dirección de un remitente, usa su acción **Editar*
 3. Abre el menú de destino junto al editor de mensajes.
 4. Busca la opción **Email**.
 5. Selecciona la dirección del cliente a la que quieres enviar. Si el perfil tiene más de una, elige la que debe recibir este mensaje.
-6. Escribe el **Asunto** y prepara el cuerpo en el editor de correo. Organiza el contenido en bloques de texto y agrega imágenes o acciones cuando ayuden al cliente.
+6. Escribe el **Asunto** y prepara el cuerpo en el editor de correo. Organiza el contenido en bloques de texto y agrega imágenes o acciones cuando ayuden al cliente. El asunto puede incluir [etiquetas de personalización]({% link _audience/personalization-tags.md %}#asunto-y-encabezado-del-correo), como el nombre del cliente.
 7. Abre **Vista previa** para revisar el diseño en escritorio y móvil. Comprueba el destinatario, el asunto, el texto y los links antes de enviar, especialmente si antes estabas respondiendo por otro canal.
 8. Envía el mensaje y revisa su información de envío o entrega en la conversación.
 

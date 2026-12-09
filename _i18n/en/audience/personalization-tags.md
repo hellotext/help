@@ -46,6 +46,16 @@ Common customer tags include:
 
 The selector can also include compatible custom properties configured for your business.
 
+### Email Subject and Preheader
+
+In an email, you can also personalize **Subject** and **Preheader**:
+
+1. Place the cursor in **Subject** or **Preheader** where the value should appear.
+2. Select the braces button in the editor's toolbar. While one of these fields has the cursor, the button is highlighted and its label reads **Insert in Subject** or **Insert in Preheader**.
+3. Choose the tag. Hellotext inserts it in that field instead of the email body.
+
+If the customer has no value for a tag in the subject or preheader, Hellotext also removes the space before it when punctuation or the end of the text follows. `Hi {name}, we picked something for you` reaches a customer without a name as `Hi, we picked something for you`. To keep a word in its place, add a [fallback value](#add-a-fallback-value).
+
 ## Add a fallback value
 
 If the customer profile does not contain the requested value, Hellotext removes a valid tag from the delivered message. This can leave an awkward gap in the sentence.
