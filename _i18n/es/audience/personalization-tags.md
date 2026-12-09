@@ -46,6 +46,16 @@ Algunas etiquetas comunes del cliente son:
 
 El selector también puede incluir propiedades personalizadas compatibles configuradas para tu negocio.
 
+### Asunto y Encabezado del correo
+
+En un correo, también puedes personalizar el **Asunto** y el **Encabezado**:
+
+1. Coloca el cursor en **Asunto** o **Encabezado** donde debe aparecer el valor.
+2. Selecciona el botón de llaves de la barra de herramientas del editor. Mientras uno de esos campos tiene el cursor, el botón aparece resaltado y su etiqueta dice **Insertar en Asunto** o **Insertar en Encabezado**.
+3. Elige la etiqueta. Hellotext la inserta en ese campo en lugar del cuerpo del correo.
+
+Si el cliente no tiene valor para una etiqueta del asunto o del encabezado, Hellotext también quita el espacio anterior cuando le sigue un signo de puntuación o el final del texto. `Hola {name}, elegimos algo para ti` le llega a un cliente sin nombre como `Hola, elegimos algo para ti`. Para conservar una palabra en su lugar, agrega un [valor alternativo](#agrega-un-valor-alternativo).
+
 ## Agrega un valor alternativo
 
 Si el perfil de cliente no contiene el dato solicitado, Hellotext elimina la etiqueta válida del mensaje entregado. Esto puede dejar un espacio extraño en la frase.

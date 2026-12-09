@@ -80,7 +80,7 @@ To change a sender's name or email address, use its **Edit** action in **Setting
 3. Open the destination menu beside the message editor.
 4. Find the **Email** group.
 5. Select the customer's intended email address. If the profile has more than one, choose the address that should receive this message.
-6. Write the **Subject** and prepare the body in the Email editor. Organize the content into text blocks, adding images or actions when they help the customer.
+6. Write the **Subject** and prepare the body in the Email editor. Organize the content into text blocks, adding images or actions when they help the customer. The subject can include [personalization tags]({% link _audience/personalization-tags.md %}#email-subject-and-preheader), such as the customer's name.
 7. Open **Preview** to review the desktop and mobile layouts. Check the recipient, subject, text, and links before sending, especially if you were previously replying over another channel.
 8. Send the message and review its sending or delivery information in the conversation.
 
