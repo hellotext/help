@@ -54,7 +54,7 @@ El píxel de Hellotext rastrea la actividad en la tienda, pero no puede ejecutar
 3. En la página de configuración de Checkout, haz clic en el **ícono de engranaje** de la configuración del sitio que deseas editar.
 4. Haz clic en la pestaña **Código** en la parte superior de la página.
 5. En la lista de archivos, selecciona **checkout6-custom.js**.
-6. Pega el siguiente código al final del archivo:
+6. Pega el siguiente código al principio del archivo, antes de cualquier código que ya tenga, para que un error en ese código no impida que se ejecute:
 
 ```javascript
 // Hellotext Checkout Funnel
@@ -72,6 +72,8 @@ El píxel de Hellotext rastrea la actividad en la tienda, pero no puede ejecutar
 7. Reemplaza `YOUR_BUSINESS_ID` con tu ID de negocio de Hellotext, que puedes encontrar en **Configuración** > **Negocio** en tu panel de Hellotext.
 
 Haz clic en **Guardar**.
+
+Si tu tienda personaliza el checkout con la app **Checkout UI Custom**, pega el código en esa app: ve a **Store Settings** > **Storefront** > **Checkout UI Custom**, abre la pestaña **JavaScript**, pega el código y haz clic en **Publish**. La app reemplaza checkout6-custom.js por el suyo, así que el código pegado a mano en el archivo se pierde la próxima vez que la app publica. Si tus desarrolladores personalizan el checkout con la app **Checkout UI Settings**, deben agregar el código allí, porque esa app reemplaza los archivos editados en el panel.
 
 Una vez guardado, Hellotext identificará a los compradores en cuanto ingresen su email o teléfono durante el checkout, incluso si no completan la compra.
 

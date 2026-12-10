@@ -55,7 +55,7 @@ The Hellotext pixel tracks activity on the storefront but cannot run inside VTEX
 3. On the settings page for Checkout, click the **gear icon** on the site configuration you want to edit.
 4. Click on the **Code** tab at the top of the page.
 5. In the file list, select **checkout6-custom.js**.
-6. Paste the following code at the end of the file:
+6. Paste the following code at the very start of the file, before any code already there, so an error in that code can't stop it from running:
 
 ```javascript
 // Hellotext Checkout Funnel
@@ -73,6 +73,8 @@ The Hellotext pixel tracks activity on the storefront but cannot run inside VTEX
 7. Replace `YOUR_BUSINESS_ID` with your Hellotext business ID, which you can find in Settings > Business on your Hellotext dashboard.
 
 Click Save.
+
+If your store customizes its checkout with the **Checkout UI Custom** app, paste the code in that app instead: go to **Store Settings** > **Storefront** > **Checkout UI Custom**, open the **JavaScript** tab, paste the code and click **Publish**. The app replaces checkout6-custom.js with its own, so code pasted in the file by hand is lost the next time the app publishes. If your developers customize the checkout with the **Checkout UI Settings** app, they need to add the code there, because that app overrides the files edited in the admin.
 
 Once saved, Hellotext will identify shoppers as soon as they enter their email or phone during checkout, even if they do not complete the purchase.
 
