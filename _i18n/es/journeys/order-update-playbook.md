@@ -2,6 +2,8 @@ Usa esta guía cuando los clientes preguntan seguido dónde está una orden, si 
 
 Seguimiento de Pedidos es una misión reactiva de soporte con IA. Responde cuando un cliente pregunta por el estado de una orden, envío, entrega o número de tracking. Usa datos de orden y envío conectados a Hellotext y decide si responder, pedir datos faltantes, enviar un CTA de tracking o derivar.
 
+También puede avisarle al cliente sobre su pedido antes de que pregunte. Con [Avisos del pedido](#avisos-del-pedido), envía un mensaje cuando un pedido se confirma, se envía, se entrega o se cancela.
+
 No es un agente de soporte general y no es un recomendador de productos. Su trabajo es seguimiento de pedidos. Para descubrimiento de producto, usa [Misión Recomendador Inteligente]({% link _journeys/smart-recommender-playbook.md %}). Para soporte más amplio o preguntas de políticas, usa [Respuestas Instantáneas]({% link _journeys/instant-answers-playbook.md %}), [Asistente de Cambios y Devoluciones]({% link _journeys/return-and-exchange-helper-playbook.md %}), [Asistente de Cancelación de Pedidos]({% link _journeys/order-cancellation-assistant-playbook.md %}), un [agente personalizado]({% link _journeys/custom-agent-playbook.md %}) o el Inbox.
 
 ## Qué hace Seguimiento de Pedidos
@@ -49,6 +51,7 @@ Revisa que:
 - El canal de salida pueda enviar el formato de respuesta de estado de pedido que quieres usar.
 - Los clientes tengan consentimiento y sean elegibles para los canales que quieres usar.
 - Una persona o equipo esté listo para tomar la conversación cuando la misión no pueda resolver la consulta.
+- Si vas a activar Avisos del pedido, tu tienda informe a Hellotext los cambios de estado cuando ocurren, y tu cuenta de WhatsApp esté conectada para que se aprueben las plantillas de los avisos.
 
 Para validar la configuración, usa [Verifica tus datos y señales después de configurar]({% link _integrations/verify-data-and-signals.md %}).
 
@@ -63,8 +66,54 @@ Seguimiento de Pedidos expone:
 - **Derivación o asignación:** quién debería tomar la conversación cuando hace falta una persona.
 - **Tono:** la voz usada en las respuestas.
 - **[Seguimiento]({% link _journeys/how-to-customize-a-playbook-safely.md %}#personaliza-el-seguimiento):** la cantidad de recordatorios, la espera y la acción final si el cliente deja de responder.
+- **[Avisos del pedido](#avisos-del-pedido):** de qué estados del pedido Hellotext avisa al cliente sin que pregunte.
 
 Seguimiento de Pedidos usa una intención interna de estado de pedido. Normalmente no necesitas crear intenciones manuales para esta misión. Tampoco funciona como un agente personalizado con prompt editable; el trabajo principal de configuración es confirmar que los datos de orden, canales y camino de derivación estén correctos.
+
+## Avisos del pedido
+
+Los avisos del pedido le cuentan al cliente cuándo cambia el estado de su pedido, para que no tenga que preguntar. Abre la tarjeta **Avisos del pedido** en la misión y activa los estados que quieras:
+
+- **Pedido confirmado:** cuando la tienda confirma el pago.
+- **Pedido enviado:** cuando sale el paquete. Incluye la transportadora y un botón **Rastrear pedido** cuando la tienda envía un enlace de rastreo.
+- **Pedido entregado:** cuando la tienda marca el pedido como entregado. Incluye un botón **Tengo un problema**.
+- **Pedido cancelado:** cuando se cancela el pedido en la tienda. Incluye un botón **Tengo una pregunta**.
+
+Todos los estados empiezan apagados. Cada aviso es un mensaje que paga tu tienda, así que activa solo los que tus clientes necesitan. La vista previa de la misión muestra cada mensaje que activas. Por ejemplo, el aviso de envío dice: "Hola Ana, tu pedido #10482 fue enviado con Coordinadora. Puedes consultar el estado de la entrega con el botón de abajo."
+
+Si el cliente responde o toca un botón, Seguimiento de Pedidos sigue la conversación sobre ese pedido.
+
+### Cuándo se envía un aviso
+
+Hellotext espera 5 minutos después de que la tienda informa un estado. Las tiendas suelen informar varios estados en pocos minutos, así que si llega un estado más nuevo durante esa espera, solo se envía el aviso más nuevo. Por ejemplo, un pedido confirmado y enviado con dos minutos de diferencia recibe solo el aviso de envío.
+
+Los avisos salen entre las 8:00 y las 21:00 en la zona horaria de tu tienda, y solo dentro del horario legal de envío del país del cliente cuando existe. Un estado informado fuera de ese horario espera al siguiente momento permitido. Un aviso que todavía no se pudo enviar un día después se descarta, porque la noticia ya no le sirve al cliente.
+
+### Qué canal usa
+
+Hellotext prueba los canales del cliente en este orden y usa el primero que funciona:
+
+1. WhatsApp.
+2. Instagram o Messenger, solo si el cliente te escribió por ese canal en las últimas 24 horas.
+3. Email.
+4. SMS, como última opción, porque es el más caro.
+
+Solo se usan los canales permitidos en los **Canales de salida** de la misión. Si un mensaje falla en un canal, Hellotext prueba el siguiente.
+
+Cuando activas un estado, Hellotext crea sus plantillas de WhatsApp y las envía a Meta como plantillas de utilidad. Hasta que Meta las aprueba, se omite WhatsApp y se usa el siguiente canal.
+
+### Cuándo no se envía un aviso
+
+Un aviso no se envía cuando:
+
+- Un Journey activo ya usa ese estado. Tu Journey es el mensaje propio de la tienda para ese estado, así que el cliente no recibe dos.
+- El pedido ya estaba en curso cuando conectaste tu tienda.
+- Hellotext marcó el pedido como enviado o entregado por su cuenta porque la tienda nunca lo informó. Los avisos solo siguen lo que informa la tienda.
+- El pedido está esperando retiro en la tienda. No se le envió nada al cliente, así que "enviado" sería incorrecto.
+- El cliente ya canceló el pedido en la conversación con [Asistente de Cancelación de Pedidos]({% link _journeys/order-cancellation-assistant-playbook.md %}).
+- El pedido se canceló antes de que saliera un aviso anterior.
+- El cliente se dio de baja.
+- Apagaste el estado antes de que se enviara el aviso.
 
 ## Qué debería derivar
 
@@ -124,6 +173,7 @@ Usa perfiles de cliente y canales de prueba que coincidan con tu plan de lanzami
 - Un pedido de cancelar una orden o cambiar una dirección.
 - Un mensaje de facturación, pago, devolución, cambio, producto dañado o reclamo que debería derivarse.
 - Una pregunta de recomendación de producto que debería ir a otra misión.
+- Con Avisos del pedido activos, un pedido de prueba que confirmas, envías y entregas en tu tienda, con unos minutos entre cada paso.
 
 Revisa si la misión usa datos disponibles, evita adivinar, pide el identificador faltante correcto, envía la acción de tracking esperada y deriva a la persona o equipo correcto.
 
@@ -139,6 +189,7 @@ Durante los primeros días, revisa:
 - Casos donde derivó y si esa derivación llegó al owner correcto.
 - Preguntas repetidas que sugieren datos de orden faltantes, comunicación de envío poco clara o demoras del transportista.
 - Tasa de resolución, tasa de derivación, velocidad de respuesta, respuestas de clientes y mensajes fallidos.
+- Si los Avisos del pedido están activos: qué canal usó cada aviso y si los clientes respondieron.
 
 Ajusta una cosa por vez: calidad de datos de orden, selección de canal, destino de derivación, tono o la integración de órdenes/envíos que alimenta la misión.
 

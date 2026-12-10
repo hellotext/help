@@ -2,6 +2,8 @@ Use this guide when customers often ask where an order is, whether it shipped, o
 
 Order-Update Delight is a reactive AI support playbook. It responds when a customer asks about the status of an order, shipment, delivery, or tracking number. It uses order and shipment data connected to Hellotext, then decides whether to answer, ask for missing details, send a tracking CTA, or hand off.
 
+It can also tell customers about their order before they ask. With [Order notices](#order-notices), it sends a message when an order is confirmed, shipped, delivered, or cancelled.
+
 It is not a general support agent and it is not a product recommender. Its job is order tracking. For product discovery, use [Smart Recommender playbook]({% link _journeys/smart-recommender-playbook.md %}). For broader support or policy questions, use [Instant Answers]({% link _journeys/instant-answers-playbook.md %}), [Return & Exchange Helper]({% link _journeys/return-and-exchange-helper-playbook.md %}), [Order Cancellation Assistant]({% link _journeys/order-cancellation-assistant-playbook.md %}), a [custom agent]({% link _journeys/custom-agent-playbook.md %}), or the Inbox.
 
 ## What Order-Update Delight does
@@ -49,6 +51,7 @@ Check that:
 - The outgoing channel can send the order-status response format you want to use.
 - Customers have consent and are eligible for the channels you plan to use.
 - A teammate or team is ready to take over when the playbook cannot resolve the request.
+- If you plan to turn on Order notices, your store reports status changes to Hellotext as they happen, and your WhatsApp account is connected so the notice templates can be approved.
 
 For setup validation, use [Verify your data and signals after setup]({% link _integrations/verify-data-and-signals.md %}).
 
@@ -63,8 +66,54 @@ Order-Update Delight exposes:
 - **Escalation or assignment:** who should take over when a person is needed.
 - **Tone:** the voice used in replies.
 - **[Follow-up]({% link _journeys/how-to-customize-a-playbook-safely.md %}#customize-follow-up):** the number of nudges, the wait, and the final action if the customer stops replying.
+- **[Order notices](#order-notices):** which order statuses Hellotext tells customers about without being asked.
 
 Order-Update Delight uses a built-in order-update intent. You usually do not need to create manual intents for it. It also does not work like a custom agent prompt; the main setup work is making sure the order data, channels, and handoff path are correct.
+
+## Order notices
+
+Order notices tell customers when their order status changes, so they don't have to ask. Open the **Order notices** card in the playbook and turn on the statuses you want:
+
+- **Order confirmed:** when the store confirms the payment.
+- **Order shipped:** when the package leaves. It includes the carrier and a **Track order** button when the store sends a tracking link.
+- **Order delivered:** when the store marks the order as delivered. It includes an **I have a problem** button.
+- **Order cancelled:** when the order is cancelled in the store. It includes an **I have a question** button.
+
+Every status starts off. Each notice is a message your store pays for, so turn on only the ones your customers need. The playbook preview shows each message you turn on. For example, the shipped notice reads: "Hi Ana, your order #10482 was shipped with Coordinadora. You can check the delivery status with the button below."
+
+If the customer replies or taps a button, Order-Update Delight continues the conversation about that order.
+
+### When a notice is sent
+
+Hellotext waits 5 minutes after the store reports a status. Stores often report several statuses within minutes, so if a newer status arrives during that wait, only the newest notice is sent. For example, an order confirmed and shipped two minutes apart gets only the shipped notice.
+
+Notices go out between 8:00 and 21:00 in your store's time zone, and only inside the legal sending hours of the customer's country where those exist. A status reported outside those hours waits for the next allowed time. A notice that still could not be sent a day later is dropped, because the news no longer helps the customer.
+
+### Which channel it uses
+
+Hellotext tries the customer's channels in this order and uses the first one that works:
+
+1. WhatsApp.
+2. Instagram or Messenger, only if the customer wrote to you there in the last 24 hours.
+3. Email.
+4. SMS, as a last resort, because it costs the most.
+
+Only channels allowed in the playbook's **Outgoing channels** are used. If a message fails on one channel, Hellotext tries the next one.
+
+When you turn on a status, Hellotext creates its WhatsApp templates and submits them to Meta as utility templates. Until Meta approves them, WhatsApp is skipped and the next channel is used.
+
+### When a notice is not sent
+
+A notice is not sent when:
+
+- An active Journey already uses that status. Your Journey is the store's own message for it, so the customer doesn't get two.
+- The order was already in progress when you connected your store.
+- Hellotext marked the order shipped or delivered on its own because the store never reported it. Notices only follow what the store reports.
+- The order is waiting for store pickup. Nothing was sent to the customer, so "shipped" would be wrong.
+- The customer already cancelled the order in the conversation with [Order Cancellation Assistant]({% link _journeys/order-cancellation-assistant-playbook.md %}).
+- The order was cancelled before an earlier notice went out.
+- The customer unsubscribed.
+- You turned the status off before the notice was sent.
 
 ## What it should hand off
 
@@ -124,6 +173,7 @@ Use test customer profiles and channels that match your launch plan, then try:
 - A request to cancel an order or change an address.
 - A billing, payment, return, exchange, damaged-item, or complaint message that should hand off.
 - A product recommendation question that should go to another playbook.
+- With Order notices on, a test order that you confirm, ship, and deliver in your store, a few minutes apart.
 
 Review whether the playbook uses available data, avoids guessing, asks for the right missing identifier, sends the expected tracking action, and hands off to the correct teammate or team.
 
@@ -139,6 +189,7 @@ During the first days, review:
 - Cases where it made a handoff and whether that handoff went to the right owner.
 - Repeated questions that suggest missing order data, unclear shipping communication, or carrier delays.
 - Resolution rate, handoff rate, response speed, customer replies, and failed messages.
+- If Order notices are on: which channel each notice used, and whether customers replied to them.
 
 Tune one thing at a time: order data quality, channel selection, handoff target, tone, or the supporting order/shipment integration.
 
