@@ -82,3 +82,20 @@ Una vez que el catálogo está conectado:
 * Podrán pagar sin abandonar la conversación.
 * El checkout utilizado será el de tu tienda, y cada pago generará una orden real en Shopify, VTEX, WooCommerce o la plataforma que tengas conectada.
 * Podrás aprovechar el catálogo en todas las funciones de Hellotext que lo requieren: misiones, campañas, agentes de IA, recomendaciones automáticas, etc.
+
+## Cuando un producto del carrito ya no está disponible
+
+WhatsApp muestra los productos que Meta tiene en tu catálogo, y Meta puede tardar unos minutos en ponerse al día con tu tienda. Por eso, un cliente puede añadir un producto que se agotó hace un momento. Cuando llega un carrito, Hellotext revisa si cada producto sigue disponible antes de preparar el checkout:
+
+* **Todo está disponible:** el cliente recibe el enlace de checkout del carrito completo.
+* **Algunos productos no están disponibles:** el enlace incluye solo los productos que se pueden comprar. El mensaje indica el total sin los demás y los menciona uno por uno con el motivo: agotado, ya no está a la venta o un producto que no pudimos identificar.
+* **Nada está disponible:** no se envía enlace de checkout. Si un agente de IA atiende la conversación, le dice al cliente qué productos no están disponibles y le ofrece una alternativa.
+
+### Productos parecidos a los que quedaron fuera
+
+Cuando el enlace deja productos fuera, el cliente recibe justo después un carrusel con hasta cinco productos que puede comprar en su lugar. Por cada producto que quedó fuera, Hellotext busca:
+
+1. **Otras variantes del mismo producto**, como otra talla u otro color.
+2. **Productos parecidos de la misma categoría**, con un precio hasta un 30 % mayor o menor que el original, para no reemplazar un producto económico por uno caro.
+
+Cada sugerencia tiene stock, está a la venta y está en tu catálogo de WhatsApp, y ninguna está ya en el carrito del cliente. Cuando quedan fuera varios productos, cada uno tiene su lugar en el carrusel. Si se encuentran menos de dos sugerencias, no se envía el carrusel, porque los carruseles de WhatsApp necesitan al menos dos productos.
