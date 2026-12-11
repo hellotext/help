@@ -15,6 +15,7 @@ It can:
 - Use uploaded documents, approved websites, or other enabled knowledge sources.
 - Respond in the incoming channels you allow.
 - Use the tone you choose for the agent.
+- Look things up in your own systems with [external requests](#external-requests) and use what they return, on the Pro and Enterprise plans.
 - Request handoff to the configured teammate or team when the customer needs human help, subject to available reception, assignment, and capacity.
 - Work alongside other active playbooks, as long as each one has a clear job.
 
@@ -81,7 +82,8 @@ Custom Agent exposes:
 - **Incoming channels:** where the agent can respond when customers message you.
 - **Escalation or assignment:** who should take over when the agent needs help.
 - **Tone:** the voice used in replies.
-- **Web search, when available:** approved domains for the search tool. An integration or external tool needs its own configuration and access; writing an HTTP request in the prompt does not add an external request tool.
+- **Web search, when available:** approved domains for the search tool. An integration or external tool needs its own configuration and access; writing an HTTP request in the prompt does not send it.
+- **[External requests](#external-requests):** requests to your own systems that the agent can send during a conversation, with the response values you map.
 - **[Follow-up]({% link _journeys/how-to-customize-a-playbook-safely.md %}#customize-follow-up):** the number of nudges, the wait, and the final action if the customer stops replying.
 
 **Incoming channels** determines which incoming messages can participate. All incoming channels and manual selection are different options; choose according to your scope and actual connections. This control does not configure the outgoing channel, destination, consent, or a guarantee of response or delivery.
@@ -227,6 +229,60 @@ Use them for:
 Do not use stale files, conflicting policies, draft internal notes, or unsupported claims. If the source changes, update the document or approved website before expecting the agent to answer correctly.
 
 Knowledge does not replace structured data. If the mission needs orders, a catalog, profile properties, consent, or tracking events, verify the integration and specific tool that exposes them. Not every agent type receives all properties or universal real-time inventory. Collecting a property requires the configured valid items and, where applicable, an enabled Property Collector; requesting it in the prompt does not expand that scope or grant consent.
+
+## External requests
+
+**External requests** let the agent look things up in your own systems during a conversation, such as a loyalty points balance, an account status, or a booking, and answer with what they return. They are available on the Pro and Enterprise plans. You can add several requests to one agent; the agent picks which one to send from what the customer asks.
+
+Open **External requests** and click **New request**. Each request has:
+
+- **Name:** how you recognize it in the playbook.
+- **When to call it:** the situation in which the agent should send it. The agent reads this text to decide, so describe the customer's need; general instructions belong in the prompt.
+- **Request:** the method (GET, POST, PUT, PATCH, or DELETE) and the URL. Fill values with `{property}`, such as `{email}`, or with a `{tag}` from an earlier request in the same conversation.
+- **Authorization:** none, basic, bearer token, or an API key in a header or the query. Hellotext stores credentials encrypted.
+- **Headers** and **Body**, when your system needs them.
+- **Timeout (seconds):** the customer waits while the request runs, and the agent stops waiting after 25 seconds at most.
+
+The figure shows an unsaved fictitious request, "Look up loyalty points," that sends a GET with the customer's email and a demonstration bearer token.
+
+<figure class="ht-editorial-visual ht-editorial-visual--screenshot" aria-label="Unsaved fictitious loyalty points request">
+  <div class="ht-editorial-visual__stage">
+    <div class="ht-editorial-visual__image-frame" style="max-width: 646px; width: fit-content; margin: 0 auto;">
+      <picture>
+        <source media="(max-width: 600px)" srcset="/images/journeys/custom-agent-playbook/request-en-mobile.png 2x" width="844" height="1470" />
+        <img class="ht-editorial-visual__image" src="/images/journeys/custom-agent-playbook/request-en.png" srcset="/images/journeys/custom-agent-playbook/request-en.png 2x" width="1256" height="1412" style="width: auto; margin: 0 auto;" loading="lazy" decoding="async" alt="Unsaved fictitious loyalty points request" />
+      </picture>
+    </div>
+  </div>
+  <figcaption class="ht-editorial-visual__caption">Real interface with an unsaved fictitious request; no request was sent.</figcaption>
+</figure>
+
+If the URL uses a property the customer doesn't have yet and the agent collects, the agent asks for it before sending the request. A blank value the agent doesn't collect is sent blank. The URL must be public: Hellotext doesn't send requests to private or internal addresses.
+
+Under **Responses**, add the status codes you expect, separated by commas, such as `200`, `404`, or `2xx` for every 200 code. When several responses match, the most specific one wins: `200` before `20x` and `2xx`. When the code matches none of them, the agent receives no values.
+
+Under **Values**, enter a JSON path from the response, such as `data.points` or `items[0].id`, and choose where it goes:
+
+- **Tag:** the agent receives the value by that name, and a later request in the same conversation can use it as `{tag}`. It isn't saved on the profile.
+- **Property:** the agent receives the value, and it is also saved to that property on the customer's profile.
+
+In the figure, the `2xx` response maps `data.points` to the `points` tag and `data.birthday` to the **Birthday** property.
+
+<figure class="ht-editorial-visual ht-editorial-visual--screenshot" aria-label="2xx response with one tag and one property mapped">
+  <div class="ht-editorial-visual__stage">
+    <div class="ht-editorial-visual__image-frame" style="max-width: 646px; width: fit-content; margin: 0 auto;">
+      <picture>
+        <source media="(max-width: 600px)" srcset="/images/journeys/custom-agent-playbook/responses-en-mobile.png 2x" width="844" height="1138" />
+        <img class="ht-editorial-visual__image" src="/images/journeys/custom-agent-playbook/responses-en.png" srcset="/images/journeys/custom-agent-playbook/responses-en.png 2x" width="1256" height="1018" style="width: auto; margin: 0 auto;" loading="lazy" decoding="async" alt="2xx response with one tag and one property mapped" />
+      </picture>
+    </div>
+  </div>
+  <figcaption class="ht-editorial-visual__caption">Real interface with an unsaved fictitious request; no request was sent.</figcaption>
+</figure>
+
+**Test** sends the request to your system as it is in the editor, without saving it. Add a sample value for each variable, then check the status code, time, and response.
+
+In Playground, the agent uses the requests as they are in the editor, even unsaved, and really sends them to your system. Values mapped to properties stay in the test conversation and aren't saved to any profile. Because a POST, PUT, PATCH, or DELETE request can change real data, test it against a test environment of your system.
 
 ## Configure handoff
 

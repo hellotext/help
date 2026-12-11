@@ -15,6 +15,7 @@ Puede:
 - Usar documentos cargados, sitios web aprobados u otras fuentes de conocimiento habilitadas.
 - Responder en los canales de entrada que permites.
 - Usar el tono que eliges para el agente.
+- Consultar tus propios sistemas con [solicitudes externas](#solicitudes-externas) y usar lo que responden, en los planes Pro y Enterprise.
 - Solicitar derivación al compañero o equipo configurado cuando el cliente necesita ayuda humana, sujeta a la recepción, asignación y capacidad disponibles.
 - Trabajar junto a otras misiones activas, siempre que cada una tenga un trabajo claro.
 
@@ -81,7 +82,8 @@ Agente Personalizado expone:
 - **Canales de entrada:** dónde puede responder el agente cuando los clientes escriben.
 - **Derivación o asignación:** quién debería tomar la conversación cuando el agente necesita ayuda.
 - **Tono:** la voz usada en las respuestas.
-- **Búsqueda web, cuando esté disponible:** dominios aprobados para la herramienta de búsqueda. Una integración o herramienta externa necesita su propia configuración y acceso; escribir una solicitud HTTP en el prompt no agrega una herramienta de solicitudes externas.
+- **Búsqueda web, cuando esté disponible:** dominios aprobados para la herramienta de búsqueda. Una integración o herramienta externa necesita su propia configuración y acceso; escribir una solicitud HTTP en el prompt no la envía.
+- **[Solicitudes externas](#solicitudes-externas):** solicitudes a tus propios sistemas que el agente puede enviar durante una conversación, con los valores de la respuesta que mapeas.
 - **[Seguimiento]({% link _journeys/how-to-customize-a-playbook-safely.md %}#personaliza-el-seguimiento):** la cantidad de recordatorios, la espera y la acción final si el cliente deja de responder.
 
 **Canales de entrada** delimita qué mensajes entrantes pueden participar. Todos los canales de entrada y la selección manual son opciones distintas; elige las que correspondan a tu alcance y conexiones reales. Este control no configura el canal de salida, el destino, el consentimiento ni una garantía de respuesta o entrega.
@@ -227,6 +229,60 @@ La figura muestra el campo vacío con el placeholder nativo `https://www.example
 No uses archivos desactualizados, políticas contradictorias, borradores internos o afirmaciones sin respaldo. Si la fuente cambia, actualiza el documento o sitio aprobado antes de esperar que el agente responda correctamente.
 
 El conocimiento no reemplaza los datos estructurados. Si la misión necesita pedidos, catálogo, propiedades del perfil, consentimiento o eventos de tracking, verifica la integración y la herramienta concreta que los expone. No todos los tipos de agente reciben todas las propiedades ni inventario universal en tiempo real. Recopilar una propiedad requiere los elementos válidos configurados y, cuando corresponde, un Recolector de Propiedades habilitado; pedirla en el prompt no amplía ese alcance ni concede consentimiento.
+
+## Solicitudes externas
+
+**Solicitudes externas** permite que el agente consulte tus propios sistemas durante una conversación, como el saldo de un programa de puntos, el estado de una cuenta o una reserva, y responda con lo que devuelven. Está disponible en los planes Pro y Enterprise. Puedes agregar varias solicitudes a un agente; el agente elige cuál enviar según lo que pide el cliente.
+
+Abre **Solicitudes externas** y haz click en **Nueva solicitud**. Cada solicitud tiene:
+
+- **Nombre:** cómo la identificas en la misión.
+- **Cuándo usarla:** la situación en la que el agente debería enviarla. El agente lee este texto para decidir, así que descríbela con la necesidad del cliente; las instrucciones generales van en el prompt.
+- **Solicitud:** el método (GET, POST, PUT, PATCH o DELETE) y la URL. Completa valores con `{propiedad}`, como `{email}`, o con `{etiqueta}` de una solicitud anterior en la misma conversación.
+- **Autorización:** sin autorización, básica, token bearer o clave de API en un encabezado o en la query. Hellotext guarda las credenciales cifradas.
+- **Encabezados** y **Cuerpo**, cuando tu sistema los necesita.
+- **Tiempo de espera (segundos):** el cliente espera mientras se envía la solicitud, y el agente deja de esperar a los 25 segundos como máximo.
+
+La figura muestra una solicitud ficticia sin guardar, «Consultar puntos de fidelidad», que envía un GET con el email del cliente y un token bearer de demostración.
+
+<figure class="ht-editorial-visual ht-editorial-visual--screenshot" aria-label="Solicitud ficticia de puntos de fidelidad sin guardar">
+  <div class="ht-editorial-visual__stage">
+    <div class="ht-editorial-visual__image-frame" style="max-width: 646px; width: fit-content; margin: 0 auto;">
+      <picture>
+        <source media="(max-width: 600px)" srcset="/images/journeys/custom-agent-playbook/request-es-mobile.png 2x" width="844" height="1510" />
+        <img class="ht-editorial-visual__image" src="/images/journeys/custom-agent-playbook/request-es.png" srcset="/images/journeys/custom-agent-playbook/request-es.png 2x" width="1256" height="1412" style="width: auto; margin: 0 auto;" loading="lazy" decoding="async" alt="Solicitud ficticia de puntos de fidelidad sin guardar" />
+      </picture>
+    </div>
+  </div>
+  <figcaption class="ht-editorial-visual__caption">Interfaz real con una solicitud ficticia sin guardar; no se envió ninguna solicitud.</figcaption>
+</figure>
+
+Si la URL usa una propiedad que el cliente todavía no tiene y que el agente recolecta, el agente se la pide antes de enviar la solicitud. Un valor vacío que el agente no recolecta se envía vacío. La URL tiene que ser pública: Hellotext no envía solicitudes a direcciones privadas o internas.
+
+En **Respuestas**, agrega los códigos de estado que esperas, separados por comas, como `200`, `404` o `2xx` para todos los códigos 200. Si varias respuestas coinciden, gana la más específica: `200` antes que `20x` y `2xx`. Si el código no coincide con ninguna, el agente no recibe ningún valor.
+
+En **Valores**, escribe una ruta JSON de la respuesta, como `data.points` o `items[0].id`, y elige su destino:
+
+- **Etiqueta:** el agente recibe el valor con ese nombre, y una solicitud posterior de la misma conversación puede usarlo como `{etiqueta}`. No se guarda en el perfil.
+- **Propiedad:** el agente recibe el valor y además se guarda en esa propiedad del perfil del cliente.
+
+En la figura, la respuesta `2xx` lleva `data.points` a la etiqueta `puntos` y `data.birthday` a la propiedad de cumpleaños, que el selector muestra como **Birthday**.
+
+<figure class="ht-editorial-visual ht-editorial-visual--screenshot" aria-label="Respuesta 2xx con una etiqueta y una propiedad mapeadas">
+  <div class="ht-editorial-visual__stage">
+    <div class="ht-editorial-visual__image-frame" style="max-width: 646px; width: fit-content; margin: 0 auto;">
+      <picture>
+        <source media="(max-width: 600px)" srcset="/images/journeys/custom-agent-playbook/responses-es-mobile.png 2x" width="844" height="1138" />
+        <img class="ht-editorial-visual__image" src="/images/journeys/custom-agent-playbook/responses-es.png" srcset="/images/journeys/custom-agent-playbook/responses-es.png 2x" width="1256" height="1058" style="width: auto; margin: 0 auto;" loading="lazy" decoding="async" alt="Respuesta 2xx con una etiqueta y una propiedad mapeadas" />
+      </picture>
+    </div>
+  </div>
+  <figcaption class="ht-editorial-visual__caption">Interfaz real con una solicitud ficticia sin guardar; no se envió ninguna solicitud.</figcaption>
+</figure>
+
+**Probar** envía la solicitud a tu sistema tal como está en el editor, sin guardarla. Agrega un valor de ejemplo para cada variable y revisa el código de estado, el tiempo y la respuesta.
+
+En Playground, el agente usa las solicitudes tal como están en el editor, aunque no las hayas guardado, y las envía de verdad a tu sistema. Los valores mapeados a propiedades quedan en la conversación de prueba y no se guardan en ningún perfil. Como una solicitud POST, PUT, PATCH o DELETE puede cambiar datos reales, pruébala contra un entorno de prueba de tu sistema.
 
 ## Configura derivación
 

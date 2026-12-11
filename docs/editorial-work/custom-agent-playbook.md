@@ -94,3 +94,20 @@ Compared 149 protected Rails sources at 5403a7dcb with exact master ed4b9a87cfba
 - https://help.hellotext.com/images/captures/property-collector/tone-en-mobile.png — HTTP 200, approved SHA `5b59a2acc71f53d84aa7bb1d7280af18a300e2fe34a7a0bf3058f52328f7a21f`
 
 Ledger: 100 local_verified / 53 pending / one out_of_scope. The public-record PR receives its own protected exact-head review/checks; final Build/deployment/repeated pages/PNG proof is recorded in a GitHub comment without recursive commits.
+
+## External requests section (2026-12-11)
+
+Added `## External requests` / `## Solicitudes externas` between knowledge and handoff in both locales, for the External requests component that hellotext/hellotext#7687 adds to Custom agents (Pro and Enterprise). The app's «Learn more» link on the component subtitle points to these anchors (`#external-requests`, `#solicitudes-externas`), so keep the headings stable. Also added one capability bullet and one configuration bullet linking to the section, and replaced the old note that an HTTP request in the prompt "does not add an external request tool", which the component now supersedes (the earlier "structured data/tools" decision above predates it).
+
+| Reader question | Visual |
+| --- | --- |
+| What do I fill in for one request? | `request-{es,en}`: unsaved fictitious «Consultar puntos de fidelidad» / "Look up loyalty points" GET with `{email}` and a demonstration bearer token, through Authorization. |
+| How do response values reach the agent or the profile? | `responses-{es,en}`: one `2xx` response mapping `data.points` to a tag and `data.birthday` to the Birthday property. |
+| What does «Probar» / Test return? | Prose only: the demonstration endpoint is fictitious, and a real third-party endpoint would put an unrelated service in the guide. |
+| What happens in Playground? | Prose only: a real call would need a live endpoint; the behavior (unsaved requests sent for real, property values kept in the test conversation) is stated as a caution. |
+
+Eight new native Display P3 2× PNGs (desktop 628 px logical, mobile 422 px logical), published byte-identical under `images/journeys/custom-agent-playbook/`; originals in `captures/custom-agent-playbook/native/`, provenance in `captures/custom-agent-playbook/external-requests-capture.json`. Figure frames cap at 646 px (628 + 18 px inset). Nothing was saved, tested or sent; the demo user's locale was switched to Spanish for the Spanish captures and restored to English.
+
+Known limitations: the property picker shows built-in properties in English (Birthday) in the Spanish interface, and at phone width the value rows truncate their fields; the prose names each mapping in full.
+
+Local verification: production Jekyll build; both anchors and the two in-article links resolve; `{propiedad}`/`{email}`/`{etiqueta}` render literally; figures static (no link); 1440 px shows images at native 628 px in a 774 px stage, 390 px shows the mobile sources at 316 px in a 358 px stage; built image bytes match the originals. Public verification pending: merge after hellotext/hellotext#7687 deploys.
