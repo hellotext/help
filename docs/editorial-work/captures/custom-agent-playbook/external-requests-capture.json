@@ -1,0 +1,473 @@
+{
+  "batch": "external-requests-20261211",
+  "account": "local design-system demo account (seed db/seeds/local/design_system_businesses.rb), business handle hellotext",
+  "locale_operations": [
+    {
+      "operation": "User.locale only",
+      "before": "en",
+      "after": "es"
+    },
+    {
+      "operation": "User.locale only",
+      "before": "es",
+      "after": "en"
+    }
+  ],
+  "images": [
+    {
+      "article_source": "_i18n/en/journeys/custom-agent-playbook.md",
+      "public_url": null,
+      "locale": "en",
+      "step_and_target_control": "External requests editor: request details (name, when to call it, request, authorization)",
+      "capture_date": "2026-12-11",
+      "capture_tool": "isolated headless Google Chrome (dedicated temporary profile, DevTools on 127.0.0.1:9473), Page.captureScreenshot PNG",
+      "source_route_and_state": "http://127.0.0.1:3166/hellotext/playbooks/custom/new?component=external_request — new Custom Agent draft on the local Enterprise demo business; one request added and filled in the editor, never saved, tested or sent; editor scrolled to top",
+      "demonstration_data_verified": true,
+      "original_file": "docs/editorial-work/captures/custom-agent-playbook/native/request-en-original.png",
+      "published_derivative": "images/journeys/custom-agent-playbook/request-en.png",
+      "sha256": "da72b53c5da795fba8d0d8d0bc98688d8590e9cfe4dd3a9cd7a25323011ea8b0",
+      "logical_viewport": {
+        "width": 1400,
+        "height": 1013
+      },
+      "css_crop": {
+        "x": 52,
+        "y": 279,
+        "width": 628,
+        "height": 706
+      },
+      "browser_zoom_percent": 100,
+      "device_emulation": "none (headless window 1400x1100, --force-device-scale-factor=2)",
+      "device_pixel_ratio": 2,
+      "additional_capture_scale": 1,
+      "source_pixels": {
+        "width": 1256,
+        "height": 1412
+      },
+      "native_logical_size_css_pixels": {
+        "width": 628,
+        "height": 706
+      },
+      "max_display_css_pixels": {
+        "width": 628,
+        "height": 706
+      },
+      "actual_file_format": "PNG",
+      "icc_profile_and_verification": "Display P3 (sips: \"Display P3 Gamut with sRGB Transfer\")",
+      "native_color_provenance": "Chrome --force-color-profile=display-p3-d65 compositor output",
+      "transformations": [],
+      "pointer": {
+        "kind": "none",
+        "target": null,
+        "coordinates": null
+      },
+      "verification": {
+        "density": "verified 2x",
+        "desktop": "verified locally (1440 px: shown at native 628 px in a 774 px stage)",
+        "mobile": "verified locally (390 px: shown at 316 px in a 358 px stage)",
+        "served_asset": "local _site copy byte-identical; public pending merge"
+      },
+      "limitations": [],
+      "status": "local_verified"
+    },
+    {
+      "article_source": "_i18n/en/journeys/custom-agent-playbook.md",
+      "public_url": null,
+      "locale": "en",
+      "step_and_target_control": "External requests editor: Responses with one tag and one property mapping",
+      "capture_date": "2026-12-11",
+      "capture_tool": "isolated headless Google Chrome (dedicated temporary profile, DevTools on 127.0.0.1:9473), Page.captureScreenshot PNG",
+      "source_route_and_state": "http://127.0.0.1:3166/hellotext/playbooks/custom/new?component=external_request — new Custom Agent draft on the local Enterprise demo business; one request added and filled in the editor, never saved, tested or sent; editor scrolled to Responses (max scroll)",
+      "demonstration_data_verified": true,
+      "original_file": "docs/editorial-work/captures/custom-agent-playbook/native/responses-en-original.png",
+      "published_derivative": "images/journeys/custom-agent-playbook/responses-en.png",
+      "sha256": "ae130f087f90b52b2f0af968e8b9e2a3032a3556fdd8a874a0c6e0d2d5c049cc",
+      "logical_viewport": {
+        "width": 1400,
+        "height": 1013
+      },
+      "css_crop": {
+        "x": 52,
+        "y": 452,
+        "width": 628,
+        "height": 509
+      },
+      "browser_zoom_percent": 100,
+      "device_emulation": "none (headless window 1400x1100, --force-device-scale-factor=2)",
+      "device_pixel_ratio": 2,
+      "additional_capture_scale": 1,
+      "source_pixels": {
+        "width": 1256,
+        "height": 1018
+      },
+      "native_logical_size_css_pixels": {
+        "width": 628,
+        "height": 509
+      },
+      "max_display_css_pixels": {
+        "width": 628,
+        "height": 509
+      },
+      "actual_file_format": "PNG",
+      "icc_profile_and_verification": "Display P3 (sips: \"Display P3 Gamut with sRGB Transfer\")",
+      "native_color_provenance": "Chrome --force-color-profile=display-p3-d65 compositor output",
+      "transformations": [],
+      "pointer": {
+        "kind": "none",
+        "target": null,
+        "coordinates": null
+      },
+      "verification": {
+        "density": "verified 2x",
+        "desktop": "verified locally (1440 px: shown at native 628 px in a 774 px stage)",
+        "mobile": "verified locally (390 px: shown at 316 px in a 358 px stage)",
+        "served_asset": "local _site copy byte-identical; public pending merge"
+      },
+      "limitations": [],
+      "status": "local_verified"
+    },
+    {
+      "article_source": "_i18n/es/journeys/custom-agent-playbook.md",
+      "public_url": null,
+      "locale": "es",
+      "step_and_target_control": "External requests editor: request details (name, when to call it, request, authorization)",
+      "capture_date": "2026-12-11",
+      "capture_tool": "isolated headless Google Chrome (dedicated temporary profile, DevTools on 127.0.0.1:9473), Page.captureScreenshot PNG",
+      "source_route_and_state": "http://127.0.0.1:3166/hellotext/playbooks/custom/new?component=external_request — new Custom Agent draft on the local Enterprise demo business; one request added and filled in the editor, never saved, tested or sent; editor scrolled to top",
+      "demonstration_data_verified": true,
+      "original_file": "docs/editorial-work/captures/custom-agent-playbook/native/request-es-original.png",
+      "published_derivative": "images/journeys/custom-agent-playbook/request-es.png",
+      "sha256": "9934f37baa2361d1aa86f7991e839d7702d94cea3beea4513e2f72e5312647f5",
+      "logical_viewport": {
+        "width": 1400,
+        "height": 1013
+      },
+      "css_crop": {
+        "x": 52,
+        "y": 303,
+        "width": 628,
+        "height": 706
+      },
+      "browser_zoom_percent": 100,
+      "device_emulation": "none (headless window 1400x1100, --force-device-scale-factor=2)",
+      "device_pixel_ratio": 2,
+      "additional_capture_scale": 1,
+      "source_pixels": {
+        "width": 1256,
+        "height": 1412
+      },
+      "native_logical_size_css_pixels": {
+        "width": 628,
+        "height": 706
+      },
+      "max_display_css_pixels": {
+        "width": 628,
+        "height": 706
+      },
+      "actual_file_format": "PNG",
+      "icc_profile_and_verification": "Display P3 (sips: \"Display P3 Gamut with sRGB Transfer\")",
+      "native_color_provenance": "Chrome --force-color-profile=display-p3-d65 compositor output",
+      "transformations": [],
+      "pointer": {
+        "kind": "none",
+        "target": null,
+        "coordinates": null
+      },
+      "verification": {
+        "density": "verified 2x",
+        "desktop": "verified locally (1440 px: shown at native 628 px in a 774 px stage)",
+        "mobile": "verified locally (390 px: shown at 316 px in a 358 px stage)",
+        "served_asset": "local _site copy byte-identical; public pending merge"
+      },
+      "limitations": [],
+      "status": "local_verified"
+    },
+    {
+      "article_source": "_i18n/es/journeys/custom-agent-playbook.md",
+      "public_url": null,
+      "locale": "es",
+      "step_and_target_control": "External requests editor: Responses with one tag and one property mapping",
+      "capture_date": "2026-12-11",
+      "capture_tool": "isolated headless Google Chrome (dedicated temporary profile, DevTools on 127.0.0.1:9473), Page.captureScreenshot PNG",
+      "source_route_and_state": "http://127.0.0.1:3166/hellotext/playbooks/custom/new?component=external_request — new Custom Agent draft on the local Enterprise demo business; one request added and filled in the editor, never saved, tested or sent; editor scrolled to Responses (max scroll)",
+      "demonstration_data_verified": true,
+      "original_file": "docs/editorial-work/captures/custom-agent-playbook/native/responses-es-original.png",
+      "published_derivative": "images/journeys/custom-agent-playbook/responses-es.png",
+      "sha256": "3d8af51bd6fe18d93fb168d56a5cf48f35e9d843590d7c77ac90f4b640abce4b",
+      "logical_viewport": {
+        "width": 1400,
+        "height": 1013
+      },
+      "css_crop": {
+        "x": 52,
+        "y": 432,
+        "width": 628,
+        "height": 529
+      },
+      "browser_zoom_percent": 100,
+      "device_emulation": "none (headless window 1400x1100, --force-device-scale-factor=2)",
+      "device_pixel_ratio": 2,
+      "additional_capture_scale": 1,
+      "source_pixels": {
+        "width": 1256,
+        "height": 1058
+      },
+      "native_logical_size_css_pixels": {
+        "width": 628,
+        "height": 529
+      },
+      "max_display_css_pixels": {
+        "width": 628,
+        "height": 529
+      },
+      "actual_file_format": "PNG",
+      "icc_profile_and_verification": "Display P3 (sips: \"Display P3 Gamut with sRGB Transfer\")",
+      "native_color_provenance": "Chrome --force-color-profile=display-p3-d65 compositor output",
+      "transformations": [],
+      "pointer": {
+        "kind": "none",
+        "target": null,
+        "coordinates": null
+      },
+      "verification": {
+        "density": "verified 2x",
+        "desktop": "verified locally (1440 px: shown at native 628 px in a 774 px stage)",
+        "mobile": "verified locally (390 px: shown at 316 px in a 358 px stage)",
+        "served_asset": "local _site copy byte-identical; public pending merge"
+      },
+      "limitations": [
+        "The property picker labels built-in properties in English (Birthday) in the Spanish interface; captured as the product shows it."
+      ],
+      "status": "local_verified"
+    },
+    {
+      "article_source": "_i18n/en/journeys/custom-agent-playbook.md",
+      "public_url": null,
+      "locale": "en",
+      "step_and_target_control": "External requests editor: request details (name, when to call it, request, authorization)",
+      "capture_date": "2026-12-11",
+      "capture_tool": "isolated headless Google Chrome (dedicated temporary profile, DevTools on 127.0.0.1:9473), Page.captureScreenshot PNG",
+      "source_route_and_state": "http://127.0.0.1:3166/hellotext/playbooks/custom/new?component=external_request — new Custom Agent draft on the local Enterprise demo business; one request added and filled in the editor, never saved, tested or sent; editor scrolled so the request card starts at y 89",
+      "demonstration_data_verified": true,
+      "original_file": "docs/editorial-work/captures/custom-agent-playbook/native/request-en-mobile-original.png",
+      "published_derivative": "images/journeys/custom-agent-playbook/request-en-mobile.png",
+      "sha256": "2176dc7fc5d3261406f587f8d0b726a5a050ae02b0bd627ddefcb1f12e823bb1",
+      "logical_viewport": {
+        "width": 430,
+        "height": 1000
+      },
+      "css_crop": {
+        "x": 4,
+        "y": 77,
+        "width": 422,
+        "height": 735
+      },
+      "browser_zoom_percent": 100,
+      "device_emulation": "Emulation.setDeviceMetricsOverride 430x1000, deviceScaleFactor 2, mobile false",
+      "device_pixel_ratio": 2,
+      "additional_capture_scale": 1,
+      "source_pixels": {
+        "width": 844,
+        "height": 1470
+      },
+      "native_logical_size_css_pixels": {
+        "width": 422,
+        "height": 735
+      },
+      "max_display_css_pixels": {
+        "width": 422,
+        "height": 735
+      },
+      "actual_file_format": "PNG",
+      "icc_profile_and_verification": "Display P3 (sips: \"Display P3 Gamut with sRGB Transfer\")",
+      "native_color_provenance": "Chrome --force-color-profile=display-p3-d65 compositor output",
+      "transformations": [],
+      "pointer": {
+        "kind": "none",
+        "target": null,
+        "coordinates": null
+      },
+      "verification": {
+        "density": "verified 2x",
+        "desktop": "verified locally (1440 px: shown at native 628 px in a 774 px stage)",
+        "mobile": "verified locally (390 px: shown at 316 px in a 358 px stage)",
+        "served_asset": "local _site copy byte-identical; public pending merge"
+      },
+      "limitations": [],
+      "status": "local_verified"
+    },
+    {
+      "article_source": "_i18n/en/journeys/custom-agent-playbook.md",
+      "public_url": null,
+      "locale": "en",
+      "step_and_target_control": "External requests editor: Responses with one tag and one property mapping",
+      "capture_date": "2026-12-11",
+      "capture_tool": "isolated headless Google Chrome (dedicated temporary profile, DevTools on 127.0.0.1:9473), Page.captureScreenshot PNG",
+      "source_route_and_state": "http://127.0.0.1:3166/hellotext/playbooks/custom/new?component=external_request — new Custom Agent draft on the local Enterprise demo business; one request added and filled in the editor, never saved, tested or sent; editor scrolled to Responses (max scroll)",
+      "demonstration_data_verified": true,
+      "original_file": "docs/editorial-work/captures/custom-agent-playbook/native/responses-en-mobile-original.png",
+      "published_derivative": "images/journeys/custom-agent-playbook/responses-en-mobile.png",
+      "sha256": "f29013257fb4ace1863db673f1fc09d922d33add161928fbafa2b296dde39d2b",
+      "logical_viewport": {
+        "width": 430,
+        "height": 1000
+      },
+      "css_crop": {
+        "x": 4,
+        "y": 379,
+        "width": 422,
+        "height": 569
+      },
+      "browser_zoom_percent": 100,
+      "device_emulation": "Emulation.setDeviceMetricsOverride 430x1000, deviceScaleFactor 2, mobile false",
+      "device_pixel_ratio": 2,
+      "additional_capture_scale": 1,
+      "source_pixels": {
+        "width": 844,
+        "height": 1138
+      },
+      "native_logical_size_css_pixels": {
+        "width": 422,
+        "height": 569
+      },
+      "max_display_css_pixels": {
+        "width": 422,
+        "height": 569
+      },
+      "actual_file_format": "PNG",
+      "icc_profile_and_verification": "Display P3 (sips: \"Display P3 Gamut with sRGB Transfer\")",
+      "native_color_provenance": "Chrome --force-color-profile=display-p3-d65 compositor output",
+      "transformations": [],
+      "pointer": {
+        "kind": "none",
+        "target": null,
+        "coordinates": null
+      },
+      "verification": {
+        "density": "verified 2x",
+        "desktop": "verified locally (1440 px: shown at native 628 px in a 774 px stage)",
+        "mobile": "verified locally (390 px: shown at 316 px in a 358 px stage)",
+        "served_asset": "local _site copy byte-identical; public pending merge"
+      },
+      "limitations": [
+        "At 430 px the value rows truncate their fields (real mobile layout); the adjacent prose names each mapping in full."
+      ],
+      "status": "local_verified"
+    },
+    {
+      "article_source": "_i18n/es/journeys/custom-agent-playbook.md",
+      "public_url": null,
+      "locale": "es",
+      "step_and_target_control": "External requests editor: request details (name, when to call it, request, authorization)",
+      "capture_date": "2026-12-11",
+      "capture_tool": "isolated headless Google Chrome (dedicated temporary profile, DevTools on 127.0.0.1:9473), Page.captureScreenshot PNG",
+      "source_route_and_state": "http://127.0.0.1:3166/hellotext/playbooks/custom/new?component=external_request — new Custom Agent draft on the local Enterprise demo business; one request added and filled in the editor, never saved, tested or sent; editor scrolled so the request card starts at y 89",
+      "demonstration_data_verified": true,
+      "original_file": "docs/editorial-work/captures/custom-agent-playbook/native/request-es-mobile-original.png",
+      "published_derivative": "images/journeys/custom-agent-playbook/request-es-mobile.png",
+      "sha256": "56ae0073b27393c1b8019012942f45492e7365c21ca701da13ff7b63de172553",
+      "logical_viewport": {
+        "width": 430,
+        "height": 1000
+      },
+      "css_crop": {
+        "x": 4,
+        "y": 77,
+        "width": 422,
+        "height": 755
+      },
+      "browser_zoom_percent": 100,
+      "device_emulation": "Emulation.setDeviceMetricsOverride 430x1000, deviceScaleFactor 2, mobile false",
+      "device_pixel_ratio": 2,
+      "additional_capture_scale": 1,
+      "source_pixels": {
+        "width": 844,
+        "height": 1510
+      },
+      "native_logical_size_css_pixels": {
+        "width": 422,
+        "height": 755
+      },
+      "max_display_css_pixels": {
+        "width": 422,
+        "height": 755
+      },
+      "actual_file_format": "PNG",
+      "icc_profile_and_verification": "Display P3 (sips: \"Display P3 Gamut with sRGB Transfer\")",
+      "native_color_provenance": "Chrome --force-color-profile=display-p3-d65 compositor output",
+      "transformations": [],
+      "pointer": {
+        "kind": "none",
+        "target": null,
+        "coordinates": null
+      },
+      "verification": {
+        "density": "verified 2x",
+        "desktop": "verified locally (1440 px: shown at native 628 px in a 774 px stage)",
+        "mobile": "verified locally (390 px: shown at 316 px in a 358 px stage)",
+        "served_asset": "local _site copy byte-identical; public pending merge"
+      },
+      "limitations": [],
+      "status": "local_verified"
+    },
+    {
+      "article_source": "_i18n/es/journeys/custom-agent-playbook.md",
+      "public_url": null,
+      "locale": "es",
+      "step_and_target_control": "External requests editor: Responses with one tag and one property mapping",
+      "capture_date": "2026-12-11",
+      "capture_tool": "isolated headless Google Chrome (dedicated temporary profile, DevTools on 127.0.0.1:9473), Page.captureScreenshot PNG",
+      "source_route_and_state": "http://127.0.0.1:3166/hellotext/playbooks/custom/new?component=external_request — new Custom Agent draft on the local Enterprise demo business; one request added and filled in the editor, never saved, tested or sent; editor scrolled to Responses (max scroll)",
+      "demonstration_data_verified": true,
+      "original_file": "docs/editorial-work/captures/custom-agent-playbook/native/responses-es-mobile-original.png",
+      "published_derivative": "images/journeys/custom-agent-playbook/responses-es-mobile.png",
+      "sha256": "f2ff5272f77ba9cf882b2d64abb90eff290bd9bf13d37b2db1febd7ccd913fc3",
+      "logical_viewport": {
+        "width": 430,
+        "height": 1000
+      },
+      "css_crop": {
+        "x": 4,
+        "y": 379,
+        "width": 422,
+        "height": 569
+      },
+      "browser_zoom_percent": 100,
+      "device_emulation": "Emulation.setDeviceMetricsOverride 430x1000, deviceScaleFactor 2, mobile false",
+      "device_pixel_ratio": 2,
+      "additional_capture_scale": 1,
+      "source_pixels": {
+        "width": 844,
+        "height": 1138
+      },
+      "native_logical_size_css_pixels": {
+        "width": 422,
+        "height": 569
+      },
+      "max_display_css_pixels": {
+        "width": 422,
+        "height": 569
+      },
+      "actual_file_format": "PNG",
+      "icc_profile_and_verification": "Display P3 (sips: \"Display P3 Gamut with sRGB Transfer\")",
+      "native_color_provenance": "Chrome --force-color-profile=display-p3-d65 compositor output",
+      "transformations": [],
+      "pointer": {
+        "kind": "none",
+        "target": null,
+        "coordinates": null
+      },
+      "verification": {
+        "density": "verified 2x",
+        "desktop": "verified locally (1440 px: shown at native 628 px in a 774 px stage)",
+        "mobile": "verified locally (390 px: shown at 316 px in a 358 px stage)",
+        "served_asset": "local _site copy byte-identical; public pending merge"
+      },
+      "limitations": [
+        "The property picker labels built-in properties in English (Birthday) in the Spanish interface; captured as the product shows it.",
+        "At 430 px the value rows truncate their fields (real mobile layout); the adjacent prose names each mapping in full."
+      ],
+      "status": "local_verified"
+    }
+  ]
+}
