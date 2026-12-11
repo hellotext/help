@@ -1,0 +1,354 @@
+{
+  "batch": "what-youll-promote-20261211",
+  "account": "local design-system demo account (seed db/seeds/local/design_system_businesses.rb), business handle hellotext",
+  "locale_operations": [
+    {
+      "operation": "User.locale only",
+      "before": "en",
+      "after": "es"
+    },
+    {
+      "operation": "User.locale only",
+      "before": "es",
+      "after": "en"
+    }
+  ],
+  "images": [
+    {
+      "article_source": "_i18n/en/journeys/smart-recommender-playbook.md",
+      "public_url": null,
+      "locale": "en",
+      "step_and_target_control": "What you'll promote: rules with two alternatives and the Learn more link",
+      "capture_date": "2026-12-11",
+      "capture_tool": "isolated headless Google Chrome (dedicated temporary profile, DevTools on 127.0.0.1:9474), Page.captureScreenshot PNG",
+      "source_route_and_state": "http://127.0.0.1:3168/hellotext/playbooks/57DBw0Za/edit?component=assortment&pp=disable — local Smart Recommender draft on the demo business, catalog of the fictitious store «Óptica Lumen» (products reindexed into local Elasticsearch first); the Assortment rules were written to the local development database by a runner script, not through the editor; the playbook was never enabled and no recommendation, reply or message was sent; two alternatives: Brand is Lumen + Stock is In stock, or Category is Sol + Price is at most 100 + Stock is In stock, Out of stock; estimate showed 5 products",
+      "demonstration_data_verified": true,
+      "original_file": "docs/editorial-work/captures/smart-recommender-playbook/native/rules-en-original.png",
+      "published_derivative": "images/journeys/smart-recommender-playbook/rules-en.png",
+      "sha256": "16f7bc7f63613b1bf15c6a7da1b8ed71125c2dc4b2d2cbcaf4e1d956f1be7b9e",
+      "logical_viewport": {
+        "width": 1400,
+        "height": 1013
+      },
+      "css_crop": {
+        "x": 52,
+        "y": 125,
+        "width": 628,
+        "height": 418
+      },
+      "browser_zoom_percent": 100,
+      "device_emulation": "none (headless window 1400x1100, --force-device-scale-factor=2)",
+      "device_pixel_ratio": 2,
+      "additional_capture_scale": 1,
+      "source_pixels": {
+        "width": 1256,
+        "height": 836
+      },
+      "native_logical_size_css_pixels": {
+        "width": 628,
+        "height": 418
+      },
+      "max_display_css_pixels": {
+        "width": 628,
+        "height": 418
+      },
+      "actual_file_format": "PNG",
+      "icc_profile_and_verification": "Display P3 (sips: \"Display P3 Gamut with sRGB Transfer\")",
+      "native_color_provenance": "Chrome --force-color-profile=display-p3-d65 compositor output",
+      "transformations": [],
+      "pointer": {
+        "kind": "none",
+        "target": null,
+        "coordinates": null
+      },
+      "verification": {
+        "density": "verified 2x",
+        "desktop": "verified locally (1440 px: shown at native 628 px in a 774 px stage)",
+        "mobile": "replaced by the mobile source below 600 px",
+        "served_asset": "local _site copy byte-identical; public pending merge"
+      },
+      "limitations": [],
+      "status": "local_verified"
+    },
+    {
+      "article_source": "_i18n/en/journeys/smart-recommender-playbook.md",
+      "public_url": null,
+      "locale": "en",
+      "step_and_target_control": "What you'll promote: rules with two alternatives and the Learn more link",
+      "capture_date": "2026-12-11",
+      "capture_tool": "isolated headless Google Chrome (dedicated temporary profile, DevTools on 127.0.0.1:9474), Page.captureScreenshot PNG",
+      "source_route_and_state": "http://127.0.0.1:3168/hellotext/playbooks/57DBw0Za/edit?component=assortment&pp=disable — local Smart Recommender draft on the demo business, catalog of the fictitious store «Óptica Lumen» (products reindexed into local Elasticsearch first); the Assortment rules were written to the local development database by a runner script, not through the editor; the playbook was never enabled and no recommendation, reply or message was sent; two alternatives: Brand is Lumen + Stock is In stock, or Category is Sol + Price is at most 100 + Stock is In stock, Out of stock; estimate showed 5 products",
+      "demonstration_data_verified": true,
+      "original_file": "docs/editorial-work/captures/smart-recommender-playbook/native/rules-en-mobile-original.png",
+      "published_derivative": "images/journeys/smart-recommender-playbook/rules-en-mobile.png",
+      "sha256": "3785d2929a82198f029c4198db2ad697ff84f51ad54102c159144f2b479eabb7",
+      "logical_viewport": {
+        "width": 430,
+        "height": 1000
+      },
+      "css_crop": {
+        "x": 4,
+        "y": 121,
+        "width": 422,
+        "height": 426
+      },
+      "browser_zoom_percent": 100,
+      "device_emulation": "Emulation.setDeviceMetricsOverride 430x1000, deviceScaleFactor 2, mobile false",
+      "device_pixel_ratio": 2,
+      "additional_capture_scale": 1,
+      "source_pixels": {
+        "width": 844,
+        "height": 852
+      },
+      "native_logical_size_css_pixels": {
+        "width": 422,
+        "height": 426
+      },
+      "max_display_css_pixels": {
+        "width": 422,
+        "height": 426
+      },
+      "actual_file_format": "PNG",
+      "icc_profile_and_verification": "Display P3 (sips: \"Display P3 Gamut with sRGB Transfer\")",
+      "native_color_provenance": "Chrome --force-color-profile=display-p3-d65 compositor output",
+      "transformations": [],
+      "pointer": {
+        "kind": "none",
+        "target": null,
+        "coordinates": null
+      },
+      "verification": {
+        "density": "verified 2x",
+        "desktop": "not used at desktop width (mobile source)",
+        "mobile": "verified locally (390 px: shown at 316 px in a 358 px stage)",
+        "served_asset": "local _site copy byte-identical; public pending merge"
+      },
+      "limitations": [],
+      "status": "local_verified"
+    },
+    {
+      "article_source": "_i18n/en/journeys/smart-recommender-playbook.md",
+      "public_url": null,
+      "locale": "en",
+      "step_and_target_control": "Product picker: search, two matching products and Contains",
+      "capture_date": "2026-12-11",
+      "capture_tool": "isolated headless Google Chrome (dedicated temporary profile, DevTools on 127.0.0.1:9474), Page.captureScreenshot PNG",
+      "source_route_and_state": "http://127.0.0.1:3168/hellotext/playbooks/57DBw0Za/edit?component=assortment&pp=disable — local Smart Recommender draft on the demo business, catalog of the fictitious store «Óptica Lumen» (products reindexed into local Elasticsearch first); the Assortment rules were written to the local development database by a runner script, not through the editor; the playbook was never enabled and no recommendation, reply or message was sent; chooser opened from the second alternative, Products tab, Product picker, \"montura\" typed (Contains row and two matching products), search box blurred so no text caret shows; nothing applied",
+      "demonstration_data_verified": true,
+      "original_file": "docs/editorial-work/captures/smart-recommender-playbook/native/chooser-en-original.png",
+      "published_derivative": "images/journeys/smart-recommender-playbook/chooser-en.png",
+      "sha256": "44e1c8b655afcdfe50d8525538195ec5f64c2fb5a97482f63395a533e45e8a30",
+      "logical_viewport": {
+        "width": 1400,
+        "height": 1013
+      },
+      "css_crop": {
+        "x": 720,
+        "y": 598,
+        "width": 383,
+        "height": 206
+      },
+      "browser_zoom_percent": 100,
+      "device_emulation": "none (headless window 1400x1100, --force-device-scale-factor=2)",
+      "device_pixel_ratio": 2,
+      "additional_capture_scale": 1,
+      "source_pixels": {
+        "width": 766,
+        "height": 412
+      },
+      "native_logical_size_css_pixels": {
+        "width": 383,
+        "height": 206
+      },
+      "max_display_css_pixels": {
+        "width": 383,
+        "height": 206
+      },
+      "actual_file_format": "PNG",
+      "icc_profile_and_verification": "Display P3 (sips: \"Display P3 Gamut with sRGB Transfer\")",
+      "native_color_provenance": "Chrome --force-color-profile=display-p3-d65 compositor output",
+      "transformations": [],
+      "pointer": {
+        "kind": "none",
+        "target": null,
+        "coordinates": null
+      },
+      "verification": {
+        "density": "verified 2x",
+        "desktop": "verified locally (1440 px: shown at native 383 px in a 774 px stage)",
+        "mobile": "verified locally (390 px: shown at 316 px in a 358 px stage)",
+        "served_asset": "local _site copy byte-identical; public pending merge"
+      },
+      "limitations": [],
+      "status": "local_verified"
+    },
+    {
+      "article_source": "_i18n/es/journeys/smart-recommender-playbook.md",
+      "public_url": null,
+      "locale": "es",
+      "step_and_target_control": "Qué vas a promocionar: reglas con dos alternativas y el link Leer más",
+      "capture_date": "2026-12-11",
+      "capture_tool": "isolated headless Google Chrome (dedicated temporary profile, DevTools on 127.0.0.1:9474), Page.captureScreenshot PNG",
+      "source_route_and_state": "http://127.0.0.1:3168/hellotext/playbooks/57DBw0Za/edit?component=assortment&pp=disable — local Smart Recommender draft on the demo business, catalog of the fictitious store «Óptica Lumen» (products reindexed into local Elasticsearch first); the Assortment rules were written to the local development database by a runner script, not through the editor; the playbook was never enabled and no recommendation, reply or message was sent; two alternatives: Brand is Lumen + Stock is In stock, or Category is Sol + Price is at most 100 + Stock is In stock, Out of stock; estimate showed 5 products",
+      "demonstration_data_verified": true,
+      "original_file": "docs/editorial-work/captures/smart-recommender-playbook/native/rules-es-original.png",
+      "published_derivative": "images/journeys/smart-recommender-playbook/rules-es.png",
+      "sha256": "3b602b3dfcb4d530b8e07078e58d4f7d1b84ab495f9a0585b85ad0c07b374983",
+      "logical_viewport": {
+        "width": 1400,
+        "height": 1013
+      },
+      "css_crop": {
+        "x": 52,
+        "y": 125,
+        "width": 628,
+        "height": 418
+      },
+      "browser_zoom_percent": 100,
+      "device_emulation": "none (headless window 1400x1100, --force-device-scale-factor=2)",
+      "device_pixel_ratio": 2,
+      "additional_capture_scale": 1,
+      "source_pixels": {
+        "width": 1256,
+        "height": 836
+      },
+      "native_logical_size_css_pixels": {
+        "width": 628,
+        "height": 418
+      },
+      "max_display_css_pixels": {
+        "width": 628,
+        "height": 418
+      },
+      "actual_file_format": "PNG",
+      "icc_profile_and_verification": "Display P3 (sips: \"Display P3 Gamut with sRGB Transfer\")",
+      "native_color_provenance": "Chrome --force-color-profile=display-p3-d65 compositor output",
+      "transformations": [],
+      "pointer": {
+        "kind": "none",
+        "target": null,
+        "coordinates": null
+      },
+      "verification": {
+        "density": "verified 2x",
+        "desktop": "verified locally (1440 px: shown at native 628 px in a 774 px stage)",
+        "mobile": "replaced by the mobile source below 600 px",
+        "served_asset": "local _site copy byte-identical; public pending merge"
+      },
+      "limitations": [],
+      "status": "local_verified"
+    },
+    {
+      "article_source": "_i18n/es/journeys/smart-recommender-playbook.md",
+      "public_url": null,
+      "locale": "es",
+      "step_and_target_control": "Qué vas a promocionar: reglas con dos alternativas y el link Leer más",
+      "capture_date": "2026-12-11",
+      "capture_tool": "isolated headless Google Chrome (dedicated temporary profile, DevTools on 127.0.0.1:9474), Page.captureScreenshot PNG",
+      "source_route_and_state": "http://127.0.0.1:3168/hellotext/playbooks/57DBw0Za/edit?component=assortment&pp=disable — local Smart Recommender draft on the demo business, catalog of the fictitious store «Óptica Lumen» (products reindexed into local Elasticsearch first); the Assortment rules were written to the local development database by a runner script, not through the editor; the playbook was never enabled and no recommendation, reply or message was sent; two alternatives: Brand is Lumen + Stock is In stock, or Category is Sol + Price is at most 100 + Stock is In stock, Out of stock; estimate showed 5 products",
+      "demonstration_data_verified": true,
+      "original_file": "docs/editorial-work/captures/smart-recommender-playbook/native/rules-es-mobile-original.png",
+      "published_derivative": "images/journeys/smart-recommender-playbook/rules-es-mobile.png",
+      "sha256": "9f3615f77c4635adc5526b13dcab470477faa3dce60304cc4bb1168945219d5c",
+      "logical_viewport": {
+        "width": 430,
+        "height": 1000
+      },
+      "css_crop": {
+        "x": 4,
+        "y": 121,
+        "width": 422,
+        "height": 570
+      },
+      "browser_zoom_percent": 100,
+      "device_emulation": "Emulation.setDeviceMetricsOverride 430x1000, deviceScaleFactor 2, mobile false",
+      "device_pixel_ratio": 2,
+      "additional_capture_scale": 1,
+      "source_pixels": {
+        "width": 844,
+        "height": 1140
+      },
+      "native_logical_size_css_pixels": {
+        "width": 422,
+        "height": 570
+      },
+      "max_display_css_pixels": {
+        "width": 422,
+        "height": 570
+      },
+      "actual_file_format": "PNG",
+      "icc_profile_and_verification": "Display P3 (sips: \"Display P3 Gamut with sRGB Transfer\")",
+      "native_color_provenance": "Chrome --force-color-profile=display-p3-d65 compositor output",
+      "transformations": [],
+      "pointer": {
+        "kind": "none",
+        "target": null,
+        "coordinates": null
+      },
+      "verification": {
+        "density": "verified 2x",
+        "desktop": "not used at desktop width (mobile source)",
+        "mobile": "verified locally (390 px: shown at 316 px in a 358 px stage)",
+        "served_asset": "local _site copy byte-identical; public pending merge"
+      },
+      "limitations": [],
+      "status": "local_verified"
+    },
+    {
+      "article_source": "_i18n/es/journeys/smart-recommender-playbook.md",
+      "public_url": null,
+      "locale": "es",
+      "step_and_target_control": "Selector de productos: búsqueda, dos productos y Contiene",
+      "capture_date": "2026-12-11",
+      "capture_tool": "isolated headless Google Chrome (dedicated temporary profile, DevTools on 127.0.0.1:9474), Page.captureScreenshot PNG",
+      "source_route_and_state": "http://127.0.0.1:3168/hellotext/playbooks/57DBw0Za/edit?component=assortment&pp=disable — local Smart Recommender draft on the demo business, catalog of the fictitious store «Óptica Lumen» (products reindexed into local Elasticsearch first); the Assortment rules were written to the local development database by a runner script, not through the editor; the playbook was never enabled and no recommendation, reply or message was sent; chooser opened from the second alternative, Products tab, Product picker, \"montura\" typed (Contains row and two matching products), search box blurred so no text caret shows; nothing applied",
+      "demonstration_data_verified": true,
+      "original_file": "docs/editorial-work/captures/smart-recommender-playbook/native/chooser-es-original.png",
+      "published_derivative": "images/journeys/smart-recommender-playbook/chooser-es.png",
+      "sha256": "8f784fc0c4b70ba71db13149fb9493b3e24b4b96de57cdb6393fd5030f5c8803",
+      "logical_viewport": {
+        "width": 1400,
+        "height": 1013
+      },
+      "css_crop": {
+        "x": 720,
+        "y": 598,
+        "width": 383,
+        "height": 206
+      },
+      "browser_zoom_percent": 100,
+      "device_emulation": "none (headless window 1400x1100, --force-device-scale-factor=2)",
+      "device_pixel_ratio": 2,
+      "additional_capture_scale": 1,
+      "source_pixels": {
+        "width": 766,
+        "height": 412
+      },
+      "native_logical_size_css_pixels": {
+        "width": 383,
+        "height": 206
+      },
+      "max_display_css_pixels": {
+        "width": 383,
+        "height": 206
+      },
+      "actual_file_format": "PNG",
+      "icc_profile_and_verification": "Display P3 (sips: \"Display P3 Gamut with sRGB Transfer\")",
+      "native_color_provenance": "Chrome --force-color-profile=display-p3-d65 compositor output",
+      "transformations": [],
+      "pointer": {
+        "kind": "none",
+        "target": null,
+        "coordinates": null
+      },
+      "verification": {
+        "density": "verified 2x",
+        "desktop": "verified locally (1440 px: shown at native 383 px in a 774 px stage)",
+        "mobile": "verified locally (390 px: shown at 316 px in a 358 px stage)",
+        "served_asset": "local _site copy byte-identical; public pending merge"
+      },
+      "limitations": [],
+      "status": "local_verified"
+    }
+  ]
+}
