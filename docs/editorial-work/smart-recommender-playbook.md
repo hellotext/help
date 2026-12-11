@@ -36,13 +36,19 @@ Added `## What you'll promote` / `## Qué vas a promocionar` between the configu
 
 | Reader question | Visual |
 | --- | --- |
-| How do I write the rules, and what do alternatives do? | `rules-{es,en}`: two alternatives on the fictitious «Óptica Lumen» catalog — Lumen in stock, or Sol up to 100 in or out of stock — with the «Learn more» link visible. |
+| How do I write the rules, and what do alternatives do? | `rules-{es,en}`: two alternatives on the fictitious «Óptica Lumen» catalog — Lumen, or Sol up to 100 — with the «Learn more» link visible. |
 | How do I pick products, or match a word? | `chooser-{es,en}`: the product picker after typing «montura», with two products, «Contiene» / Contains, and the exclude buttons. |
 | What does Estimated target show? | Prose only: the rules figure already carries the reader's attention; the estimate lists product cards without images in the demo catalog. |
-| What happens to sold-out products and when the rules can't be checked? | Prose only: runtime behavior, not an editor state. |
+| What happens when a customer asks for a sold-out product, or the rules can't be checked? | Prose only: runtime behavior, not an editor state. |
 
 Six new native Display P3 2× PNGs (desktop rules 628 px logical, mobile rules 422 px logical, chooser 383 px logical with no separate mobile source because it already fits), published byte-identical under `images/journeys/smart-recommender-playbook/`; originals in `captures/smart-recommender-playbook/native/`, provenance in `captures/smart-recommender-playbook/what-youll-promote-capture.json`. Figure frames cap at 646 px and 401 px (logical width + 18 px inset). The rules were written to the local demo playbook by a runner script and the playbook was never enabled; the demo user's locale was switched to Spanish for the Spanish captures and restored to English.
 
-Known limitations: at phone width the first alternative's search box truncates its placeholder to a single letter in English; the Spanish layout wraps the chips instead.
+Known limitations: in the Spanish desktop figure the second alternative's search box truncates its placeholder to «Bus…».
 
 Local verification: production Jekyll build; both anchors exist and both in-article links resolve in each locale; figures static (no link); 1440 px shows the rules at native 628 px and the chooser at native 383 px in a 774 px stage, 390 px shows the mobile rules source and the chooser at 316 px in a 358 px stage; built image bytes match the originals. Public verification pending: merge after the engine PR for hellotext/hellotext#5726 deploys.
+
+### Stock removed (2026-12-11)
+
+Stock stopped being an Assortment rule (hellotext/hellotext#5726): the Smart Recommender offers products in stock only, new Assortments start with no rules, and the editor has no Stock field or «Price & stock» group. Both locales now say the agent only recommends products in stock, drop the Stock rule, the «Price & stock» group name and the sold-out offering paragraph, and keep the in-stock variant substitution sentence. The four rules figures (desktop and mobile, en and es) were retaken on the same demo playbook and route with two alternatives without Stock (Lumen, or Sol up to 100; 5 products), after the app's new form description; the chooser figures show no stock and were kept. Crops, sizes and hashes are in the capture JSON (`recaptures`). The demo user's locale was switched to Spanish and back, and the demo rules were reset to empty afterwards.
+
+Local verification: production Jekyll build; built image bytes match; 1440 px shows each rules figure at native 628 px in a 774 px stage, 390 px shows the mobile sources at 316 px in a 358 px stage; figures static. Public verification pending: merge after the app change deploys.

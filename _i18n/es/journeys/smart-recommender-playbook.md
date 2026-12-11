@@ -81,7 +81,7 @@ Recomendador Inteligente incluye:
 
 - **Conocimiento:** documentos con notas de producto, FAQs, políticas, guías de talles, instrucciones de pago u otro contexto aprobado.
 - **Prompt del agente:** qué debería hacer el recomendador, cómo debería hablar, qué puede recomendar y cuándo debería derivar.
-- **[Qué vas a promocionar](#qué-vas-a-promocionar):** qué productos puede recomendar el agente, por producto, marca, categoría, etiqueta, colección, precio o stock.
+- **[Qué vas a promocionar](#qué-vas-a-promocionar):** qué productos con stock puede recomendar el agente, por producto, marca, categoría, etiqueta, colección o precio.
 - **Canales de entrada:** dónde la misión puede responder preguntas de producto.
 - **Tono:** la voz usada en las respuestas.
 - **Derivación:** si se permite solicitar una derivación y su equipo o persona de destino.
@@ -169,14 +169,13 @@ Esta misión tiene una intención interna de recomendación de productos. Normal
 
 **Qué vas a promocionar** define qué productos puede recomendar el agente. Cada búsqueda de productos que hace el agente, a partir de lo que escribe el cliente o de una foto que envía, devuelve solo productos que cumplen estas reglas. Si un cliente pide algo que queda fuera, el agente no lo muestra y busca entre los productos que permites.
 
-Una misión Recomendador Inteligente nueva empieza con una regla, **Stock es Con stock**, así que, hasta que la cambies, el agente recomienda solo productos con stock.
+El agente solo recomienda productos con stock. Una misión Recomendador Inteligente nueva empieza sin reglas, así que, hasta que agregues alguna, el agente puede recomendar cualquier producto con stock.
 
-Escribe en **Busca productos, marcas, categorías o etiquetas**, o explora **Productos**, **Catálogo** y **Precio y stock**. Cada regla nombra un campo y uno o más valores:
+Escribe en **Busca productos, marcas, categorías o etiquetas**, o explora **Productos**, **Catálogo** y **Precio**. Cada regla nombra un campo y uno o más valores:
 
 - **Producto:** elige productos, o elige **Contiene** para buscar una palabra en su nombre. Una palabra también incluye los productos que agregues a la tienda más adelante.
 - **Marca**, **Categoría**, **Etiqueta** y **Colección:** valores del catálogo de tu tienda.
 - **Precio:** **es al menos** o **es como máximo** un monto, en la moneda de cada producto.
-- **Stock:** **Con stock**, **Sin stock** o ambos.
 
 El círculo tachado junto a un valor lo excluye: la regla pasa a decir **no es**, o **no contiene** para una palabra. En la figura, «montura» encuentra dos productos y ofrece **Contiene «montura»**.
 
@@ -191,23 +190,23 @@ El círculo tachado junto a un valor lo excluye: la regla pasa a decir **no es**
   <figcaption class="ht-editorial-visual__caption">Interfaz real en una tienda de demostración local con productos ficticios; la misión no se habilitó y no se envió ninguna recomendación.</figcaption>
 </figure>
 
-Todas las reglas de un mismo recuadro deben cumplirse. Para permitir otro grupo de productos, abre el menú ⋮ y elige **Agregar alternativa**: un producto puede cumplir cualquiera de los recuadros, con hasta tres alternativas. La figura permite productos Lumen con stock, o anteojos de sol (**Categoría es Sol**) de hasta 100, con o sin stock.
+Todas las reglas de un mismo recuadro deben cumplirse. Para permitir otro grupo de productos, abre el menú ⋮ y elige **Agregar alternativa**: un producto puede cumplir cualquiera de los recuadros, con hasta tres alternativas. La figura permite productos Lumen, o anteojos de sol (**Categoría es Sol**) de hasta 100.
 
-<figure class="ht-editorial-visual ht-editorial-visual--screenshot" aria-label="Dos alternativas: Lumen con stock, o Sol hasta 100 con o sin stock">
+<figure class="ht-editorial-visual ht-editorial-visual--screenshot" aria-label="Dos alternativas: Lumen, o Sol hasta 100">
   <div class="ht-editorial-visual__stage">
     <div class="ht-editorial-visual__image-frame" style="max-width: 646px; width: fit-content; margin: 0 auto;">
       <picture>
-        <source media="(max-width: 600px)" srcset="/images/journeys/smart-recommender-playbook/rules-es-mobile.png 2x" width="844" height="1140" />
-        <img class="ht-editorial-visual__image" src="/images/journeys/smart-recommender-playbook/rules-es.png" srcset="/images/journeys/smart-recommender-playbook/rules-es.png 2x" width="1256" height="836" style="width: auto; margin: 0 auto;" loading="lazy" decoding="async" alt="Dos alternativas: Lumen con stock, o Sol hasta 100 con o sin stock" />
+        <source media="(max-width: 600px)" srcset="/images/journeys/smart-recommender-playbook/rules-es-mobile.png 2x" width="844" height="900" />
+        <img class="ht-editorial-visual__image" src="/images/journeys/smart-recommender-playbook/rules-es.png" srcset="/images/journeys/smart-recommender-playbook/rules-es.png 2x" width="1256" height="684" style="width: auto; margin: 0 auto;" loading="lazy" decoding="async" alt="Dos alternativas: Lumen, o Sol hasta 100" />
       </picture>
     </div>
   </div>
   <figcaption class="ht-editorial-visual__caption">Interfaz real en una tienda de demostración local con productos ficticios; la misión no se habilitó y no se envió ninguna recomendación.</figcaption>
 </figure>
 
-**Alcance estimado** muestra los productos que cumplen las reglas en este momento, para que revises el resultado antes de guardar.
+**Alcance estimado** muestra los productos con stock que cumplen las reglas en este momento, para que revises el resultado antes de guardar.
 
-Sin una regla de **Stock**, también se permiten los productos sin stock. Cuando **Sin stock** está permitido, el agente puede mostrar un producto agotado marcado como agotado: se lo dice al cliente y no lo agrega a un link de checkout. Si otra variante de ese producto tiene stock, el agente ofrece esa variante.
+Si un cliente pide un producto sin stock y otra variante de ese producto tiene stock, el agente ofrece esa variante.
 
 Si Hellotext no puede revisar las reglas cuando un cliente pregunta, el agente no muestra productos, para no arriesgarse a mostrar uno que excluiste.
 
