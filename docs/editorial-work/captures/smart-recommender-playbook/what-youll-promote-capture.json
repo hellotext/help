@@ -11,6 +11,16 @@
       "operation": "User.locale only",
       "before": "es",
       "after": "en"
+    },
+    {
+      "operation": "User.locale only",
+      "before": "en",
+      "after": "es"
+    },
+    {
+      "operation": "User.locale only",
+      "before": "es",
+      "after": "en"
     }
   ],
   "images": [
@@ -21,11 +31,11 @@
       "step_and_target_control": "What you'll promote: rules with two alternatives and the Learn more link",
       "capture_date": "2026-12-11",
       "capture_tool": "isolated headless Google Chrome (dedicated temporary profile, DevTools on 127.0.0.1:9474), Page.captureScreenshot PNG",
-      "source_route_and_state": "http://127.0.0.1:3168/hellotext/playbooks/57DBw0Za/edit?component=assortment&pp=disable — local Smart Recommender draft on the demo business, catalog of the fictitious store «Óptica Lumen» (products reindexed into local Elasticsearch first); the Assortment rules were written to the local development database by a runner script, not through the editor; the playbook was never enabled and no recommendation, reply or message was sent; two alternatives: Brand is Lumen + Stock is In stock, or Category is Sol + Price is at most 100 + Stock is In stock, Out of stock; estimate showed 5 products",
+      "source_route_and_state": "http://127.0.0.1:3168/hellotext/playbooks/57DBw0Za/edit?component=assortment&pp=disable — local Smart Recommender draft on the demo business, catalog of the fictitious store «Óptica Lumen» (products reindexed into local Elasticsearch first); the Assortment rules were written to the local development database by a runner script, not through the editor; the playbook was never enabled and no recommendation, reply or message was sent; app with the Stock field removed (hellotext/hellotext#5726, in-stock only); two alternatives: Brand is Lumen, or Category is Sol + Price is at most 100; estimate showed 5 products",
       "demonstration_data_verified": true,
       "original_file": "docs/editorial-work/captures/smart-recommender-playbook/native/rules-en-original.png",
       "published_derivative": "images/journeys/smart-recommender-playbook/rules-en.png",
-      "sha256": "16f7bc7f63613b1bf15c6a7da1b8ed71125c2dc4b2d2cbcaf4e1d956f1be7b9e",
+      "sha256": "5a03c047318ae8c67f9da87373b1b617b48c69a642776ad30905580ab4b8302e",
       "logical_viewport": {
         "width": 1400,
         "height": 1013
@@ -34,7 +44,7 @@
         "x": 52,
         "y": 125,
         "width": 628,
-        "height": 418
+        "height": 318
       },
       "browser_zoom_percent": 100,
       "device_emulation": "none (headless window 1400x1100, --force-device-scale-factor=2)",
@@ -42,15 +52,15 @@
       "additional_capture_scale": 1,
       "source_pixels": {
         "width": 1256,
-        "height": 836
+        "height": 636
       },
       "native_logical_size_css_pixels": {
         "width": 628,
-        "height": 418
+        "height": 318
       },
       "max_display_css_pixels": {
         "width": 628,
-        "height": 418
+        "height": 318
       },
       "actual_file_format": "PNG",
       "icc_profile_and_verification": "Display P3 (sips: \"Display P3 Gamut with sRGB Transfer\")",
@@ -77,11 +87,11 @@
       "step_and_target_control": "What you'll promote: rules with two alternatives and the Learn more link",
       "capture_date": "2026-12-11",
       "capture_tool": "isolated headless Google Chrome (dedicated temporary profile, DevTools on 127.0.0.1:9474), Page.captureScreenshot PNG",
-      "source_route_and_state": "http://127.0.0.1:3168/hellotext/playbooks/57DBw0Za/edit?component=assortment&pp=disable — local Smart Recommender draft on the demo business, catalog of the fictitious store «Óptica Lumen» (products reindexed into local Elasticsearch first); the Assortment rules were written to the local development database by a runner script, not through the editor; the playbook was never enabled and no recommendation, reply or message was sent; two alternatives: Brand is Lumen + Stock is In stock, or Category is Sol + Price is at most 100 + Stock is In stock, Out of stock; estimate showed 5 products",
+      "source_route_and_state": "http://127.0.0.1:3168/hellotext/playbooks/57DBw0Za/edit?component=assortment&pp=disable — local Smart Recommender draft on the demo business, catalog of the fictitious store «Óptica Lumen» (products reindexed into local Elasticsearch first); the Assortment rules were written to the local development database by a runner script, not through the editor; the playbook was never enabled and no recommendation, reply or message was sent; app with the Stock field removed (hellotext/hellotext#5726, in-stock only); two alternatives: Brand is Lumen, or Category is Sol + Price is at most 100; estimate showed 5 products",
       "demonstration_data_verified": true,
       "original_file": "docs/editorial-work/captures/smart-recommender-playbook/native/rules-en-mobile-original.png",
       "published_derivative": "images/journeys/smart-recommender-playbook/rules-en-mobile.png",
-      "sha256": "3785d2929a82198f029c4198db2ad697ff84f51ad54102c159144f2b479eabb7",
+      "sha256": "861c7efb15ee12c09ab26ea5553bf46bfa7d2a8ae7c4a7da3d47c6e6b05447e5",
       "logical_viewport": {
         "width": 430,
         "height": 1000
@@ -90,7 +100,7 @@
         "x": 4,
         "y": 121,
         "width": 422,
-        "height": 426
+        "height": 402
       },
       "browser_zoom_percent": 100,
       "device_emulation": "Emulation.setDeviceMetricsOverride 430x1000, deviceScaleFactor 2, mobile false",
@@ -98,15 +108,15 @@
       "additional_capture_scale": 1,
       "source_pixels": {
         "width": 844,
-        "height": 852
+        "height": 804
       },
       "native_logical_size_css_pixels": {
         "width": 422,
-        "height": 426
+        "height": 402
       },
       "max_display_css_pixels": {
         "width": 422,
-        "height": 426
+        "height": 402
       },
       "actual_file_format": "PNG",
       "icc_profile_and_verification": "Display P3 (sips: \"Display P3 Gamut with sRGB Transfer\")",
@@ -189,11 +199,11 @@
       "step_and_target_control": "Qué vas a promocionar: reglas con dos alternativas y el link Leer más",
       "capture_date": "2026-12-11",
       "capture_tool": "isolated headless Google Chrome (dedicated temporary profile, DevTools on 127.0.0.1:9474), Page.captureScreenshot PNG",
-      "source_route_and_state": "http://127.0.0.1:3168/hellotext/playbooks/57DBw0Za/edit?component=assortment&pp=disable — local Smart Recommender draft on the demo business, catalog of the fictitious store «Óptica Lumen» (products reindexed into local Elasticsearch first); the Assortment rules were written to the local development database by a runner script, not through the editor; the playbook was never enabled and no recommendation, reply or message was sent; two alternatives: Brand is Lumen + Stock is In stock, or Category is Sol + Price is at most 100 + Stock is In stock, Out of stock; estimate showed 5 products",
+      "source_route_and_state": "http://127.0.0.1:3168/hellotext/playbooks/57DBw0Za/edit?component=assortment&pp=disable — local Smart Recommender draft on the demo business, catalog of the fictitious store «Óptica Lumen» (products reindexed into local Elasticsearch first); the Assortment rules were written to the local development database by a runner script, not through the editor; the playbook was never enabled and no recommendation, reply or message was sent; app with the Stock field removed (hellotext/hellotext#5726, in-stock only); two alternatives: Brand is Lumen, or Category is Sol + Price is at most 100; estimate showed 5 products",
       "demonstration_data_verified": true,
       "original_file": "docs/editorial-work/captures/smart-recommender-playbook/native/rules-es-original.png",
       "published_derivative": "images/journeys/smart-recommender-playbook/rules-es.png",
-      "sha256": "3b602b3dfcb4d530b8e07078e58d4f7d1b84ab495f9a0585b85ad0c07b374983",
+      "sha256": "0cd390da9f87804b8b4e403e486cbddef0b0c6d5f66fdab6454394f9ec890182",
       "logical_viewport": {
         "width": 1400,
         "height": 1013
@@ -202,7 +212,7 @@
         "x": 52,
         "y": 125,
         "width": 628,
-        "height": 418
+        "height": 342
       },
       "browser_zoom_percent": 100,
       "device_emulation": "none (headless window 1400x1100, --force-device-scale-factor=2)",
@@ -210,15 +220,15 @@
       "additional_capture_scale": 1,
       "source_pixels": {
         "width": 1256,
-        "height": 836
+        "height": 684
       },
       "native_logical_size_css_pixels": {
         "width": 628,
-        "height": 418
+        "height": 342
       },
       "max_display_css_pixels": {
         "width": 628,
-        "height": 418
+        "height": 342
       },
       "actual_file_format": "PNG",
       "icc_profile_and_verification": "Display P3 (sips: \"Display P3 Gamut with sRGB Transfer\")",
@@ -235,7 +245,9 @@
         "mobile": "replaced by the mobile source below 600 px",
         "served_asset": "local _site copy byte-identical; public pending merge"
       },
-      "limitations": [],
+      "limitations": [
+        "the second alternative's search box truncates its placeholder to «Bus…» at this width"
+      ],
       "status": "local_verified"
     },
     {
@@ -245,11 +257,11 @@
       "step_and_target_control": "Qué vas a promocionar: reglas con dos alternativas y el link Leer más",
       "capture_date": "2026-12-11",
       "capture_tool": "isolated headless Google Chrome (dedicated temporary profile, DevTools on 127.0.0.1:9474), Page.captureScreenshot PNG",
-      "source_route_and_state": "http://127.0.0.1:3168/hellotext/playbooks/57DBw0Za/edit?component=assortment&pp=disable — local Smart Recommender draft on the demo business, catalog of the fictitious store «Óptica Lumen» (products reindexed into local Elasticsearch first); the Assortment rules were written to the local development database by a runner script, not through the editor; the playbook was never enabled and no recommendation, reply or message was sent; two alternatives: Brand is Lumen + Stock is In stock, or Category is Sol + Price is at most 100 + Stock is In stock, Out of stock; estimate showed 5 products",
+      "source_route_and_state": "http://127.0.0.1:3168/hellotext/playbooks/57DBw0Za/edit?component=assortment&pp=disable — local Smart Recommender draft on the demo business, catalog of the fictitious store «Óptica Lumen» (products reindexed into local Elasticsearch first); the Assortment rules were written to the local development database by a runner script, not through the editor; the playbook was never enabled and no recommendation, reply or message was sent; app with the Stock field removed (hellotext/hellotext#5726, in-stock only); two alternatives: Brand is Lumen, or Category is Sol + Price is at most 100; estimate showed 5 products",
       "demonstration_data_verified": true,
       "original_file": "docs/editorial-work/captures/smart-recommender-playbook/native/rules-es-mobile-original.png",
       "published_derivative": "images/journeys/smart-recommender-playbook/rules-es-mobile.png",
-      "sha256": "9f3615f77c4635adc5526b13dcab470477faa3dce60304cc4bb1168945219d5c",
+      "sha256": "e1603318c368a1bb4cb8586d4dc95090f2aa141935533bc11b7be0d1aaca0d0a",
       "logical_viewport": {
         "width": 430,
         "height": 1000
@@ -258,7 +270,7 @@
         "x": 4,
         "y": 121,
         "width": 422,
-        "height": 570
+        "height": 450
       },
       "browser_zoom_percent": 100,
       "device_emulation": "Emulation.setDeviceMetricsOverride 430x1000, deviceScaleFactor 2, mobile false",
@@ -266,15 +278,15 @@
       "additional_capture_scale": 1,
       "source_pixels": {
         "width": 844,
-        "height": 1140
+        "height": 900
       },
       "native_logical_size_css_pixels": {
         "width": 422,
-        "height": 570
+        "height": 450
       },
       "max_display_css_pixels": {
         "width": 422,
-        "height": 570
+        "height": 450
       },
       "actual_file_format": "PNG",
       "icc_profile_and_verification": "Display P3 (sips: \"Display P3 Gamut with sRGB Transfer\")",
@@ -349,6 +361,18 @@
       },
       "limitations": [],
       "status": "local_verified"
+    }
+  ],
+  "recaptures": [
+    {
+      "date": "2026-12-11",
+      "images": [
+        "images/journeys/smart-recommender-playbook/rules-en.png",
+        "images/journeys/smart-recommender-playbook/rules-en-mobile.png",
+        "images/journeys/smart-recommender-playbook/rules-es.png",
+        "images/journeys/smart-recommender-playbook/rules-es-mobile.png"
+      ],
+      "reason": "Stock is no longer an Assortment rule: the Smart Recommender only offers products in stock, so the rules figures were retaken without Stock conditions and with the new form description; the chooser figures show no stock and were kept."
     }
   ]
 }

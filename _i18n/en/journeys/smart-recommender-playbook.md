@@ -81,7 +81,7 @@ Smart Recommender includes:
 
 - **Upload documents:** product notes, FAQs, policies, size guides, payment instructions, or other approved context.
 - **Agent prompt:** what the recommender should do, how it should speak, what it can recommend, and when it should hand off.
-- **[What you'll promote](#what-youll-promote):** which products the agent can recommend, by product, brand, category, tag, collection, price, or stock.
+- **[What you'll promote](#what-youll-promote):** which products in stock the agent can recommend, by product, brand, category, tag, collection, or price.
 - **Incoming channels:** where the playbook can respond to product questions.
 - **Tone:** the voice used in replies.
 - **Escalation:** whether a handoff can be requested and its destination team or teammate.
@@ -169,14 +169,13 @@ This playbook has an internal product-recommendation intent. You usually do not 
 
 **What you'll promote** decides which products the agent can recommend. Every product search the agent runs, from the customer's words or from a photo they send, returns only products that match these rules. When a customer asks for something outside them, the agent doesn't show it and looks among the products you allow.
 
-A new Smart Recommender starts with one rule, **Stock is In stock**, so until you change it the agent recommends products in stock only.
+The agent only recommends products in stock. A new Smart Recommender starts with no rules, so until you add some the agent can recommend any product in stock.
 
-Type in **Search products, brands, categories or tags**, or browse **Products**, **Catalog**, and **Price & stock**. Each rule names a field and one or more values:
+Type in **Search products, brands, categories or tags**, or browse **Products**, **Catalog**, and **Price**. Each rule names a field and one or more values:
 
 - **Product:** pick products, or choose **Contains** to match a word in their names. A word also covers products you add to the store later.
 - **Brand**, **Category**, **Tag**, and **Collection:** values from your store's catalog.
 - **Price:** **is at least** or **is at most** an amount, in each product's own currency.
-- **Stock:** **In stock**, **Out of stock**, or both.
 
 The crossed-out circle next to a value excludes it instead: the rule then reads **is not**, or **does not contain** for a word. In the figure, "montura" finds two products and offers **Contains "montura"**.
 
@@ -191,23 +190,23 @@ The crossed-out circle next to a value excludes it instead: the rule then reads 
   <figcaption class="ht-editorial-visual__caption">Real interface on a local demonstration store with fictitious products; the playbook was not enabled and no recommendation was sent.</figcaption>
 </figure>
 
-All the rules in one box must match. To allow a different group of products, open the ⋮ menu and choose **Add alternative**: a product can then match either box, with up to three alternatives. The figure allows Lumen products in stock, or sunglasses (**Category is Sol**) priced up to 100, whether in stock or sold out.
+All the rules in one box must match. To allow a different group of products, open the ⋮ menu and choose **Add alternative**: a product can then match either box, with up to three alternatives. The figure allows Lumen products, or sunglasses (**Category is Sol**) priced up to 100.
 
-<figure class="ht-editorial-visual ht-editorial-visual--screenshot" aria-label="Two alternatives: Lumen in stock, or Sol up to 100 in stock or sold out">
+<figure class="ht-editorial-visual ht-editorial-visual--screenshot" aria-label="Two alternatives: Lumen, or Sol up to 100">
   <div class="ht-editorial-visual__stage">
     <div class="ht-editorial-visual__image-frame" style="max-width: 646px; width: fit-content; margin: 0 auto;">
       <picture>
-        <source media="(max-width: 600px)" srcset="/images/journeys/smart-recommender-playbook/rules-en-mobile.png 2x" width="844" height="852" />
-        <img class="ht-editorial-visual__image" src="/images/journeys/smart-recommender-playbook/rules-en.png" srcset="/images/journeys/smart-recommender-playbook/rules-en.png 2x" width="1256" height="836" style="width: auto; margin: 0 auto;" loading="lazy" decoding="async" alt="Two alternatives: Lumen in stock, or Sol up to 100 in stock or sold out" />
+        <source media="(max-width: 600px)" srcset="/images/journeys/smart-recommender-playbook/rules-en-mobile.png 2x" width="844" height="804" />
+        <img class="ht-editorial-visual__image" src="/images/journeys/smart-recommender-playbook/rules-en.png" srcset="/images/journeys/smart-recommender-playbook/rules-en.png 2x" width="1256" height="636" style="width: auto; margin: 0 auto;" loading="lazy" decoding="async" alt="Two alternatives: Lumen, or Sol up to 100" />
       </picture>
     </div>
   </div>
   <figcaption class="ht-editorial-visual__caption">Real interface on a local demonstration store with fictitious products; the playbook was not enabled and no recommendation was sent.</figcaption>
 </figure>
 
-**Estimated target** lists the products that match right now, so you can check the result before saving.
+**Estimated target** lists the products in stock that match right now, so you can check the result before saving.
 
-Without a **Stock** rule, sold-out products are allowed too. When **Out of stock** is allowed, the agent can show a sold-out product marked as sold out: it tells the customer and doesn't put the product in a checkout link. If another variant of that product is in stock, the agent offers that variant instead.
+If a customer asks for a sold-out product and another variant of it is in stock, the agent offers that variant instead.
 
 If Hellotext can't check the rules when a customer asks, the agent shows no products rather than risk one you excluded.
 
