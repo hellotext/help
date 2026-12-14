@@ -43,6 +43,23 @@ En este paso, se te pedirá elegir el dominio principal de la tienda para tu apl
 
 Basado en el dominio que elijas, Hellotext construirá las URLs de Productos y SKUs para los Agentes de IA.
 
+<a name="sales-channels"></a>
+
+#### Canales de venta
+
+Después del dominio, el asistente muestra los canales de venta de tu cuenta de VTEX, es decir, sus políticas comerciales. Hellotext importa los pedidos de todos tus canales. En este paso eliges a los clientes de qué canales pueden contactar tus campañas y misiones:
+
+- **Canal activado**: los clientes que llegan por ese canal pueden recibir tus campañas y misiones.
+- **Canal desactivado**: sus pedidos se siguen importando, pero los clientes nuevos que llegan por ese canal no reciben tus campañas ni misiones. Un cliente que ya podía recibirlas porque llegó por otro canal las sigue recibiendo.
+
+Todos los canales empiezan activados. El canal de tu sitio web lleva la etiqueta **Sitio web** y siempre queda activado. Desactiva los canales por los que venden otros, como Falabella o Mercado Libre, cuando sus compradores no aceptaron que tu marca los contacte.
+
+Debajo de cada canal ves quién lo activó o desactivó por última vez y cuándo. **Activado por defecto** indica un canal que nadie eligió todavía, y **Desactivado por el equipo de Hellotext**, uno que desactivamos a tu pedido antes de que existiera este paso. Un canal que agregues después en VTEX empieza activado.
+
+Para continuar, marca la casilla de confirmación y haz clic en **Continuar**. Con ella confirmas que tienes autorización para decidir en nombre de tu negocio y aceptas la responsabilidad sobre a quién contactan tus campañas y misiones según los canales que activas y desactivas. Hellotext guarda quién hizo cada cambio, cuándo y desde qué dirección IP.
+
+Para cambiar tus canales después de terminar la configuración, escribe a [soporte](mailto:support@hellotext.com).
+
 <a name="checkout"></a>
 
 #### Seguimiento del Embudo de Checkout

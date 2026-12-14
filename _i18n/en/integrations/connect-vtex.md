@@ -44,6 +44,23 @@ connected domains connected to your VTEX account. Make sure you choose the exact
 
 Based on the domain you chose, Hellotext will construct Product and SKU urls for the AI Agents.
 
+<a name="sales-channels"></a>
+
+#### Sales Channels
+
+After the domain, the wizard lists your VTEX account's sales channels, also called trade policies. Hellotext imports orders from all your channels. In this step you choose which channels' customers your campaigns and playbooks can contact:
+
+- **Enabled channel**: customers who arrive through that channel can receive your campaigns and playbooks.
+- **Disabled channel**: its orders are still imported, but new customers who arrive through that channel don't receive your campaigns or playbooks. A customer who could already receive them because they arrived through another channel still does.
+
+Every channel starts enabled. Your website's channel has the **Website** tag and always stays enabled. Disable the channels others sell through, such as Falabella or Mercado Libre, when their buyers didn't agree to be contacted by your brand.
+
+Under each channel you see who last enabled or disabled it and when. **Enabled by default** marks a channel nobody has chosen yet, and **Disabled by the Hellotext team** one we disabled at your request before this step existed. A channel you add later in VTEX starts enabled.
+
+To continue, check the confirmation box and click **Continue**. By checking it you confirm you're authorized to decide on behalf of your business and accept responsibility for who your campaigns and playbooks reach based on the channels you enable and disable. Hellotext keeps who made each change, when, and from which IP address.
+
+To change your channels after finishing the setup, contact [support](mailto:support@hellotext.com).
+
 <a name="checkout"></a>
 
 #### Checkout Funnel Tracking
