@@ -36,11 +36,36 @@ Review the permissions requested by the Hellotext app, then click *Install app* 
 
 After authorization, Shopify redirects you back to Hellotext.
 
+Hellotext shows your store's [sales channels](#sales-channels). Choose which channels' customers your campaigns and playbooks can contact, check the confirmation box, and click *Continue*.
+
 If Hellotext asks whether you want to import existing Shopify customers, choose the option that matches your launch plan. Importing existing customers can help you start with more customer profiles and historical context, but you should still confirm consent before sending messages.
 
 If you start an import, you do not need to wait on the page until it finishes. Complete the flow and return to *Settings* > *Integrations* to check the integration status.
 
 If you see your Shopify store listed as connected, the integration is ready.
+
+<a name="sales-channels"></a>
+
+## Sales channels
+
+Your Shopify store sells through several channels: your online store, point of sale, and apps such as Facebook & Instagram, Google & YouTube, or TikTok. Hellotext imports orders from all your channels. In *Sales channels* you choose which channels' customers your campaigns and playbooks can contact:
+
+- **Enabled channel**: customers who arrive through that channel can receive your campaigns and playbooks.
+- **Disabled channel**: its orders are still imported, but new customers who arrive through that channel don't receive your campaigns or playbooks, even if they accepted marketing in Shopify. A customer who could already receive them because they arrived through another channel still does.
+
+Every channel starts enabled. *Online Store*, your online store's channel, has the *Website* tag and always stays enabled. Disable a channel when its buyers didn't agree to be contacted by your brand.
+
+If an app creates orders in your store through Shopify's API, such as an ERP or your own order system, it appears as another channel when its first order arrives, and starts enabled.
+
+Under each channel you see who last enabled or disabled it and when. Once you've decided on some channel, *Enabled by default* marks one nobody has chosen yet.
+
+To save, check the confirmation box and click *Continue*. By checking it you confirm you're authorized to decide on behalf of your business and accept responsibility for who your campaigns and playbooks reach based on the channels you enable and disable. Hellotext keeps who made each change, when, and from which IP address.
+
+### Change your channels later
+
+Go to *Settings* > *Integrations*, open your Shopify store's three-dot menu, and click *Sales channels*. Enable or disable channels, check the confirmation box, and click *Save*.
+
+If you connected your store before this step existed, Hellotext needs one more Shopify permission to see all your channels, and *Sales channels* shows the notice *A Shopify permission is missing*. Click *Update permissions* and approve the permissions in Shopify. Until then, the list shows the channels of the orders we've already received.
 
 ## Automatic Push installation
 
