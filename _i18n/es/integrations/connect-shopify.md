@@ -36,11 +36,36 @@ Revisa los permisos solicitados por la app de Hellotext y luego haz clic en *Ins
 
 Después de autorizar, Shopify te redirige de vuelta a Hellotext.
 
+Hellotext te muestra los [canales de venta](#sales-channels) de tu tienda. Elige a los clientes de qué canales pueden contactar tus campañas y misiones, marca la casilla de confirmación y haz clic en *Continuar*.
+
 Si Hellotext pregunta si quieres importar clientes existentes de Shopify, elige la opción que coincida con tu plan de lanzamiento. Importar clientes existentes puede ayudarte a empezar con más perfiles de cliente y contexto histórico, pero igual deberías confirmar consentimiento antes de enviar mensajes.
 
 Si inicias una importación, no necesitas esperar en la página hasta que termine. Completa el flujo y vuelve a *Ajustes* > *Integraciones* para revisar el estado de la integración.
 
 Si ves tu tienda Shopify listada como conectada, la integración está lista.
+
+<a name="sales-channels"></a>
+
+## Canales de venta
+
+Tu tienda Shopify vende por varios canales: tu tienda online, el punto de venta y apps como Facebook & Instagram, Google & YouTube o TikTok. Hellotext importa los pedidos de todos tus canales. En *Canales de venta* eliges a los clientes de qué canales pueden contactar tus campañas y misiones:
+
+- **Canal activado**: los clientes que llegan por ese canal pueden recibir tus campañas y misiones.
+- **Canal desactivado**: sus pedidos se siguen importando, pero los clientes nuevos que llegan por ese canal no reciben tus campañas ni misiones, aunque hayan aceptado recibir marketing en Shopify. Un cliente que ya podía recibirlas porque llegó por otro canal las sigue recibiendo.
+
+Todos los canales empiezan activados. *Online Store*, el canal de tu tienda online, lleva la etiqueta *Sitio web* y siempre queda activado. Desactiva un canal cuando sus compradores no aceptaron que tu marca los contacte.
+
+Si una app crea pedidos en tu tienda a través de la API de Shopify, como un ERP o tu propio sistema de pedidos, aparece como un canal más cuando llega su primer pedido, y empieza activada.
+
+Debajo de cada canal ves quién lo activó o desactivó por última vez y cuándo. Cuando ya decidiste sobre algún canal, *Activado por defecto* indica uno que nadie eligió todavía.
+
+Para guardar, marca la casilla de confirmación y haz clic en *Continuar*. Con ella confirmas que tienes autorización para decidir en nombre de tu negocio y aceptas la responsabilidad sobre a quién contactan tus campañas y misiones según los canales que activas y desactivas. Hellotext guarda quién hizo cada cambio, cuándo y desde qué dirección IP.
+
+### Cambia tus canales después
+
+Ve a *Ajustes* > *Integraciones*, abre el menú de tres puntos de tu tienda Shopify y haz clic en *Canales de venta*. Activa o desactiva los canales, marca la casilla de confirmación y haz clic en *Guardar*.
+
+Si conectaste tu tienda antes de que existiera este paso, Hellotext necesita un permiso más de Shopify para ver todos tus canales, y *Canales de venta* muestra el aviso *Falta un permiso de Shopify*. Haz clic en *Actualizar permisos* y aprueba los permisos en Shopify. Mientras tanto, la lista muestra los canales de los pedidos que ya recibimos.
 
 ## Instalación automática de Push
 
