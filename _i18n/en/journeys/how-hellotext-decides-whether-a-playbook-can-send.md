@@ -129,6 +129,8 @@ Hellotext may stop a proactive attempt when:
 - Another attempt relevant to spacing, such as a campaign or marketing message, occupies the planned time.
 - The customer recently bought the product or product family the playbook was going to recover or recommend.
 
+The aggregate contact limit is the one you set in **Settings** > **Overview**, in the **Marketing communication limit** card: a maximum number of messages per week across all channels, or one for each channel. With a maximum per channel, a playbook that finds one channel full can use another that still has room. To see which playbooks it counts and how it affects campaigns, see [Marketing communication limit]({% link _journeys/marketing-communication-limit.md %}).
+
 In proactive generation, pending proposals can count before delivery. Campaigns, journeys and reactive replies do not automatically spend the same aggregate playbook budget; they have their own admission or spacing checks. Some types are excluded from a particular limit without being exempt from other rules. Recent purchase is also checked against the product or family and playbook policy.
 
 An active playbook can therefore skip or wait for a customer even when the signal exists. Check the population, window and stage counted by each limit before interpreting a figure as received messages.
