@@ -253,6 +253,7 @@ Before selecting **Send**, verify:
 - Delivery date and time.
 - The person or team who will handle replies.
 - Estimated Meta cost when WhatsApp applies.
+- The **Communication limit** card, when your marketing communication limit leaves some customers out. It shows how many are left out and why; the number of targeted customers already leaves them out. See [Marketing communication limit]({% link _journeys/marketing-communication-limit.md %}).
 
 In **Configure replies**, open the settings button and use **Assign replies to** to choose a person or team. If you keep **No specific assignment**, replies follow your Inbox's usual assignment rules. Teams without members cannot be selected.
 
@@ -326,6 +327,7 @@ Before the final send, confirm that:
 - [Campaign best practices]({% link _campaigns/campaign-best-practices.md %})
 - [Image sizes for emails]({% link _campaigns/email-image-sizes.md %})
 - [Who can I message?]({% link _audience/consent-and-subscriber-status.md %})
+- [Marketing communication limit]({% link _journeys/marketing-communication-limit.md %})
 - [Messaging channels overview]({% link _numbers/messaging-overview.md %})
 - [Message editor overview]({% link _numbers/message-editor-overview.md %})
 - [Campaign reporting]({% link _analytics-reporting-attribution/campaign-reporting.md %})

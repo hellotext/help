@@ -253,6 +253,7 @@ Antes de seleccionar **Enviar**, verifica:
 - La fecha y hora de entrega.
 - La persona o el equipo que atenderá las respuestas.
 - El costo estimado de Meta cuando aplique WhatsApp.
+- La tarjeta **Límite de comunicaciones**, cuando tu límite de comunicaciones comerciales deja fuera a algunos clientes. Muestra cuántos quedan fuera y por qué; la cantidad de clientes segmentados ya los descuenta. Consulta [Límite de comunicaciones comerciales]({% link _journeys/marketing-communication-limit.md %}).
 
 En **Configurar respuestas**, abre el botón de ajustes y usa **Asignar respuestas a** para elegir una persona o un equipo. Si mantienes **Sin asignación específica**, las respuestas siguen las reglas habituales de tu Inbox. Los equipos sin miembros no se pueden seleccionar.
 
@@ -326,6 +327,7 @@ Antes del envío final, confirma que:
 - [Buenas prácticas para campañas]({% link _campaigns/campaign-best-practices.md %})
 - [Tamaños de imagen para emails]({% link _campaigns/email-image-sizes.md %})
 - [¿A quién puedo escribirle?]({% link _audience/consent-and-subscriber-status.md %})
+- [Límite de comunicaciones comerciales]({% link _journeys/marketing-communication-limit.md %})
 - [Resumen de canales de mensajería]({% link _numbers/messaging-overview.md %})
 - [Resumen del editor de mensajes]({% link _numbers/message-editor-overview.md %})
 - [Reportes de campaña]({% link _analytics-reporting-attribution/campaign-reporting.md %})

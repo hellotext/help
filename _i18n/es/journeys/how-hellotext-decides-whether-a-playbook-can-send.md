@@ -129,6 +129,8 @@ Hellotext puede detener un intento proactivo cuando:
 - Otro intento relevante para el control de separación, como una campaña o mensaje de marketing, ocupa el momento previsto.
 - El cliente compró recientemente el producto o familia de productos que la misión iba a recuperar o recomendar.
 
+El límite agregado de contacto es el que defines en **Ajustes** > **Resumen**, en la tarjeta **Límite de comunicaciones comerciales**: un máximo de mensajes por semana para todos los canales o uno para cada canal. Con un máximo por canal, una misión que encuentra completo un canal puede usar otro que todavía tenga lugar. Para ver qué misiones cuenta y cómo afecta a las campañas, consulta [Límite de comunicaciones comerciales]({% link _journeys/marketing-communication-limit.md %}).
+
 En generación proactiva, las propuestas pendientes pueden contar antes de la entrega. Campañas, rutas y respuestas reactivas no consumen automáticamente el mismo presupuesto agregado de misiones; tienen sus propios controles de admisión o separación. Algunos tipos están excluidos de un límite específico sin quedar exentos de las demás reglas. La compra reciente también se comprueba con el producto o familia y la política de la misión.
 
 Por eso una misión activa puede omitir o esperar por un cliente aunque la señal exista. Revisa qué población, ventana y etapa cuenta cada límite antes de interpretar una cifra como mensajes recibidos.
