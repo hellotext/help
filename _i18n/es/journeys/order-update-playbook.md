@@ -110,7 +110,7 @@ Un aviso no se envía cuando:
 - El pedido ya estaba en curso cuando conectaste tu tienda.
 - Hellotext marcó el pedido como enviado o entregado por su cuenta porque la tienda nunca lo informó. Los avisos solo siguen lo que informa la tienda.
 - El pedido está esperando retiro en la tienda. No se le envió nada al cliente, así que "enviado" sería incorrecto.
-- El cliente ya canceló el pedido en la conversación con [Asistente de Cancelación de Pedidos]({% link _journeys/order-cancellation-assistant-playbook.md %}).
+- Para el aviso **Pedido cancelado**, el [Asistente de Cancelación de Pedidos]({% link _journeys/order-cancellation-assistant-playbook.md %}) ya solicitó la cancelación total o parcial. Esto incluye solicitudes pendientes. Si la solicitud falló o fue rechazada, no bloquea el aviso.
 - El pedido se canceló antes de que saliera un aviso anterior.
 - El cliente se dio de baja.
 - Apagaste el estado antes de que se enviara el aviso.

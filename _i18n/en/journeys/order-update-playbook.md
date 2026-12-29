@@ -110,7 +110,7 @@ A notice is not sent when:
 - The order was already in progress when you connected your store.
 - Hellotext marked the order shipped or delivered on its own because the store never reported it. Notices only follow what the store reports.
 - The order is waiting for store pickup. Nothing was sent to the customer, so "shipped" would be wrong.
-- The customer already cancelled the order in the conversation with [Order Cancellation Assistant]({% link _journeys/order-cancellation-assistant-playbook.md %}).
+- For **Order cancelled**, [Order Cancellation Assistant]({% link _journeys/order-cancellation-assistant-playbook.md %}) already requested a full or partial cancellation. This includes pending requests. A failed or rejected request doesn’t block the notice.
 - The order was cancelled before an earlier notice went out.
 - The customer unsubscribed.
 - You turned the status off before the notice was sent.
