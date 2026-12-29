@@ -139,7 +139,7 @@ Common options include:
 - **[CSAT Pulse]({% link _journeys/csat-pulse-playbook.md %}):** collect satisfaction after an eligible resolved conversation, under its interaction, channel, and frequency requirements.
 - **[Instant Answers]({% link _journeys/instant-answers-playbook.md %}):** answer common questions with an AI support agent.
 - **[Return & Exchange Helper]({% link _journeys/return-and-exchange-helper-playbook.md %}):** provide grounded policy and next-step guidance for returns or exchanges; it does not approve or perform the operation.
-- **[Order Cancellation Assistant]({% link _journeys/order-cancellation-assistant-playbook.md %}):** handle cancellation requests and retention options within policy, tools, and integration capability.
+- **[Order Cancellation Assistant]({% link _journeys/order-cancellation-assistant-playbook.md %}):** check the order, offer one approved alternative if enabled and request full or partial cancellation of eligible Shopify or VTEX orders.
 
 Review Builder, NPS Pulse, and CSAT Pulse can be active together when the underlying moments are different: product review after delivery, loyalty after a delivery experience, and satisfaction after a resolved conversation.
 

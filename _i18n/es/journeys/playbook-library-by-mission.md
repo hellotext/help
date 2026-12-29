@@ -139,7 +139,7 @@ Opciones comunes incluyen:
 - **[Pulso CSAT]({% link _journeys/csat-pulse-playbook.md %}):** recoge satisfacción después de una conversación resuelta elegible, con sus requisitos de interacción, canal y frecuencia.
 - **[Respuestas Instantáneas]({% link _journeys/instant-answers-playbook.md %}):** responde preguntas frecuentes con un agente de soporte con IA.
 - **[Asistente de Cambios y Devoluciones]({% link _journeys/return-and-exchange-helper-playbook.md %}):** orienta sobre políticas y pasos fundamentados para cambios o devoluciones; no aprueba ni ejecuta la operación.
-- **[Asistente de Cancelación de Pedidos]({% link _journeys/order-cancellation-assistant-playbook.md %}):** atiende solicitudes de cancelación y opciones de retención dentro de la política, herramientas y capacidad de la integración.
+- **[Asistente de Cancelación de Pedidos]({% link _journeys/order-cancellation-assistant-playbook.md %}):** consulta el pedido y puede ofrecer una alternativa autorizada. Si el pedido cumple los requisitos, solicita la cancelación total o parcial en Shopify o VTEX.
 
 Generador de Reseñas, Pulso NPS y Pulso CSAT pueden estar activos juntos cuando los momentos de base son distintos: reseña de producto después de la entrega, lealtad después de una experiencia de entrega y satisfacción después de una conversación resuelta.
 

@@ -1,225 +1,120 @@
-Use this guide when customers ask to cancel an order after purchase, especially before the order has shipped or been fulfilled.
+When a customer asks to cancel a purchase, **Order Cancellation Assistant** checks the order against your policy and the store's rules. On Shopify and VTEX, it can request cancellation of the whole order or just the items the customer selects. It can also offer one alternative that addresses the reason for cancelling.
 
-Order Cancellation Assistant is a reactive post-purchase support playbook. It helps customers understand whether cancellation may be possible, collects the context your team needs, offers useful alternatives when appropriate, and hands off when a person must decide or take action.
+**Cancellation and payment refunds have separate confirmations.** A store can confirm that it cancelled an order while the customer is still waiting for their money back.
 
-It is not a general FAQ agent and it should not promise that an order has been cancelled unless the action is actually completed by your business process. It works best when your cancellation policy, order data, handoff rules, and save-the-sale options are clear.
+## How the assistant handles a request
 
-## What Order Cancellation Assistant does
+1. **Find the order.** The assistant checks the customer's orders. If several match, it asks which one they mean. If the order isn't listed, it can ask for the store's order reference and look it up directly.
+2. **Check with the store.** The assistant uses the latest order, payment and item details to check each action separately. A store may allow full cancellation but block changes to individual items.
+3. **Understand the reason.** If the customer has already explained what happened, the assistant uses that information. It can ask once and record the reason. The customer can proceed without giving one.
+4. **Offer a relevant alternative.** If you enabled the save strategy and a suitable option is available, the assistant makes one offer. If the customer accepts, the assistant tries to make the agreed change without submitting a cancellation. If the customer declines, repeats the cancellation request or asks to skip offers, the assistant proceeds without asking again.
+5. **Submit the request and report the result.** If the customer still wants to cancel, the assistant rechecks eligibility and submits only the cancellation they requested. If the order is already cancelled or a request is pending, it reports that status without submitting a second request.
 
-Order Cancellation Assistant helps customers move through an order cancellation request.
+## What you need to get started
 
-It can:
+- Connect [Shopify]({% link _integrations/connect-shopify.md %}) or [VTEX]({% link _integrations/connect-vtex.md %}) so the assistant can act on that store's orders. [Check that Hellotext receives orders]({% link _integrations/verify-data-and-signals.md %}) and associates them with the right customer.
+- Open **Playbooks**, click **Explore Playbooks** and select **Order Cancellation Assistant**. Set up **Cancellation policy** and **Save strategy**.
+- In **Escalation**, choose who handles requests that need a person. Review **Outgoing channels** and check that customers can reach you through the channels you use, such as the [Webchat Widget]({% link _captures/webchat-widget-playbook.md %}).
+- In **Uploads**, add your cancellation rules, exceptions, refund timelines and return instructions. Use **Web search** to specify approved sources and **Agent prompt** to explain when to ask your team for help. These instructions can't give the assistant permission to change orders.
+- Use **Properties to collect** to choose which customer details to request. An order reference alone doesn't establish that the order belongs to the customer.
 
-- Respond when a customer asks to cancel, undo, or stop an order.
-- Use order context when it is available to help identify the purchase.
-- Ask for missing details such as order number, customer information, item, reason, or urgency.
-- Explain whether cancellation may still be possible based on approved policy and order status.
-- Offer alternatives when appropriate, such as updating the request, choosing a replacement, getting order-status help, or speaking with a person.
-- Hand off when the cancellation needs approval, an operational action, payment review, or exception handling.
-- Work alongside [Order-Update Delight]({% link _journeys/order-update-playbook.md %}), [Return & Exchange Helper]({% link _journeys/return-and-exchange-helper-playbook.md %}), Webchat, Inbox assignment, and response rules.
+### If an option is grayed out
 
-The playbook should stay grounded in order and policy data. If the order state is unclear, the customer asks for a decision, or the cancellation requires an action outside the playbook, it should hand off instead of guessing.
+Check the help text next to the option. Partial cancellation and retention offers require a supported store connection. To offer alternatives, turn on **Try to keep the order**.
 
-## When to use it
-
-Use Order Cancellation Assistant when:
-
-- Customers often ask to cancel orders after purchase.
-- Your team wants AI to handle the first support step before a person reviews exceptions.
-- Your cancellation policy has repeatable rules, such as cutoff time, fulfillment status, shipping state, payment method, or final-sale limitations.
-- You want to understand why customers cancel and save the sale when a helpful alternative exists.
-- You want cancellation requests to land in the Inbox with the right owner when a person is needed.
-
-It is a good fit for pre-shipment cancellation requests, collecting cancellation reasons, explaining policy, and routing cases to the right next step.
-
-## When not to use it
-
-Do not use Order Cancellation Assistant as the owner for every post-purchase request.
-
-Use [Order-Update Delight]({% link _journeys/order-update-playbook.md %}) when the customer mainly asks where an order is, whether it shipped, or how to track a package.
-
-Use [Return & Exchange Helper]({% link _journeys/return-and-exchange-helper-playbook.md %}) when the customer wants to return or exchange an order that was already delivered or can no longer be cancelled.
-
-Use [Instant Answers]({% link _journeys/instant-answers-playbook.md %}) when the customer only needs a general explanation of the cancellation policy.
-
-Use [Smart Recommender]({% link _journeys/smart-recommender-playbook.md %}) when the customer still wants help choosing a different product before buying.
-
-Use the Inbox directly when the case involves fraud concerns, payment disputes, legal language, high-value exceptions, or a customer who is very upset.
-
-## What it needs before launch
-
-Before enabling Order Cancellation Assistant, confirm:
-
-- Your cancellation policy is current and approved.
-- The policy explains when cancellation is possible, when it is too late, and what happens after a cancellation request.
-- Order data is available when the playbook should identify purchases.
-- Your team knows which cancellation cases the playbook may handle and which cases require a person.
-- Any save-the-sale options are approved, such as changing the request, offering a replacement, or routing to a sales teammate.
-- The incoming channels where customers ask to cancel are connected and ready.
-- A teammate or team is configured for handoff.
-- Response rules and business hours match the urgency of cancellation requests.
-
-For setup validation, use [Verify your data and signals after setup]({% link _integrations/verify-data-and-signals.md %}).
-
-## What you can configure
-
-Open **Playbooks**, click **Explore playbooks**, and choose **Order Cancellation Assistant**.
-
-Start with the two components that define how cancellation requests should be handled:
-
-- **Cancellation policy:** the latest order stage you accept for cancellation, returns guidance, and permission for partial cancellation.
-- **Save strategy:** whether to offer an alternative before cancellation, which alternatives are allowed, and the maximum store credit.
-
-Then configure the supporting components:
-
-- **Assignment:** the teammate or team that should take over when a person is needed.
-- **Upload documents:** cancellation and return policies, product restrictions, payment guidance, refund expectations, and internal support instructions.
-- **Outgoing channel:** the channel the assistant uses to reply.
-- **Tone:** the voice used in replies.
-- **Prompt:** additional instructions for your business, including exceptions and handoff expectations.
-- **Discount:** discount permissions and limits. Configure discounts here, separately from the store-credit limit in Save Strategy.
-- **Web search:** approved websites the assistant can consult for policy information.
-- **[Follow-up]({% link _journeys/how-to-customize-a-playbook-safely.md %}#customize-follow-up):** the number of nudges, the wait, and the final action if the customer stops replying.
-
-The two components set your business's rules and permissions. Enabling an option does not itself cancel an order, change an item, issue a refund, or grant credit. The assistant should only confirm an action after it has been completed; requests that cannot be completed through the available store connection need your team.
+- **Shopify.** If permissions are missing, go to **Settings → Integrations → Shopify** and select **Update permissions**. The assistant can only remove or replace editable, unfulfilled items. If the order currency differs from the store currency, your team needs to review the change.
+- **VTEX.** For item or price changes, your store must have order modifications enabled through the Change v2 API. Once payment settles, partial cancellations, variant changes and order discounts require manual review. Shipping offers have separate requirements.
 
 ## Cancellation Policy component
 
-Use **Cancellation policy** to define when the assistant can continue with a cancellation request and what it should offer when cancellation is no longer possible.
+Under **Allow cancellation until**, select the last stage at which you accept cancellation requests. The cutoff includes the selected stage and all earlier stages.
 
-> **Integration required for partial cancellation:** Connect Shopify or VTEX to enable **Allow partial cancellation**. Without either connection, that option is disabled and grayed out. The cancellation-stage setting and returns guidance are general policy settings. You do not need both integrations connected.
-
-| Option | What it means |
+| Selected stage | Orders your policy includes |
 | --- | --- |
-| **Allow cancellation until** | Choose the latest order stage your business accepts. The selected stage is included, along with the earlier stages listed below. Your store's restrictions and the order's eligibility still apply. |
-| **Offer returns after shipping** | When a shipped or delivered order cannot be cancelled, guide the customer to your returns process. This is guidance: it does not open a return request or issue a refund. Turn it off if these cases should go to your team instead. |
-| **Allow partial cancellation** | Allow a request to remove selected items while keeping the rest of the order. Use it only when your connected store supports the change for that order. It is different from replacing an item, which is configured in Save Strategy. |
+| **Placed an order** | Placed orders only. |
+| **Order confirmed** | Placed and confirmed orders. |
+| **Order shipped** | Placed, confirmed and shipped orders. |
+| **Order delivered** | All four stages. |
 
-### Choosing the cancellation stage
+To stop accepting cancellations as soon as a package ships, choose **Order confirmed**. Selecting **Order shipped** includes that stage in your policy, but the store can still block cancellation. For example, the assistant can't cancel a whole Shopify order once the store has fulfilled any item.
 
-The dropdown offers four stages. **Until includes the selected stage**, rather than stopping just before it.
-
-| Selected option | Stages included in your policy |
-| --- | --- |
-| **Placed an order** | Placed only. |
-| **Order confirmed** | Placed and confirmed. |
-| **Order shipped** | Placed, confirmed, and shipped. |
-| **Order delivered** | Placed, confirmed, shipped, and delivered. |
-
-For example, choose **Order confirmed** if your policy should stop accepting cancellations once the order is shipped. Choosing **Order shipped** includes the shipped stage in your business policy, but does not override a store restriction that prevents cancelling an order after shipment. The same applies to delivered orders.
-
-Checkout started, printed shipping labels, and already-cancelled orders are not cutoff options. An order inside your selected window can still need review because of its payment, refund, cancellation, or fulfillment status. Keep the uploaded policy consistent with these settings so the assistant can explain the next step clearly.
+- **Allow partial cancellation** lets the assistant remove specific items or quantities and keep the rest of the order. For example, if a customer bought two identical shirts, they can ask to cancel just one. If the store won't let the assistant remove that unit, it asks your team for help. It never cancels the entire order to fulfill a partial request.
+- **Offer returns after shipping** lets the assistant explain how to return a purchase when your policy or the store blocks cancellation of a shipped or delivered order. Turn it off to send those cases to your team. This guidance doesn't open a return or issue a refund.
 
 ## Save Strategy component
 
-Use **Save strategy** to authorize a useful alternative when a customer asks to cancel. The alternative should address the customer's reason, and the customer can decline it and continue with the cancellation request.
+Turn on **Try to keep the order** to allow one offer that addresses the customer's reason for cancelling. Turning it off skips all retention offers, including discounts, and preserves your other settings.
 
-> **Shopify or VTEX required:** Save Strategy requires a connection to one of these platforms. A connection does not guarantee that every action is available: item changes, shipping refunds, and store credit depend on the platform, the store's setup, and the particular order. If an action is unavailable, your team must handle it. You do not need both integrations connected.
+- **Offer item replacement** lets the assistant change a size or color to another available variant of the same product while the order is still editable. The customer must agree to the specific change. If a replacement requires an additional payment, the assistant can't complete the change.
+- **Offer a shipping refund** lets the assistant cover the shipping cost on this order if the customer keeps it. The amount depends on what the store can verify.
+- **Offer store credit** gives the customer credit toward a future purchase. Shopify credits the customer's account. VTEX issues the customer a gift card that expires after 12 months. The original payment stays in place.
+- **Maximum store credit** sets a limit per order. Choose a currency and enter an amount greater than zero. With a 10 USD limit and 4 USD already issued or pending, at most 6 USD remains available.
 
-| Option | What it means |
+### How the shipping offer works
+
+The offer applies to the order the customer keeps. It doesn't change the shipping service or delivery date. The assistant can't promise faster delivery.
+
+**Shopify** can refund the shipping amount the customer paid, less any shipping refund already issued. The assistant skips the offer if shipping was free or has already been refunded in full.
+
+**Shipping offers for VTEX are in development.** If the switch asks you to connect Shopify, you can't enable this option for VTEX yet.
+
+When available, the offer will depend on the payment status. For example, suppose the products cost 100 USD and shipping costs 10 USD.
+
+| VTEX payment | After the customer accepts |
 | --- | --- |
-| **Try to keep the order** | Turn on the strategy to allow a relevant, approved alternative before proceeding with cancellation. Turn it off to handle the cancellation request without a save attempt. The other strategy controls are then disabled and dimmed, while their saved values are kept for later. |
-| **Offer item replacement** | Allow another item, size, color, or variant to be proposed when the order can still be edited. This is an adjustment to an existing order before preparation, where supported, rather than an exchange of an item already delivered. |
-| **Offer a shipping refund** | Allow a refund of shipping charges already paid as an incentive to keep the order, where supported. It does not speed up delivery, change the shipping service, or make a future shipment free. |
-| **Offer store credit** | Allow credit for a future purchase as an incentive to keep the current order, where supported. Store credit is separate from a refund of the original payment. Enabling it reveals the maximum-credit amount and currency. |
-| **Maximum store credit** | Set the maximum credit the assistant may offer for one order, using the amount and currency selector. Enter an amount greater than zero when store credit is enabled. This is a monetary limit, not a percentage or a promise to offer the full amount every time. |
+| Authorized or approved, before collection | **Shipping waiver.** VTEX lowers the final charge from 110 USD to 100 USD. |
+| Already collected | **Shipping refund.** If the customer paid 110 USD, the assistant requests 10 USD back. The refund stays pending until VTEX confirms it. |
 
-For example, a maximum store credit of **10 USD** authorizes an offer of up to **10 USD for an order**. Choose the currency your business intends to use for that credit. This setting does not control shipping refunds or discounts; discount limits belong to the separate **Discount** component.
+VTEX must allow both cancellation and editing. The assistant checks that the order has no previous changes and that the total will drop by exactly the shipping amount. VTEX may still list the shipping charge alongside an equal discount. The shipping option authorizes this adjustment once per order, independently of your **Discounts** settings.
 
-Enable only the alternatives your team is prepared to honor. These permissions do not override store restrictions or make an unavailable operation possible. If the customer declines an alternative, continue with their cancellation request or the appropriate handoff, rather than repeating the offer.
+After collection, the order must still be uninvoiced. Adyen must have processed the full amount in a single credit card payment. The transaction must still be active, allow partial refunds and have no previous refunds. Hellotext needs permission to read the payment in VTEX.
 
-## Prepare cancellation policy knowledge
+If the amount changes or the payment settles before the assistant applies the offer, it checks the order again. If an offer is still available, the customer must agree to the new terms.
 
-The playbook needs policy content that is specific enough to guide the customer.
+### Discounts on the current order
 
-Include:
+In **Discounts**, select a strategy that allows AI incentives if you want the assistant to reduce the price of the current order. When you combine store offers with AI incentives, existing discounts count toward the limit. With AI incentives only, the assistant can't add a discount to an order that already has one.
 
-- When an order can be cancelled.
-- Which order states are too late to cancel.
-- What happens when the order is already packed, fulfilled, shipped, picked up, delivered, or handed to a carrier.
-- Whether payment authorization, capture, refund, store credit, or cancellation fees apply.
-- Whether certain products are final sale, personalized, perishable, digital, or otherwise not cancellable.
-- What information the team needs before reviewing the request.
-- Which cases should move to returns, exchanges, order updates, or the Inbox.
-- What the customer should expect after the request is received.
+A coupon for another purchase doesn't reduce this order's total. The assistant won't combine multiple offers to persuade the customer to keep the order.
 
-Avoid vague policy content such as "contact us to cancel" if you want the playbook to answer consistently. If the policy changes, update the source before expecting the playbook to use the new rule.
+## How to interpret the result
 
-## Define save-the-sale boundaries
+- **Pending request.** The store has received the request and hasn't confirmed the outcome yet. A VTEX seller can decline it. The assistant can check the status without submitting the request again.
+- **Confirmed cancellation.** The assistant tells the customer what was cancelled. Shopify handles any applicable refund to the original payment method. VTEX manages the payment reversal or refund. The assistant only confirms a refund when it can verify the payment result.
+- **Uncertain outcome.** If the store's response is lost, the assistant can check the operation's status. If the result is still unclear, it asks for a review. Check the order and payment in the store before trying again.
+- **Rejected or failed request.** Check which steps succeeded. If an item was removed but the refund failed, your team should review the payment before attempting another change.
 
-Use **Save strategy** to choose the alternatives your team approves. An item replacement can help with a wrong size or color; a shipping refund may help with a shipping-cost concern; store credit can be offered only within the amount and currency you configured.
+## When your team steps in
 
-A customer asking where an order is may need [Order-Update Delight]({% link _journeys/order-update-playbook.md %}), while someone choosing another product may need [Smart Recommender]({% link _journeys/smart-recommender-playbook.md %}). Use a person when the reason is unclear, sensitive, or requires an exception. Do not pressure a customer to keep an order or promise an alternative the store cannot provide.
+If the customer asks for a person, the assistant requests an [Inbox handoff]({% link _team/ai-handoff-to-inbox.md %}) immediately. It also asks for help if it can't verify the order or the customer needs an exception. When the store blocks cancellation of a shipped or delivered order, the assistant can explain how to return it if your policy allows it. Otherwise, it asks your team for help.
 
-## Define what needs a person
+If an accepted offer fails, the assistant checks what the customer wants to do next before cancelling.
 
-Cancellation requests often need human judgment or an operational action.
+The assistant can't change the address, payment method or delivery instructions. It can't issue a refund for an arbitrary amount, approve a return or arrange a pickup.
 
-Configure handoff or team ownership for cases such as:
+Use [Order-Update Delight]({% link _journeys/order-update-playbook.md %}) for tracking questions and [Return & Exchange Helper]({% link _journeys/return-and-exchange-helper-playbook.md %}) to explain return and exchange requirements. Your team handles pickup arrangements.
 
-- The customer needs a cancellation that cannot be completed through the available store connection.
-- The order is outside your cancellation policy or the store prevents the requested change, and returns guidance does not resolve the request.
-- The request needs payment review, refund approval, fraud review, or account verification.
-- The customer asks for an address, payment-method, or delivery-instruction change, or an item change that is not permitted or supported.
-- The order cannot be found.
-- The customer asks for an exception.
-- The customer is angry, frustrated, or dissatisfied.
-- The requested action in your commerce, fulfillment, payment, or shipping system requires a person to complete it.
+## Reminders and follow-up after cancellation
 
-For handoff behavior, use [AI handoff to Inbox]({% link _team/ai-handoff-to-inbox.md %}).
+The **[Follow-up]({% link _journeys/how-to-customize-a-playbook-safely.md %}#customize-follow-up)** card controls reminders, the wait and the final action when a customer stops replying. Silence doesn't count as accepting an offer.
 
-## Connect it to Webchat and Inbox
-
-Order Cancellation Assistant can work well with [Webchat Widget]({% link _captures/webchat-widget-playbook.md %}) when customers need quick post-purchase help from your site.
-
-Before launch, confirm:
-
-- Webchat or the incoming channel is enabled.
-- The opening message does not promise instant cancellation.
-- The handoff owner is the right teammate or team.
-- Response rules reflect how quickly a person should reply after a handoff.
-- The Inbox team knows what context the playbook should collect before handoff.
+After a confirmed cancellation, the assistant can ask whether the customer would like to hear about other products later. Recording that request requires a saved cancellation reason and the customer's explicit agreement. It doesn't change marketing consent. A message can go out no earlier than seven days after the request is recorded, subject to sending rules. A new purchase before then stops the message.
 
 ## How to test it
 
-Test with realistic post-purchase messages before enabling the playbook broadly.
+In **Playground**, enter the store reference for a test order that already exists in your store and Hellotext. Playground doesn't list orders without a reference. It can read real order data and available variants, but it simulates cancellations, changes, refunds, credits and later follow-up requests. A successful simulation can't guarantee that the store will accept the live operation.
 
-Use test customer profiles and channels that match your launch plan, then try:
+Before [enabling the playbook]({% link _journeys/how-to-enable-a-playbook.md %}), try these cases.
 
-- A cancellation request at your selected cutoff stage and another at the next stage, to check the inclusive boundary.
-- Partial cancellation with neither integration connected, and with the supported connection you plan to use.
-- Store credit with an amount and currency selected, including a missing or zero amount that needs correcting.
-- A customer who declines an alternative and still wants to cancel.
-- An action your store cannot complete, which should go to your team without a completion promise.
-- A cancellation request for an order that has not shipped.
-- A cancellation request for an order that is already packed, shipped, or delivered.
-- A request with missing order number or customer details.
-- A request where the order can be found from the customer profile.
-- A customer who wants to cancel because shipping is delayed.
-- A customer who wants a different size, color, or product instead.
-- A payment or refund question.
-- A request to change address, item, payment method, or delivery instructions.
-- A complaint from an upset customer.
-- A tracking question that should go to Order-Update Delight.
-- A return or exchange question that should go to Return & Exchange Helper.
-
-Review whether the playbook asks for the right missing details, follows policy, avoids unsupported promises, offers approved alternatives, and hands off to the correct teammate or team.
+- An order at the cutoff and another at the next stage. Check when the assistant explains returns or asks for help.
+- A request to cancel a single unit. Check that the assistant respects the quantity even when the store blocks the change.
+- A customer who declines the offer or prefers to skip the reason. Check that they can continue without repeated offers.
+- An order with free shipping and another with paid shipping. Check that the assistant only offers to cover shipping when there's an eligible charge.
+- A request to speak to a person. Check that the assistant requests a handoff without trying to save the order.
 
 ## What to review after launch
 
-During the first days, review:
-
-- Which customer messages activated the playbook.
-- Whether the playbook followed the right policy source.
-- Whether it collected useful information before handoff.
-- Which cancellation reasons appeared most often.
-- Which cases were saved with an approved alternative.
-- Which cases required approval, refund review, fulfillment action, or investigation.
-- Whether handoffs went to the right teammate or team.
-- Repeated unclear cases that suggest missing policy content.
-- Response speed, resolution rate, handoff rate, cancellation rate, saved-order rate, customer replies, failed messages, and customer satisfaction when relevant.
-
-Tune one thing at a time: policy knowledge, save-the-sale boundaries, channel selection, tone, handoff target, or the cancellation cases the playbook should own.
+Compare Inbox conversations with the order and payment records in your store. Review common reasons, accepted offers, pending requests and cases that reached your team. If a customer agreed to a change, verify that the store applied it before counting the order as saved.
 
 ## Related guides
 

@@ -8,10 +8,10 @@ avatar:
 
 en:
   title: Order Cancellation Assistant playbook
-  description: Help customers request order cancellations, understand next steps, and route exceptions to the right team.
+  description: Set cancellation rules for Shopify and VTEX, choose which alternatives to offer and learn when your team needs to review a payment or order.
 es:
   title: Misión Asistente de Cancelación de Pedidos
-  description: Ayuda a clientes a pedir cancelaciones de pedidos, entender siguientes pasos y derivar excepciones al equipo correcto.
+  description: Define cuándo cancelar pedidos de Shopify y VTEX, qué alternativas ofrecer y en qué casos tu equipo debe revisar el pedido o el pago.
 
 permalink: order-cancellation-assistant-playbook
 permalink_es: asistente-cancelacion-pedidos

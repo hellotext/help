@@ -1,228 +1,120 @@
-Usa esta guía cuando clientes piden cancelar un pedido después de comprar, especialmente antes de que el pedido haya sido enviado o preparado.
+Cuando un cliente pide cancelar una compra, el **Asistente de Cancelación de Pedidos** consulta el pedido y comprueba qué permiten tu política y la tienda. En Shopify y VTEX puede solicitar la cancelación de todo el pedido o de artículos específicos. También puede ofrecer al cliente una alternativa para que conserve el pedido.
 
-Asistente de Cancelación de Pedidos es una misión reactiva de soporte post-compra. Ayuda a clientes a entender si una cancelación podría ser posible, recopila el contexto que tu equipo necesita, ofrece alternativas útiles cuando corresponde y deriva cuando una persona debe decidir o tomar acción.
+**La cancelación y el reembolso se confirman por separado.** Por ejemplo, la tienda puede confirmar que canceló el pedido mientras el cliente todavía espera que le devuelvan el dinero.
 
-No es un agente general de FAQs y no debería prometer que un pedido ya fue cancelado salvo que la acción realmente se complete mediante tu proceso de negocio. Funciona mejor cuando tu política de cancelación, datos de pedido, reglas de derivación y opciones para salvar la venta están claras.
+## Cómo atiende una solicitud
 
-## Qué hace Asistente de Cancelación de Pedidos
+1. **Identifica el pedido.** El asistente busca entre los pedidos del cliente. Si hay varias coincidencias, pregunta cuál quiere cancelar. Si el pedido no aparece en la lista, puede pedir la referencia de la tienda para buscarlo directamente.
+2. **Consulta la tienda.** Verifica el estado actual del pedido, el pago y los artículos. Comprueba por separado si puede cancelar todo el pedido, retirar algunas unidades u ofrecer un cambio.
+3. **Averigua el motivo.** Si el cliente ya explicó qué pasó, usa esa información. Puede preguntar una vez y registrar el motivo. El cliente puede continuar sin dar explicaciones.
+4. **Ofrece una alternativa si corresponde.** Si activaste la estrategia de retención y hay una opción útil y disponible, presenta una sola propuesta. Si el cliente la acepta, el asistente intenta aplicar lo acordado sin solicitar la cancelación. Si el cliente la rechaza, insiste en cancelar o pide omitir las ofertas, el asistente continúa con la cancelación.
+5. **Solicita la cancelación y comunica el resultado.** Si el cliente aún quiere cancelar, el asistente vuelve a comprobar que la operación esté disponible y solicita únicamente la cancelación acordada. Si el pedido ya está cancelado o hay una solicitud en curso, informa al cliente sin enviar otra solicitud.
 
-Asistente de Cancelación de Pedidos ayuda a que clientes avancen en una solicitud de cancelación de pedido.
+## Qué necesitas para empezar
 
-Puede:
+- Conecta [Shopify]({% link _integrations/connect-shopify.md %}) o [VTEX]({% link _integrations/connect-vtex.md %}) para que el asistente pueda actuar sobre los pedidos de esa tienda. [Verifica que Hellotext reciba los pedidos]({% link _integrations/verify-data-and-signals.md %}) y que estén asociados al cliente correcto.
+- En **Misiones**, haz clic en **Explorar misiones** y elige **Asistente de Cancelación de Pedidos**. Configura la **Política de cancelación** y la **Estrategia de retención**.
+- En **Derivación**, elige quién recibe los casos que necesitan atención humana. Revisa los **Canales de salida** y confirma que los clientes puedan contactarte por los canales que usas, como el [Widget de Webchat]({% link _captures/webchat-widget-playbook.md %}).
+- En **Conocimiento**, agrega tus reglas de cancelación, excepciones, plazos de reembolso e instrucciones de devolución. Puedes indicar fuentes en **Búsqueda web** y aclarar cuándo pedir ayuda en **Prompt del agente**. Estas instrucciones no conceden permisos para modificar pedidos.
+- Usa **Propiedades a recopilar** para elegir los datos del cliente que necesitas. La referencia del pedido por sí sola no acredita que le pertenezca.
 
-- Responder cuando un cliente pide cancelar, deshacer o detener un pedido.
-- Usar contexto de pedido cuando está disponible para ayudar a identificar la compra.
-- Pedir datos faltantes como número de pedido, información del cliente, artículo, motivo o urgencia.
-- Explicar si la cancelación todavía podría ser posible según la política aprobada y el estado del pedido.
-- Ofrecer alternativas cuando corresponde, como ajustar la solicitud, elegir un reemplazo, recibir ayuda con estado de pedido o hablar con una persona.
-- Derivar cuando la cancelación necesita aprobación, una acción operativa, revisión de pago o manejo de excepción.
-- Trabajar junto con [Seguimiento de Pedidos]({% link _journeys/order-update-playbook.md %}), [Asistente de Cambios y Devoluciones]({% link _journeys/return-and-exchange-helper-playbook.md %}), Webchat, asignación en Inbox y reglas de respuesta.
+### Si una opción aparece en gris
 
-La misión debería mantenerse basada en datos de pedido y políticas. Si no puede confirmar el estado del pedido, necesita una aprobación o la solicitud requiere una acción que no puede completar, debería derivar en lugar de adivinar.
+Revisa el mensaje de ayuda junto a la opción. Las cancelaciones parciales y las alternativas de retención requieren una integración compatible. Para ofrecer alternativas, activa **Intentar conservar el pedido**.
 
-## Cuándo usarla
-
-Usa Asistente de Cancelación de Pedidos cuando:
-
-- Los clientes piden seguido cancelar pedidos después de comprar.
-- Tu equipo quiere que la IA maneje el primer paso de soporte antes de que una persona revise excepciones.
-- Tu política de cancelación tiene reglas repetibles, como hora límite, estado de preparación, estado de envío, método de pago o límites por venta final.
-- Quieres entender por qué los clientes cancelan y salvar la venta cuando existe una alternativa útil.
-- Quieres que las solicitudes de cancelación lleguen al Inbox con el responsable correcto cuando hace falta una persona.
-
-Es útil para solicitudes de cancelación antes del envío, recopilar motivos de cancelación, explicar políticas y encaminar casos al siguiente paso correcto.
-
-## Cuándo no usarla
-
-No uses Asistente de Cancelación de Pedidos como dueño de todos los pedidos post-compra.
-
-Usa [Seguimiento de Pedidos]({% link _journeys/order-update-playbook.md %}) cuando el cliente pregunta principalmente dónde está un pedido, si ya se envió o cómo rastrear un paquete.
-
-Usa [Asistente de Cambios y Devoluciones]({% link _journeys/return-and-exchange-helper-playbook.md %}) cuando el cliente quiere cambiar o devolver un pedido que ya fue entregado o que ya no puede cancelarse.
-
-Usa [Respuestas Instantáneas]({% link _journeys/instant-answers-playbook.md %}) cuando el cliente solo necesita una explicación general de la política de cancelación.
-
-Usa [Recomendador Inteligente]({% link _journeys/smart-recommender-playbook.md %}) cuando el cliente todavía quiere ayuda para elegir otro producto antes de comprar.
-
-Usa el Inbox directamente cuando el caso involucra sospecha de fraude, disputas de pago, lenguaje legal, excepciones de alto valor o un cliente muy molesto.
-
-## Qué necesita antes de lanzarla
-
-Antes de habilitar Asistente de Cancelación de Pedidos, confirma:
-
-- Tu política de cancelación está actualizada y aprobada.
-- La política explica cuándo es posible cancelar, cuándo ya es tarde y qué pasa después de recibir una solicitud de cancelación.
-- Los datos de pedido están disponibles cuando la misión debería identificar compras.
-- Tu equipo sabe qué casos de cancelación puede manejar la misión y qué casos requieren una persona.
-- Las opciones para salvar la venta están aprobadas, como ajustar la solicitud, ofrecer un reemplazo o derivar a una persona de ventas.
-- Los canales de entrada donde clientes piden cancelar están conectados y listos.
-- Hay una persona o equipo configurado para derivaciones.
-- Las reglas de respuesta y el horario comercial coinciden con la urgencia de las solicitudes de cancelación.
-
-Para validar la configuración, usa [Verifica tus datos y señales después de configurar]({% link _integrations/verify-data-and-signals.md %}).
-
-## Qué puedes configurar
-
-Abre **Misiones**, haz clic en **Explorar misiones** y elige **Asistente de Cancelación de Pedidos**.
-
-Configura estas tarjetas en el orden en que aparecen:
-
-| Componente | Qué configuras |
-| --- | --- |
-| **Política de cancelación** | Hasta qué etapa permites cancelar, si ofreces orientación sobre devoluciones y si permites cancelar parte del pedido. |
-| **Estrategia de retención** | Qué alternativas puede ofrecer el asistente para ayudar al cliente a conservar su pedido y cuál es el límite de crédito en tienda. |
-| **Derivación** | La persona o el equipo que interviene cuando el asistente necesita apoyo. |
-| **Conocimiento** | Documentos con tu política de cancelación, reglas de preparación y envío, expectativas de reembolso e instrucciones de soporte. |
-| **Canales de salida** | Los canales por los que esta misión puede enviar mensajes. |
-| **Tono** | La voz de las respuestas del asistente. |
-| **Prompt del agente** | Instrucciones adicionales sobre cómo responder, qué explicar y cuándo pedir apoyo. |
-| **Descuentos** | La estrategia de descuentos y los límites de los incentivos permitidos. |
-| **Búsqueda web** | Los sitios web donde el asistente puede consultar información. |
-| **[Seguimiento]({% link _journeys/how-to-customize-a-playbook-safely.md %}#personaliza-el-seguimiento)** | La cantidad de recordatorios, la espera y la acción final si el cliente deja de responder. |
-
-Mantén la primera configuración acotada. Es más fácil ampliar un flujo claro de cancelación que diagnosticar una misión que intenta resolver todos los problemas post-compra.
+- **Shopify.** Si faltan permisos, ve a **Configuración → Integraciones → Shopify** y elige **Actualizar permisos**. Para retirar o reemplazar artículos, estos deben admitir cambios y estar pendientes de envío. Si la moneda del pedido difiere de la de la tienda, tu equipo debe revisar el cambio.
+- **VTEX.** Para modificar artículos o importes, tu tienda debe tener habilitada la API de modificación de pedidos (Change v2). Una vez cobrado el pedido, las cancelaciones parciales, los cambios de variante y los descuentos sobre el pedido requieren revisión humana. La opción de envío tiene requisitos propios.
 
 ## Componente Política de cancelación
 
-Esta tarjeta define las condiciones que tu negocio acepta para una cancelación. Las restricciones de la tienda y del pedido también se aplican: elegir una etapa no garantiza que todos los pedidos en esa etapa puedan cancelarse.
+En **Permitir cancelaciones hasta**, elige la última etapa en la que aceptas solicitudes. El límite incluye la etapa seleccionada y las anteriores.
 
-> **Importante:** Para habilitar **Permitir cancelaciones parciales**, conecta Shopify o VTEX; basta con una de las dos plataformas. Sin ninguna conexión, esta opción está deshabilitada y aparece en gris. Puedes configurar **Permitir cancelaciones hasta** y **Ofrecer devoluciones después del envío** de forma independiente.
-
-| Opción | Qué significa |
+| Etapa seleccionada | Pedidos que admite tu política |
 | --- | --- |
-| **Permitir cancelaciones hasta** | Selecciona la última etapa en la que permites cancelar. El límite incluye esa etapa y las anteriores que aparecen en la tabla de abajo. |
-| **Ofrecer devoluciones después del envío** | Permite orientar al cliente hacia el proceso de devolución cuando el envío impide cancelar. Esta orientación no cancela el pedido ni inicia una devolución o un reembolso. Desactívala si prefieres que estos casos pasen a tu equipo. |
-| **Permitir cancelaciones parciales** | Permite retirar los artículos seleccionados y conservar el resto del pedido cuando la tienda y el pedido admitan el cambio. Es distinto de reemplazar un artículo, que se configura en Estrategia de retención. |
+| **Realizó un pedido** | Solo pedidos en la etapa inicial. |
+| **Pedido confirmado** | Pedidos realizados o confirmados. |
+| **Pedido enviado** | Pedidos realizados, confirmados o enviados. |
+| **Pedido entregado** | Incluye las cuatro etapas. |
 
-### Elige la etapa de cancelación
+Si quieres dejar de aceptar cancelaciones en cuanto salga el paquete, elige **Pedido confirmado**. Elegir **Pedido enviado** incluye esa etapa en tu política, pero la tienda aún puede impedir la cancelación. Por ejemplo, en Shopify el asistente no puede cancelar todo el pedido si la tienda ya despachó algún artículo.
 
-Las opciones de **Permitir cancelaciones hasta** son:
-
-| Etapa seleccionada | Etapas incluidas por tu política |
-| --- | --- |
-| **Realizó una orden** | Realizó una orden. |
-| **Orden confirmada** | Realizó una orden y Orden confirmada. |
-| **Orden enviada** | Realizó una orden, Orden confirmada y Orden enviada. |
-| **Orden entregada** | Realizó una orden, Orden confirmada, Orden enviada y Orden entregada. |
-
-Por ejemplo, si eliges **Orden confirmada**, un pedido confirmado está dentro del límite y uno enviado está fuera. Si eliges **Orden enviada**, la política incluye esa etapa, pero la tienda todavía puede impedir cancelar un pedido que ya fue enviado. En ese caso, el asistente puede orientar sobre devoluciones si activaste esa opción o pedir apoyo al equipo. Lo mismo ocurre con los pedidos entregados.
-
-El inicio del proceso de compra, la impresión de etiquetas de envío y los pedidos ya cancelados no son opciones de este límite. Un pedido dentro de la etapa permitida aún puede necesitar revisión por su estado de pago, reembolso, cancelación o preparación. Mantén la política cargada en **Conocimiento** alineada con estas opciones.
+- **Permitir cancelaciones parciales** permite retirar artículos o cantidades concretas y conservar el resto. Por ejemplo, si el cliente compró dos camisetas iguales, puede pedir cancelar solo una. Si la tienda impide retirar esa unidad, el asistente pide ayuda a tu equipo. Nunca cancela todo el pedido para resolver una solicitud parcial.
+- **Ofrecer devoluciones después del envío** permite explicar cómo devolver una compra cuando tu política o la tienda impiden cancelar un pedido enviado o entregado. Si desactivas esta opción, el asistente pide ayuda a tu equipo. Explicar estos pasos no inicia una devolución ni genera un reembolso.
 
 ## Componente Estrategia de retención
 
-Esta tarjeta permite ofrecer una alternativa antes de continuar con la cancelación. Activa solo las opciones que tu negocio autoriza y que puedes cumplir para el pedido concreto. El cliente puede rechazarlas y continuar con su solicitud sin que el asistente repita la oferta.
+Activa **Intentar conservar el pedido** para permitir una propuesta que responda al motivo del cliente. Si lo desactivas, el asistente continúa con la cancelación sin hacer ofertas, aunque hayas configurado descuentos. Las demás opciones conservan sus valores.
 
-> **Se requiere Shopify o VTEX:** La tarjeta **Estrategia de retención** requiere una conexión con una de estas plataformas; no necesitas ambas. La conexión no garantiza que todas las acciones estén disponibles: los cambios de artículos, reembolsos del envío y créditos en tienda dependen de la plataforma, de la configuración de la tienda y del pedido. Si una operación no está disponible, debe intervenir tu equipo.
+- **Ofrecer un cambio de artículos** permite sustituir una variante por otra disponible del mismo producto, como una talla o un color. El cliente debe aceptar el cambio concreto y la tienda debe permitir editar el pedido. Si el cambio requiere un pago adicional, el asistente no puede completarlo.
+- **Ofrecer un reembolso del envío** permite cubrir el costo del envío de este pedido si el cliente decide conservarlo. El importe depende de lo que la tienda pueda verificar.
+- **Ofrecer crédito en tienda** permite dar saldo para una compra futura. En Shopify se acredita en la cuenta del cliente. En VTEX se emite una tarjeta de regalo para ese cliente con una vigencia de 12 meses. El pago original se mantiene.
+- **Crédito máximo en tienda** fija un límite por pedido. Elige la moneda e ingresa un importe mayor que cero. Si el máximo es de 10 USD y ya hay 4 USD de crédito emitidos o pendientes, quedan como máximo 6 USD disponibles.
 
-| Opción | Qué significa |
+### Cómo se cubre el costo del envío
+
+El beneficio se aplica al pedido que el cliente conserva. No cambia el servicio de envío ni la fecha de entrega. El asistente no puede prometer una entrega más rápida.
+
+**Shopify** permite devolver lo que el cliente pagó por el envío, descontando cualquier reembolso anterior de ese cargo. Si el envío fue gratuito o ya se reembolsó por completo, el asistente no ofrece ese beneficio.
+
+**El beneficio de envío para VTEX está en desarrollo.** Si ves el mensaje que pide conectar Shopify, todavía no puedes habilitar esta opción para VTEX.
+
+Cuando esté disponible, el beneficio dependerá del estado del pago. Por ejemplo, supongamos que los productos cuestan 100 USD y el envío cuesta 10 USD.
+
+| Pago en VTEX | Resultado de la oferta aceptada |
 | --- | --- |
-| **Intentar conservar el pedido** | Permite ofrecer una alternativa autorizada antes de cancelar. Al desactivarla, se atiende la cancelación sin intentar conservar el pedido. Las opciones que dependen de ella quedan deshabilitadas y en gris; sus valores guardados se conservan. |
-| **Ofrecer un cambio de artículos** | Permite ofrecer otro artículo, talla, color o variante cuando el pedido todavía admite esa modificación antes de la preparación. No es un cambio de un artículo ya entregado. |
-| **Ofrecer un reembolso del envío** | Permite ofrecer el reembolso de gastos de envío ya pagados cuando la tienda y el pedido lo admitan. No acelera la entrega ni cambia el servicio de envío ni hace gratuito un envío futuro. |
-| **Ofrecer crédito en tienda** | Permite ofrecer crédito para una compra futura como incentivo para conservar el pedido. Es independiente del reembolso del pago original. |
-| **Crédito máximo en tienda** | Define el importe máximo de crédito que el asistente puede ofrecer por pedido y la moneda de ese límite. Este campo aparece al activar **Ofrecer crédito en tienda** y requiere un importe mayor que cero y una moneda seleccionada. Es un límite monetario, no un porcentaje ni una promesa de ofrecer siempre el importe completo. |
+| Autorizado o aprobado, aún sin cobrar | **Envío sin costo.** VTEX reduce el cobro final de 110 USD a 100 USD. |
+| Ya cobrado | **Reembolso.** Si el cliente pagó 110 USD, se solicita la devolución de 10 USD. Queda pendiente hasta que VTEX confirme el reembolso. |
 
-Por ejemplo, un límite de **10 USD** autoriza ofrecer hasta **10 USD de crédito por pedido**. Elige la moneda que tu negocio usará para ese crédito. Este límite no regula los reembolsos del envío ni los descuentos: la estrategia y el límite de descuentos se configuran en **Descuentos**.
+Para que el asistente haga la oferta en VTEX, el pedido debe admitir tanto la cancelación como la edición. El asistente comprueba que no haya modificaciones previas y que el total baje exactamente por el importe del envío. VTEX puede seguir mostrando el cargo de envío junto a un descuento por el mismo importe. La opción de envío autoriza este ajuste una sola vez por pedido, independientemente de la configuración de **Descuentos**.
 
-Activar una opción autoriza al asistente a considerarla; no ejecuta un cambio, reembolso o crédito por sí solo. El asistente solo debe confirmar el resultado cuando la acción se haya completado. Si la operación no está disponible o requiere intervención, debe derivar al equipo configurado en **Derivación**.
+Después del cobro, el pedido debe seguir sin facturar. Adyen debe haber procesado el importe completo en un solo pago con tarjeta de crédito. La transacción debe seguir activa, admitir reembolsos parciales y no tener reembolsos previos. Hellotext necesita permiso para consultar el pago en VTEX.
 
-## Prepara el conocimiento de cancelación
+Si cambia el importe o se completa el cobro antes de aplicar la oferta, el asistente vuelve a consultar el pedido. Si aún puede hacer una oferta, pide al cliente que acepte las nuevas condiciones.
 
-La misión necesita contenido de política suficientemente específico para guiar al cliente.
+### Descuentos sobre el pedido actual
 
-Incluye:
+En **Descuentos**, elige una estrategia que permita incentivos de IA para que el asistente pueda reducir el precio del pedido actual. Si combinas ofertas de la tienda con incentivos de IA, los descuentos existentes cuentan para el límite. Si usas solo incentivos de IA, el asistente no añade otro descuento a un pedido que ya tiene uno.
 
-- Cuándo puede cancelarse un pedido.
-- Qué estados de pedido son demasiado tarde para cancelar.
-- Qué pasa cuando el pedido ya está empacado, preparado, enviado, retirado, entregado o entregado al transportista.
-- Si aplican autorización de pago, captura, reembolso, crédito en tienda o cargos de cancelación.
-- Si ciertos productos son venta final, personalizados, perecederos, digitales o no cancelables.
-- Qué información necesita el equipo antes de revisar la solicitud.
-- Qué casos deberían pasar a cambios, devoluciones, seguimiento de pedidos o Inbox.
-- Qué debería esperar el cliente después de que se recibe la solicitud.
+Un cupón para otra compra no reduce el total de este pedido. El asistente tampoco combina varias propuestas para convencer al cliente.
 
-Evita contenido vago como "contáctanos para cancelar" si quieres que la misión responda de forma consistente. Si la política cambia, actualiza la fuente antes de esperar que la misión use la nueva regla.
+## Cómo interpretar el resultado
 
-## Define límites para salvar la venta
+- **Solicitud pendiente.** La tienda recibió la solicitud y aún debe confirmar el resultado. En VTEX el vendedor puede rechazarla. El asistente puede consultar el estado sin volver a enviar la solicitud.
+- **Cancelación confirmada.** El asistente indica qué se canceló. Shopify tramita el reembolso al medio de pago original cuando corresponde. En VTEX, la plataforma gestiona la anulación del pago o el reembolso. El asistente solo confirma la devolución del dinero cuando tiene constancia de ella.
+- **Resultado incierto.** Si se pierde la respuesta de la tienda, el asistente puede consultar el estado de la operación. Si la duda persiste, pide una revisión. Comprueba el pedido y el pago en la tienda antes de volver a intentarlo.
+- **Solicitud rechazada o fallida.** Revisa qué parte llegó a completarse. Por ejemplo, si se retiró un artículo pero falló el reembolso, tu equipo debe revisar el pago antes de repetir el cambio.
 
-Algunas solicitudes de cancelación pueden salvarse sin presionar al cliente.
+## Cuándo interviene tu equipo
 
-Usa **Estrategia de retención** para autorizar cambios de artículos, reembolsos del envío o crédito en tienda, y **Descuentos** para definir la estrategia y los límites de descuentos. Ofrece estas alternativas solo cuando correspondan al motivo del cliente y estén disponibles para su pedido.
+Si el cliente pide hablar con una persona, el asistente solicita la [derivación al Inbox]({% link _team/ai-handoff-to-inbox.md %}) de inmediato. También pide ayuda si no puede verificar el pedido o si el cliente necesita una excepción. Si la tienda impide cancelar un pedido enviado o entregado, el asistente puede explicar cómo devolverlo si tu política lo permite. En los demás casos que no puede resolver, pide ayuda a tu equipo.
 
-También puedes explicar el estado de envío si el cliente quiere cancelar porque no sabe dónde está su pedido, o conectarlo con [Recomendador Inteligente]({% link _journeys/smart-recommender-playbook.md %}) si quiere ayuda para elegir otro producto.
+Si falla una alternativa que el cliente aceptó, el asistente aclara cómo quiere continuar antes de cancelar.
 
-No uses la misión para presionar a un cliente a mantener un pedido. Si rechaza la alternativa, respeta su decisión y continúa con la solicitud de cancelación según **Política de cancelación**. Deriva cuando haga falta una aprobación o una acción que el asistente no pueda completar.
+El asistente no puede cambiar la dirección, el medio de pago ni las instrucciones de entrega. Tampoco puede elegir libremente el importe de un reembolso, aprobar una devolución ni coordinar un retiro.
 
-## Define qué necesita una persona
+Para consultas de rastreo, usa [Seguimiento de Pedidos]({% link _journeys/order-update-playbook.md %}). Para explicar los requisitos de un cambio o una devolución, usa el [Asistente de Cambios y Devoluciones]({% link _journeys/return-and-exchange-helper-playbook.md %}). Tu equipo se encarga de programar el retiro.
 
-Las solicitudes de cancelación suelen requerir criterio humano o una acción operativa.
+## Recordatorios y contacto después de cancelar
 
-Configura derivación o asignación a equipo para casos como:
+La tarjeta **[Seguimiento]({% link _journeys/how-to-customize-a-playbook-safely.md %}#personaliza-el-seguimiento)** define los recordatorios, la espera y la acción final cuando el cliente deja de responder. El silencio del cliente no equivale a aceptar una oferta.
 
-- El cliente necesita una cancelación que no puede completarse mediante la conexión disponible con la tienda.
-- El pedido está fuera del límite de **Política de cancelación** o la tienda impide la operación solicitada, y la orientación sobre devoluciones no resuelve la solicitud.
-- La solicitud necesita revisión de pago, aprobación de reembolso, revisión de fraude o verificación de cuenta.
-- El cliente pide cambiar la dirección, el método de pago o las instrucciones de entrega, o un cambio de artículos que no está autorizado o no está disponible para ese pedido.
-- El pedido no se encuentra después de pedir los datos necesarios.
-- El cliente pide una excepción.
-- El cliente está enojado, frustrado o insatisfecho.
-- La solicitud requiere una intervención en tu sistema de comercio, preparación, pagos o envíos que el asistente no puede realizar.
-
-Para el comportamiento de derivación, usa [Derivación de IA al Inbox]({% link _team/ai-handoff-to-inbox.md %}).
-
-## Conéctalo con Webchat e Inbox
-
-Asistente de Cancelación de Pedidos puede funcionar bien con [Widget de Webchat]({% link _captures/webchat-widget-playbook.md %}) cuando los clientes necesitan ayuda post-compra rápida desde tu sitio.
-
-Antes de lanzar, confirma:
-
-- Webchat o el canal de entrada está habilitado.
-- El mensaje inicial no promete cancelación instantánea.
-- El responsable de derivación es la persona o equipo correcto.
-- Las reglas de respuesta reflejan qué tan rápido debería responder una persona después de una derivación.
-- El equipo del Inbox sabe qué contexto debería recopilar la misión antes de derivar.
+Una vez confirmada la cancelación, el asistente puede preguntar si el cliente quiere recibir sugerencias de otros productos más adelante. Solo puede guardar la solicitud si ya consta el motivo de cancelación y el cliente acepta expresamente. Esto no modifica su consentimiento de marketing. El mensaje solo puede enviarse una vez que hayan pasado siete días desde el registro y si aún se cumplen las condiciones de envío. Si el cliente vuelve a comprar antes, se omite el mensaje.
 
 ## Cómo probarla
 
-Prueba con mensajes post-compra realistas antes de habilitar la misión ampliamente.
+En **Playground**, introduce la referencia de un pedido de prueba que ya exista en tu tienda y en Hellotext. Sin esa referencia, Playground no muestra una lista de pedidos. Puede consultar datos reales de la tienda y variantes disponibles, pero simula las cancelaciones, los cambios, los reembolsos, el crédito y la solicitud de seguimiento posterior. Una simulación correcta no garantiza que la tienda acepte la operación real.
 
-Usa perfiles de cliente y canales de prueba que coincidan con tu plan de lanzamiento, y prueba:
+Antes de [habilitar la misión]({% link _journeys/how-to-enable-a-playbook.md %}), prueba estos casos.
 
-- Una solicitud de cancelación para un pedido que todavía no fue enviado.
-- Una solicitud de cancelación para un pedido ya empacado, enviado o entregado.
-- Un pedido justo en la etapa elegida en **Permitir cancelaciones hasta** y otro en la etapa siguiente: la primera está incluida en la política y la segunda queda fuera, siempre respetando las restricciones de la tienda.
-- **Permitir cancelaciones parciales** sin Shopify ni VTEX conectado: debe quedar deshabilitado y en gris, mientras las otras opciones de **Política de cancelación** siguen disponibles. Prueba también una cancelación parcial con la conexión compatible que usarás.
-- **Ofrecer crédito en tienda** con un importe positivo y una moneda seleccionada; comprueba que un importe vacío o de cero requiera corrección y que las ofertas respeten el máximo por pedido.
-- Un cliente que rechaza la alternativa: el asistente debe respetar la decisión y continuar con su solicitud de cancelación.
-- Una operación que tu tienda no pueda completar: debe pasar a tu equipo sin prometer que se realizó.
-- Una solicitud sin número de pedido o sin datos del cliente.
-- Una solicitud donde el pedido puede encontrarse desde el perfil del cliente.
-- Un cliente que quiere cancelar porque el envío está demorado.
-- Un cliente que quiere otro talle, color o producto en lugar de cancelar.
-- Una pregunta de pago o reembolso.
-- Una solicitud para cambiar dirección, artículo, método de pago o instrucciones de entrega.
-- Un reclamo de un cliente molesto.
-- Una pregunta de tracking que debería ir a Seguimiento de Pedidos.
-- Una pregunta de cambio o devolución que debería ir a Asistente de Cambios y Devoluciones.
-
-Revisa si la misión pide los datos faltantes correctos, sigue la política, evita promesas sin respaldo, ofrece alternativas aprobadas y deriva a la persona o equipo correcto.
+- Un pedido en la etapa límite y otro en la siguiente. Comprueba cuándo corresponde explicar la devolución o pedir ayuda.
+- Una solicitud para cancelar una sola unidad. Verifica que el asistente respete la cantidad aunque la tienda impida el cambio.
+- Un cliente que rechaza la propuesta o prefiere no explicar el motivo. Comprueba que pueda continuar sin más ofertas.
+- Un pedido con envío gratuito y otro con envío pagado. Verifica que solo ofrezca cubrir el envío si hay un importe disponible.
+- Una solicitud para hablar con una persona. Confirma que el asistente pida la derivación sin intentar retener el pedido.
 
 ## Qué revisar después del lanzamiento
 
-Durante los primeros días, revisa:
-
-- Qué mensajes de clientes activaron la misión.
-- Si la misión siguió la fuente de política correcta.
-- Si recopiló información útil antes de derivar.
-- Qué motivos de cancelación aparecieron más seguido.
-- Qué casos se salvaron con una alternativa aprobada.
-- Qué casos requirieron aprobación, revisión de reembolso, acción de preparación o investigación.
-- Si las derivaciones llegaron a la persona o equipo correcto.
-- Casos repetidos poco claros que sugieren contenido de política faltante.
-- Velocidad de respuesta, tasa de resolución, tasa de derivación, tasa de cancelación, tasa de pedidos salvados, respuestas de clientes, mensajes fallidos y satisfacción cuando aplique.
-
-Ajusta una cosa por vez: conocimiento de políticas, límites para salvar la venta, selección de canales, tono, destino de derivación o los casos de cancelación que la misión debería manejar.
+Compara las conversaciones del Inbox con el estado del pedido y del pago en la tienda. Revisa los motivos más frecuentes, las alternativas aceptadas, las solicitudes pendientes y los casos que llegaron a tu equipo. Si un cliente aceptó un cambio, confirma que se aplicó antes de contar el pedido como conservado.
 
 ## Guías relacionadas
 
